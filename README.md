@@ -154,15 +154,46 @@ the first project.
 
 [The quickstart](https://relay-jo.github.io/relayqa/guide/quickstart) walks each step with what you should see.
 
-## Works with
+## Connect your agent
 
-| Agent | How it connects |
+The plugin gives Claude Code and Codex the MCP connection and two skills:
+
+- `/qa-checks` writes the checks of one screen, one backend area or one flow from your code, shows you the draft, and
+  creates them once you agree.
+- `/qa-fix` fixes the tickets waiting for the developer, and marks each ready with its commit.
+
+**1. Create the agent and its token.** In the tool: your menu › "My account" › "My agents" › "New agent". Its token
+shows in full once. Under the list, "Connect an agent" gives the lines for your machine: run them in a terminal, then
+open a new terminal. In the project's "Members and agents", press "Add agent" and pick its roles.
+
+**2. Install the plugin**, in a terminal: the chat of the VS Code extension has no `/plugin`.
+
+```bash
+# Claude Code
+claude plugin marketplace add Relay-JO/relayqa
+claude plugin install relayqa-mcp@relayjo-plugins
+
+# Codex
+codex plugin marketplace add Relay-JO/relayqa
+codex plugin add relayqa-mcp@relayjo-plugins
+```
+
+Any other agent that speaks MCP: "Connect an agent" › "Another agent" gives the address and the header.
+
+**3. Check the connection.** In Claude Code, `claude mcp list` shows the line of `plugin:relayqa-mcp:qa-tools`:
+
+| It ends with | What to do |
 |---|---|
-| Claude Code | the plugin: the MCP connection, `/qa-checks` and `/qa-fix` |
-| Codex | the plugin: the MCP connection, `/qa-checks` and `/qa-fix` |
-| Any agent that speaks MCP | the ready lines of "Connect an agent", "Another agent" |
+| `✓ Connected` | go on |
+| `TOKEN_INVALID` (HTTP 401) | the token is wrong or not set: run the lines of "Connect an agent" again, then open a new terminal |
+| `ECONNREFUSED` | the tool does not answer at that address: start it, or check `RELAYQA_URL` |
 
-[Connect an agent](https://relay-jo.github.io/relayqa/guide/agent) tells each step.
+Codex lists the server (`codex mcp list`) without calling it. In either agent, the last check is a new session: ask
+"What waits for me in RelayQA?". The agent calls `my_tasks` and shows its summary line: the token, the address and the
+tool all answered.
+
+[Connect an agent](https://relay-jo.github.io/relayqa/guide/agent) tells what an agent may do;
+[the plugin's README](plugin/README.md) tells how to update it.
 
 ## Docs
 

@@ -160,15 +160,45 @@ irm https://raw.githubusercontent.com/Relay-JO/relayqa/main/install.ps1 | iex
 
 [البدء السريع](https://relay-jo.github.io/relayqa/ar/guide/quickstart) يمشي معك كل خطوة، ومعها ما يجب أن تراه.
 
-## يعمل مع
+## اربط وكيلك
 
-| الوكيل | كيف يرتبط |
+الإضافة تعطي Claude Code وCodex اتصال MCP ومهارتين:
+
+- `/qa-checks` تكتب فحوص شاشة واحدة أو جزء واحد من الخادم أو مسار واحد من كودك، وتعرض عليك المسودة، وتُنشئها حين
+  توافق.
+- `/qa-fix` تُصلح التذاكر التي تنتظر المطوّر، وتعلّم كل واحدة جاهزة مع الـ commit الخاص بها.
+
+**1. أنشئ الوكيل ورمزه.** في الأداة: قائمتك › «حسابي» › «وكلائي» › «وكيل جديد». رمزه يظهر كاملاً مرة واحدة. تحت
+القائمة، «ربط وكيل» يعطيك أسطر جهازك: شغّلها في طرفية، ثم افتح طرفية جديدة. وفي «الأعضاء والوكلاء» في المشروع، اضغط
+«أضف وكيلي» واختر أدواره.
+
+**2. ثبّت الإضافة** في طرفية: محادثة إضافة VS Code ليس فيها `/plugin`.
+
+```bash
+# Claude Code
+claude plugin marketplace add Relay-JO/relayqa
+claude plugin install relayqa-mcp@relayjo-plugins
+
+# Codex
+codex plugin marketplace add Relay-JO/relayqa
+codex plugin add relayqa-mcp@relayjo-plugins
+```
+
+أي وكيل آخر يتكلم MCP: «ربط وكيل» › «وكيل آخر» يعطيك العنوان والترويسة.
+
+**3. تحقّق من الاتصال.** في Claude Code، يعرض `claude mcp list` سطر `plugin:relayqa-mcp:qa-tools`:
+
+| ينتهي بـ | ماذا تفعل |
 |---|---|
-| Claude Code | الإضافة: اتصال MCP، و`/qa-checks` و`/qa-fix` |
-| Codex | الإضافة: اتصال MCP، و`/qa-checks` و`/qa-fix` |
-| أي وكيل يتكلم MCP | الأسطر الجاهزة في «ربط وكيل»، تحت «وكيل آخر» |
+| `✓ Connected` | تابع |
+| `TOKEN_INVALID` (HTTP 401) | الرمز خطأ أو غير موضوع: شغّل أسطر «ربط وكيل» مرة أخرى، ثم افتح طرفية جديدة |
+| `ECONNREFUSED` | الأداة لا تجيب على ذلك العنوان: شغّلها، أو راجع `RELAYQA_URL` |
 
-[ربط وكيل](https://relay-jo.github.io/relayqa/guide/agent) يشرح كل خطوة.
+Codex يسرد الخادم (`codex mcp list`) دون أن يناديه. وفي الوكيلين، آخر تحقّق جلسة جديدة: اسأل «ما الذي ينتظرني في
+RelayQA؟». ينادي الوكيل `my_tasks` ويعرض سطر ملخّصه: الرمز والعنوان والأداة كلها أجابت.
+
+[ربط وكيل](https://relay-jo.github.io/relayqa/guide/agent) يشرح ما يحق للوكيل أن يفعله؛
+[README الإضافة](plugin/README.md) يشرح كيف تحدّثها.
 
 ## التوثيق
 
