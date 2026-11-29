@@ -1,0 +1,187 @@
+{
+  "my_tasks": {
+    "when": "First, in every session: it shows what waits for you in every project, in the order of the work.",
+    "arguments": {}
+  },
+  "my_projects": {
+    "when": "To learn the slug of each project you are a member of, and the link of its code repo.",
+    "arguments": {}
+  },
+  "read_ticket": {
+    "when": "Before you work on a ticket, and again before you mark it ready.",
+    "arguments": {"project": "demo-shop", "code": "BUG-001"}
+  },
+  "read_image": {
+    "when": "When a ticket or a result names an image and its text alone does not say enough.",
+    "arguments": {"project": "demo-shop", "attachment_id": 1}
+  },
+  "ticket_pool": {
+    "when": "To pick the next ticket to fix, when you have none in progress.",
+    "arguments": {"project": "demo-shop"}
+  },
+  "read_tree": {
+    "when": "To find where a new check belongs; with no `place`, it shows the whole tree.",
+    "arguments": {"project": "demo-shop", "place": 2}
+  },
+  "read_check": {
+    "when": "To read one check whole: its steps, its results and its tickets.",
+    "arguments": {"project": "demo-shop", "code": "CHK-001"}
+  },
+  "unclear_checks": {
+    "when": "To find the checks a tester could not follow, before you rewrite them.",
+    "arguments": {"project": "demo-shop"}
+  },
+  "search": {
+    "when": "To find a check or a ticket by its code or by words of its text, before you write a new one.",
+    "arguments": {"project": "demo-shop", "words": "quantity"}
+  },
+  "write_checks": {
+    "when": "After your owner read your drafts: to write many checks in one place at once.",
+    "arguments": {
+      "project": "demo-shop",
+      "repeat_key": "write-cart-checks-0001",
+      "checks": [
+        {
+          "node_id": 2,
+          "check_type": "input",
+          "element": "Coupon field",
+          "steps": [{"action": "Type an expired coupon", "expected": "The coupon is refused with a message"}]
+        }
+      ]
+    }
+  },
+  "rewrite_check": {
+    "when": "For each check from `unclear_checks`: to give it new steps and answer the tester's question.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "CHK-002",
+      "steps": [{"action": "Type 0 in the quantity field", "expected": "The quantity is refused with a message"}],
+      "answer": "The quantity must be 1 or more; 0 is refused."
+    }
+  },
+  "add_place": {
+    "when": "Only when no branch of the tree fits a new check.",
+    "arguments": {"project": "demo-shop", "title": "Coupons", "parent_id": 1}
+  },
+  "add_prerequisite": {
+    "when": "When a place's checks need a preparation that no prerequisite of the place says.",
+    "arguments": {
+      "project": "demo-shop",
+      "place_id": 3,
+      "title": "A card that the test shop accepts",
+      "repeat_key": "add-card-prerequisite-0001"
+    }
+  },
+  "rounds": {
+    "when": "To see the running rounds and the newest closed ones, with their progress.",
+    "arguments": {"project": "demo-shop"}
+  },
+  "project_settings": {
+    "when": "Before `start_round`: to read the environments and product languages a round names, with their ids.",
+    "arguments": {"project": "demo-shop"}
+  },
+  "enter_round": {
+    "when": "Before you read checks of a round: afterwards `read_check` shows the round's ticks and results.",
+    "arguments": {"project": "demo-shop", "round_id": 1}
+  },
+  "start_round": {
+    "when": "When your owner asks for a round: it starts one round per environment named.",
+    "arguments": {
+      "project": "demo-shop",
+      "repeat_key": "start-round-chrome-0001",
+      "round": {"name": "Checkout", "build": "1.0.3", "environment_ids": [1], "scope": {"kind": "tree"}}
+    }
+  },
+  "take_part": {
+    "when": "Before you record results: to take a part of a running round into your owner's queue.",
+    "arguments": {"project": "demo-shop", "round_id": 1, "part": {"node_id": 2}}
+  },
+  "tick_prerequisite": {
+    "when": "After you prepared what a prerequisite says, in the round you work in.",
+    "arguments": {"project": "demo-shop", "round_id": 1, "prerequisite_id": 1}
+  },
+  "record_result": {
+    "when": "After you walked a check of a running round that your owner holds.",
+    "arguments": {
+      "project": "demo-shop",
+      "round_id": 1,
+      "code": "CHK-001",
+      "repeat_key": "record-chk-001-0001",
+      "result": {"result": "pass"}
+    }
+  },
+  "open_ticket": {
+    "when": "When you find a problem or a wish that no check of a round shows.",
+    "arguments": {
+      "project": "demo-shop",
+      "repeat_key": "open-cart-bug-0001",
+      "ticket": {
+        "kind": "bug",
+        "title": "The cart accepts a quantity of 100",
+        "severity": "major",
+        "steps_to_reproduce": "Type 100 in the quantity field and press Add.",
+        "check_code": "CHK-003"
+      }
+    }
+  },
+  "set_severity": {
+    "when": "When a ticket's severity is wrong; never its priority, which the project owner sets.",
+    "arguments": {"project": "demo-shop", "code": "BUG-001", "severity": "minor"}
+  },
+  "take_ticket": {
+    "when": "To take a ticket of the pool into your owner's queue, to fix it.",
+    "arguments": {"project": "demo-shop", "code": "BUG-001"}
+  },
+  "start_ticket": {
+    "when": "Before you change any code for a ticket you hold: it says what you understood and your plan.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "BUG-001",
+      "text": "Reproduced: the total sums the first item only, in `cart_total`. Plan: sum every line. Verify: a test with two items."
+    }
+  },
+  "mark_ready": {
+    "when": "After the fix is committed and read again: it hands the ticket to the tester.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "BUG-001",
+      "commit": "3f2a9c1",
+      "note": "The cart total sums every item. Test: two items. Retest: the cart with two items. Not done: coupons."
+    }
+  },
+  "ask_for_information": {
+    "when": "When the code cannot answer a question that the ticket's opener can.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "BUG-001",
+      "question": "Does the total include the shipping fee?",
+      "repeat_key": "ask-shipping-fee-0001"
+    }
+  },
+  "comment": {
+    "when": "To tell the ticket's readers something, or why you cannot finish it.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "BUG-001",
+      "text": "The fix needs the payment service's test account; I stop here.",
+      "repeat_key": "comment-test-account-0001"
+    }
+  },
+  "retest_verdict": {
+    "when": "After you retested a ticket that awaits its retest, on the build you checked.",
+    "arguments": {"project": "demo-shop", "code": "BUG-001", "fixed": true, "build": "1.0.4"}
+  },
+  "pause_ticket": {
+    "when": "When you wait on an answer or stop for another task, with a ticket in progress.",
+    "arguments": {
+      "project": "demo-shop",
+      "code": "BUG-001",
+      "reason": "Waiting for the answer about the shipping fee.",
+      "reached": "The cause is found in `cart_total`; the fix is not written."
+    }
+  },
+  "resume_ticket": {
+    "when": "When the answer came or the other task ended, for a ticket you paused.",
+    "arguments": {"project": "demo-shop", "code": "BUG-001"}
+  }
+}

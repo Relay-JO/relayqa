@@ -1,0 +1,30 @@
+# environments and dependencies
+.venv/
+node_modules/
+__pycache__/
+# coverage.py's data files, the combined one and each pytest worker's
+.coverage
+.coverage.*
+*.pyc
+# build output
+web/dist/
+# the docs site's build and its cache
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+# local secrets: passwords and database urls, copied from .env.example
+.env
+# project data: one database per project and its images — local, never enters git
+data/
+data-demo/
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+
+# backups: they hold every project's data, so they never enter git
+backups/
+# /qa-checks' drafts, written in the owner's language for them to read: a working file, never committed
+.scratch/qa-checks/
+
+# local tool settings: they name a machine path, so they never enter git
+.codex/

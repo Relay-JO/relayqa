@@ -1,0 +1,44 @@
+/* timeline.css (layer components): the timeline of a ticket, recent activity and a check's text versions, with the
+   foldable event (FoldEvent.tsx). */
+/* ── timeline: a vertical line, a dot in the event's colour ── */
+.timeline { position: relative; padding-inline-start: 26px; }
+.ev { position: relative; margin-bottom: 18px; }
+/* the line runs from each dot to the next, so it follows the events when the list scrolls */
+.ev::before { content: ""; position: absolute; inset-inline-start: -16px; top: 12px; bottom: -18px; width: 2px; background: var(--border); }
+.ev:last-child::before { display: none; }
+/* a long list never stretches its card past the screen: it keeps to the height left under the bar and scrolls on its
+   own (the dashboard's recent activity, a ticket's timeline) */
+.timeline.bounded { max-height: max(320px, calc(100vh - var(--topbar-h) - var(--projectbar-h) - 160px)); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-inline-end: 6px; }
+.ev .dot {
+  position: absolute; inset-inline-start: -21px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--tone, var(--text-faint)); box-shadow: 0 0 0 3px var(--bg-surface);
+}
+.ev .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ev .who { font-weight: 600; }
+.ev .when { color: var(--text-muted); font-size: var(--fs-xs); }
+.ev .body {
+  margin-top: 6px; padding: 10px 12px; color: var(--text-secondary); line-height: var(--lh-long);
+  background: var(--bg-inset); border: 1px solid var(--border); border-radius: var(--radius);
+}
+/* a foldable event (FoldEvent.tsx): the whole row is the target and lights on hover; folded, the body is one short
+   muted line with no box */
+.timeline { isolation: isolate; }
+.ev.foldable { cursor: pointer; }
+.ev.foldable::after { content: ""; position: absolute; inset: -5px -8px; border-radius: var(--radius); z-index: -1; }
+.ev.foldable:hover::after { background: var(--bg-hover); }
+.ev-toggle { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: start; }
+.ev-chev { margin-inline-start: auto; color: var(--text-faint); font-size: var(--fs-sm); }
+.ev.foldable:hover .ev-chev { color: var(--accent); }
+.ev.folded { margin-bottom: 12px; }
+.ev.folded .body {
+  margin-top: 2px; padding: 0; background: none; border: 0; font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ev.folded .body > * { display: inline; }
+.ev.folded .body > div + div::before { content: " · "; }
+.ev.folded .body .badge { padding-block: 0; }
+.ev.folded::before { top: 10px; bottom: -14px; }
+.version-step + .version-step { margin-top: 6px; }
+.version-step .diff-new::before { content: "→ "; color: var(--text-faint); }
+[dir='rtl'] .version-step .diff-new::before { content: "← "; }
+.ev .body img { max-width: 220px; border-radius: var(--radius-sm); margin-top: 6px; display: block; }

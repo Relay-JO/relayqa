@@ -1,0 +1,96 @@
+# Publish: a tag `vX.Y.Z` equal to the tool version (`web/src/lib/product.json`, key `version`) builds the image for
+# linux/amd64 and linux/arm64, pushes it to ghcr.io as `X.Y.Z` and `latest`, and creates GitHub's release page with
+# notes made from the merged pull requests' titles, with `web/openapi.json` and `relayqa-deploy.tar.gz` (`deploy/` as it
+# stands at the tag, which install.sh and install.ps1 unpack) attached. A tag that differs from the tool version stops
+# at the first step. A manual run, from any branch or tag, builds both platforms, packs the archive and pushes nothing:
+# it proves the build.
+# After the image, the same tag builds the docs site (`docs/`) and deploys it to GitHub Pages; the site names the tool
+# version from the same file.
+# The image's name and the source's address come from `sourceCode` in the same file; none is written here.
+name: Publish
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # the release page
+      packages: write  # the image
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: The tool version, the product's name, the source's address and the image's name
+        id: tool
+        env:
+          TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: |
+          version=$(node -p "require('./web/src/lib/product.json').version")
+          name=$(node -p "const p = require('./web/src/lib/product.json'); p.first + p.second")
+          source=$(node -p "require('./web/src/lib/product.json').sourceCode")
+          if [ -n "$TAG" ] && [ "$TAG" != "v$version" ]; then
+            echo "::error::the tag is $TAG but the tool version is $version; nothing is built or pushed"
+            exit 1
+          fi
+          image="ghcr.io/$(echo "${source#https://github.com/}" | tr '[:upper:]' '[:lower:]')"
+          { echo "version=$version"; echo "name=$name"; echo "source=$source"; echo "image=$image"; } >> "$GITHUB_OUTPUT"
+      - name: Pack the admin's folder
+        run: tar -czf "$RUNNER_TEMP/relayqa-deploy.tar.gz" -C deploy .
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Sign in to ghcr.io, on a tag alone
+        if: github.event_name == 'push'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ${{ steps.tool.outputs.image }}:${{ steps.tool.outputs.version }}
+            ${{ steps.tool.outputs.image }}:latest
+          labels: org.opencontainers.image.source=${{ steps.tool.outputs.source }}
+      - name: The release page
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ steps.tool.outputs.name }} ${{ steps.tool.outputs.version }}
+        run: gh release create "$GITHUB_REF_NAME" web/openapi.json "$RUNNER_TEMP/relayqa-deploy.tar.gz" --title "$TITLE" --generate-notes
+
+  docs:
+    if: github.event_name == 'push'
+    needs: publish
+    # two tags close together deploy one after the other, never side by side
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write     # the site
+      id-token: write  # the deploy proves it comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - working-directory: docs
+        run: npm ci
+      - working-directory: docs
+        run: npm run build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: docs/.vitepress/dist
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

@@ -1,0 +1,73 @@
+/* report.css: a round's report and the comparison of two rounds (RoundReportPage.tsx, RoundComparePage.tsx,
+   docs/design-system.md § 9.4): pages of the full width, read from top to bottom. Every value is a token.
+   A class belongs to this file alone (styleGuard.test.ts). */
+
+.report-page { max-width: 1240px; margin-inline: auto; }
+.report-top { margin-bottom: 8px; }
+/* the head: the title on its own line, then the round's facts with the button on the same line, and the cards close under it */
+.report-page .page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; margin-bottom: 14px; }
+.report-page .page-head > .grow { display: contents; }
+.report-page .page-head h1 { grid-column: 1 / -1; margin: 0; }
+.report-page .page-head .sub { margin: 0; }
+/* "Compare" is blue, the tool's colour for a way to another view, so it does not read as the page's way back */
+.report-compare { border-color: color-mix(in srgb, var(--info) 55%, var(--border)); background: color-mix(in srgb, var(--info) 14%, var(--bg-surface)); color: var(--info); font-weight: 600; }
+.report-compare:hover { background: color-mix(in srgb, var(--info) 24%, var(--bg-surface)); border-color: var(--info); color: var(--info); }
+.report-back { gap: 8px; }
+.report-back .ti { font-size: var(--icon); }
+
+/* the four tiles: a small label, a big number in the tone of what it counts, and a line under it */
+.report-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.report-tile { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: none; }
+.report-tile small { color: var(--text-muted); font-size: var(--fs-xs); }
+.report-tile b { font-size: var(--fs-stat); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.report-tile span { color: var(--text-muted); font-size: var(--fs-sm); }
+.report-tile .bar { height: 6px; margin-top: 6px; }
+
+/* the round's report (design-system.md § 9.4): its way back framed with no fill, 1200px wide */
+.round-report, .round-compare, .round-parts { max-width: 1200px; }
+.round-report .report-back, .round-compare .report-back, .round-parts .report-back { background: none; }
+.round-report .report-back:hover, .round-compare .report-back:hover, .round-parts .report-back:hover { background: var(--bg-hover); }
+/* the round's parts (design-system.md § 9.2): the title, a small upright rule and its line on one line */
+.round-parts .page-head.parts-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.round-parts .parts-head h1 { margin: 0; white-space: nowrap; }
+.round-parts .parts-head .sub { margin: 0; }
+.parts-rule { flex: none; width: 1px; height: 22px; background: var(--border-light); }
+/* the six parts as My tasks' tabs (design-system.md § 9.4), each with its part's icon */
+.report-tabs { margin-top: 8px; }
+.report-tabs [role='tab'] .ti { color: var(--text-muted); }
+/* the comparison's chosen tab takes the tone of its change: its icon and its line, the word keeps the text colour */
+.round-compare .report-tabs [role='tab'].on { border-bottom-color: var(--tone); }
+.round-compare .report-tabs [role='tab'].on .ti { color: var(--tone); }
+.report-panel { margin-top: 4px; }
+.report-sub { margin: 8px 4px; color: var(--text-muted); font-size: var(--fs-xs); }
+/* a table is a list (design-system.md § 9.4): lines of at least 44px, the columns' names muted with no inset fill */
+.report-list th { background: none; padding: 9px 10px; }
+.report-list td { height: 44px; padding-block: 6px; }
+.report-note { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-xs); }
+.report-ticket { display: inline-flex; align-items: center; gap: 6px; }
+.report-ticket + .report-ticket { margin-inline-start: 12px; }
+.report-by { color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* a section of the comparison */
+.report-sec { min-width: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.report-sec.wide { grid-column: 1 / -1; }
+.report-sec h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: var(--fs); }
+.report-sec h2 > .ti { align-self: center; color: var(--text-muted); }
+.report-sec h2 small { color: var(--text-muted); font-weight: 400; font-size: var(--fs-xs); }
+
+/* the comparison: the two selects with an arrow between them */
+.compare-pick { display: grid; grid-template-columns: minmax(0, 320px) auto minmax(0, 320px); justify-content: start; gap: 14px; align-items: center; flex: 1; margin: 0; }
+.report-page .callout { margin: 0 0 12px; }
+.compare-arrow { color: var(--text-muted); font-size: var(--icon); }
+/* the comparison's head (design-system.md § 9.4): the title, a small upright rule, and the two menus on one line */
+.report-page .compare-head { display: flex; align-items: center; gap: 16px; }
+.report-page .compare-head h1 { white-space: nowrap; }
+.compare-rule { flex: none; width: 1px; height: 24px; background: var(--border-light); }
+
+@container app (max-width: 760px) {
+  .report-page .compare-head { flex-wrap: wrap; }
+  .compare-rule { display: none; }
+  .report-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare-pick { grid-template-columns: minmax(0, 1fr); }
+  .compare-arrow { display: none; }
+}

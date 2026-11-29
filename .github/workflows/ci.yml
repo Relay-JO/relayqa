@@ -1,0 +1,159 @@
+# CI: the gates of CONTRIBUTING.md § Before a merge, on every pull request to main and every push to main.
+# `api/tests/performance/` is not here: the large project is built and measured on the owner's machine alone, and a
+# runner's speed varies. The server's tests run in two kinds of job: `guards`, the
+# guards and the pure tests, and `api`, the others in shards side by side. `gate` is the one check main requires: it
+# fails when any job failed.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The virtual environment
+        run: |
+          python -m venv api/.venv
+          api/.venv/bin/python -m pip install -r api/requirements-dev.txt
+      - name: The server's tests that need no database
+        working-directory: api
+        run: |
+          .venv/bin/python -m pytest tests/guards tests/pure
+
+  api:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The virtual environment
+        run: |
+          python -m venv api/.venv
+          api/.venv/bin/python -m pip install -r api/requirements-dev.txt
+      - name: The test database
+        run: |
+          cp .env.example .env
+          docker compose -f compose.dev.yaml up -d --wait test-db
+      - name: The server's tests that need a database, this shard's
+        working-directory: api
+        run: .venv/bin/python -m pytest --ignore=tests/guards --ignore=tests/pure --ignore=tests/performance --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - working-directory: web
+        run: npm ci
+      - working-directory: web
+        run: npm test
+      - working-directory: web
+        run: npm run typecheck
+
+  # The docs site, built as the publish builds it: a dead link between its pages fails the build, naming the link.
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - working-directory: docs
+        run: npm ci
+      - working-directory: docs
+        run: npm run build
+
+  message:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The squash commit's message, as GitHub will write it
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          LOGIN: ${{ github.event.pull_request.user.login }}
+        run: |
+          git config --global user.name "$LOGIN"
+          git config --global user.email "ci@users.noreply.github.com"
+          printf '%s (#%s)\n\n%s\n' "$TITLE" "$NUMBER" "$BODY" > "$RUNNER_TEMP/message.txt"
+          python tools/commit_message.py "$RUNNER_TEMP/message.txt"
+
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: python tools/dco.py "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+
+  # The pull request's commits, read for a secret: a value gitleaks reads as one fails the job, named by its file and
+  # line, its value redacted.
+  secrets:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          docker run --rm -v "$PWD:/repo"
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --log-opts="$BASE..$HEAD" --redact --verbose /repo
+
+  # The one check main's ruleset requires: every job above is in its needs (api/tests/guards/test_ci.py), and a job skipped by
+  # its own `if` (message, dco and secrets on a push) does not fail it.
+  gate:
+    if: always()
+    needs: [guards, api, web, docs, message, dco, secrets]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every job passed, or was skipped by its own condition
+        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = false

@@ -1,0 +1,149 @@
+/* tasks.css (layer components): "My tasks" (TasksPage.tsx, TaskCards.tsx, TaskFilters.tsx, Pager.tsx;
+   docs/design-system.md § 9.1): the filters on one row, the tabs, and the work list of six columns. An act's --tone is
+   set inline from `expectOf`; a project mark's --pc from its place among the projects. */
+.tasks-show { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+/* the segmented style: one frame, buttons of one height, the chosen one raised */
+.tasks-filters { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); }
+.tasks-filters button {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--btn-h-sm); padding: 0 12px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.tasks-filters button b { color: var(--text-secondary); }
+.tasks-filters button.on { background: var(--bg-elevated); color: var(--text-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--border-light); }
+.tasks-filters button:not(.on) i, .tasks-filters button:not(.on) .project-mark { opacity: .45; }
+.project-mark {
+  width: 20px; height: 20px; flex: none; display: inline-grid; place-items: center; border-radius: 5px;
+  font-size: var(--fs-xs); font-weight: 700; color: var(--pc); background: color-mix(in srgb, var(--pc) 18%, transparent);
+}
+.tasks-filters .project-mark { width: 18px; height: 18px; }
+.tasks-dot { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--d); }
+.tasks-dot.hollow { background: none; box-shadow: inset 0 0 0 1.5px var(--d); }
+.tasks-filters .tasks-dot { width: 9px; height: 9px; }
+.tasks-filters button:not(.on) .tasks-dot { opacity: .45; }
+/* a priority with nothing in the tab open: dim, still a button */
+.tasks-filters button.zero:not(.on) { opacity: .5; }
+/* a menu's closed button draws its icon or mark before its words */
+.tasks-show .select-value { display: inline-flex; align-items: center; gap: 6px; }
+
+/* a project where the person is away: a dim chip in the warning colour, not a filter; its card on hover or focus */
+.tasks-away {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: var(--btn-h-sm); padding: 0 11px; border-radius: var(--radius-pill);
+  font-size: var(--fs-sm); cursor: not-allowed; outline: none; color: color-mix(in srgb, var(--warning) 70%, var(--text-muted));
+  background: color-mix(in srgb, var(--warning) 9%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+}
+.tasks-filters .tasks-away { border: 0; border-radius: var(--radius-sm); margin-inline-start: 3px; }
+.tasks-away .project-mark { opacity: .6; }
+.tasks-away .state-dot { background: var(--warning); }
+.tasks-away:focus-visible { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--warning); }
+.tasks-away-pop { position: absolute; top: 100%; inset-inline-start: 0; z-index: 40; padding-top: 8px; display: none; cursor: default; }
+.tasks-away:hover .tasks-away-pop, .tasks-away:focus-within .tasks-away-pop { display: block; }
+.tasks-away-box {
+  display: grid; gap: 8px; justify-items: start; width: 320px; padding: 12px 14px; background: var(--bg-elevated); color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border-light)); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  font-size: var(--fs-sm); line-height: var(--lh);
+}
+.tasks-age { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* the head's count, beside "My tasks" */
+.tasks-page .page-count { color: var(--text-muted); font-size: var(--fs-lg); font-weight: 600; }
+
+/* the tabs: underlined in the accent when chosen, each with its count */
+.task-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
+.task-tabs [role='tab'] {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 2px; margin-bottom: -1px; border: 0;
+  border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-ui); font-weight: 600; cursor: pointer;
+  text-align: center;
+}
+.task-tabs [role='tab'] b { color: var(--text-muted); font-weight: 600; }
+.task-tabs [role='tab'].on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--accent); }
+/* a tab bold and muted; under the pointer, the text's colour: the weight never changes, so nothing moves */
+.task-tabs [role='tab']:hover:not(.on) { color: var(--text-primary); }
+/* To assign is another kind of work, a decision for others: a thin rule before it parts it from the person's own */
+.task-tabs .task-tab-decide { position: relative; margin-inline-start: 12px; }
+.task-tabs .task-tab-decide::before {
+  content: ""; position: absolute; inset-inline-start: -19px; top: 12px; bottom: 12px; width: 1px; background: var(--border-light);
+}
+.task-order { margin: 8px 4px; color: var(--text-muted); font-size: var(--fs-xs); }
+.task-empty { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 28px 8px; color: var(--text-muted); font-size: var(--fs-sm); }
+
+/* the list: six columns aligned down it; a line and a project's branches each take the list's grid */
+/* the project, what it is and the detail share the room in 1 : 1.6 : 2, so a name is read whole at any width and no gap
+   opens between them; the act's and the priority's tags and the
+   time take what their longest needs ("Rewrite", "Urgent", "oldest 12 days ago") */
+.task-list { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.6fr) minmax(0, 2fr) 104px 88px 128px; border-top: 1px solid var(--border); }
+.task-line, .task-branches { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.task-line {
+  position: relative; align-items: center; min-height: 56px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--border);
+  background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-sm); text-align: start;
+}
+.task-line > * { padding-inline-end: 12px; min-width: 0; }
+.task-line:hover { background: var(--bg-hover); }
+.task-line.was { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--text-primary); animation: was 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .task-line.was { animation: none; } }
+.task-project { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: var(--fs-xs); }
+.task-project > :last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-line:hover .project-link { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.task-what { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+/* what is underlined is what opens: the code or the section's name is the line's one link to its task, underlined
+   as base.css's a.code; the rest of the line opens nothing. A ticket's or a check's code is in the accent, a section's
+   name in the text's colour, so the kinds stay apart and the accent is not on every line */
+.task-what a.code { color: var(--accent); }
+.task-what .tasks-section {
+  overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--text-primary);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px;
+}
+.task-detail { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+.task-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-muted { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-quote { flex: none; max-width: 45%; }
+.task-detail .taken { flex: none; white-space: nowrap; }
+.task-bar { flex: none; width: 120px; height: 5px; border-radius: 3px; background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.task-bar i { display: block; height: 100%; background: var(--accent); }
+/* colour for what decides, neutral for what informs: the act expected is a neutral tag, its icon alone in its
+   lane's tone, softened as a badge's text; the priority is the tool's tag in its colour */
+.task-expect { gap: 5px; font-weight: 400; }
+.task-expect .ti { color: color-mix(in srgb, var(--lane, var(--text-muted)) 70%, var(--text-secondary)); }
+/* "Assign ▾": the list's one button in To assign, quiet: a border, its icon in the info colour (design-system.md § 9.1) */
+.task-assign .select-trigger {
+  gap: 5px; min-height: 0; height: 28px; padding: 0 8px; border: 1px solid var(--border-light); background: var(--bg-surface);
+  font-size: var(--fs-xs); font-weight: 600;
+}
+.task-assign .select-trigger .ti-user-share { color: var(--info); }
+.task-assign .select-trigger:hover, .task-assign[data-open] .select-trigger { border-color: var(--info); }
+.task-assign .select-icon { font-size: var(--fs-xs); }
+/* a project's urgent count in To assign: a red tag over the act's and the priority's columns, clear of the time */
+.task-group-urgent { grid-column: span 2; }
+.task-time { color: var(--text-muted); font-size: var(--fs-xs); white-space: nowrap; text-align: end; }
+/* "▷ Continue · INV-100": a section in progress's link to its next check, over the act's and the priority's columns; a
+   text link in the accent, underlined, not a button: it opens a page */
+.task-go-cell { grid-column: span 2; }
+.task-go {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--accent); font-size: var(--fs-xs);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px;
+}
+.task-go:hover { text-decoration-color: currentColor; }
+
+/* To assign: a project's line, its name over two columns; its tasks are branches joined to a line down its column */
+.task-group { cursor: pointer; background: var(--bg-secondary); }
+.task-group:hover { background: var(--bg-hover-head); }
+.task-group-name { grid-column: span 2; display: flex; align-items: center; gap: 7px; color: var(--text-primary); font-weight: 600; }
+.task-group-name .ti { color: var(--text-muted); }
+.task-group .task-title { color: var(--text-secondary); }
+.task-branches .task-line::before { content: ""; position: absolute; inset-inline-start: 16px; top: 0; bottom: 0; width: 1px; background: var(--border-light); }
+.task-branches .task-line:has(+ .pager)::before, .task-branches .task-line:last-child::before { bottom: 50%; }
+.task-branches .task-what { grid-column: 1 / 3; position: relative; padding-inline-start: 36px; }
+.task-branches .task-what::before { content: ""; position: absolute; inset-inline-start: 12px; top: 50%; width: 16px; height: 1px; background: var(--border-light); }
+
+/* the pager under a list: the range on the start side; the lines' choice and the pages on the end side */
+.pager { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 10px 4px; color: var(--text-muted); font-size: var(--fs-xs); }
+.pager .grow { flex: 1; }
+.pager-lines { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: 10px; }
+.pager .icon-btn { width: 28px; height: 28px; }
+.pager .icon-btn:disabled { opacity: .35; cursor: default; }
+.pager-num {
+  min-width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary);
+  font: inherit; font-size: var(--fs-xs); cursor: pointer;
+}
+.pager-num:hover { background: var(--bg-hover); }
+.pager-num.on { background: var(--bg-elevated); color: var(--text-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--border-light); }
+[dir="rtl"] .pager .ti { transform: scaleX(-1); }

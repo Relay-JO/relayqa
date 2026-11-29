@@ -1,0 +1,14 @@
+/* settings.css (layer components): the project settings page (SettingsList.tsx). */
+.settings-intro { margin: -4px 0 12px; }
+/* the handle that drags a line to another place; it is hidden at a phone's width, where the order is not dragged */
+.grip { display: inline-flex; color: var(--text-muted); font-size: var(--icon); cursor: grab; }
+.grip:active { cursor: grabbing; }
+/* a project just created walks the tabs (design-system.md § 9.5): the step on the start side, "Skip" and "Next" on the end side */
+.settings > .foot { display: flex; align-items: center; gap: 8px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+.settings > .foot .grow { flex: 1; color: var(--text-muted); font-size: var(--fs-xs); }
+/* a field typed in is clear to the page's dark with a muted frame, green while typed in (design-system.md § 9.5) */
+.settings input.field { background: transparent; border-color: var(--border); }
+.settings-repo { padding: 12px; }
+@container app (max-width: 760px) {
+  .data-table td:has(.grip) { display: none; }
+}

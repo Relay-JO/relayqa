@@ -1,0 +1,8427 @@
+{
+ "bug/new/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/comment/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/comment/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "bug/new/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/new/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/take/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "new",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/close/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "new",
+    "closed",
+    "Fixed"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/new/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/new/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/set_severity/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/set_severity/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/set_severity/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/set_priority/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/new/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/new/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/not_fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/not_fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/new/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/new/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/new/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/new/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/new/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/needs_info/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "new",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/comment/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/comment/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "bug/needs_info/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/needs_info/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/close/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "needs_info",
+    "closed",
+    "Fixed"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/needs_info/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/needs_info/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/set_severity/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/set_severity/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/set_severity/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/set_priority/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/needs_info/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/needs_info/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/not_fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/not_fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/needs_info/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/needs_info/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/needs_info/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/needs_info/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/needs_info/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/in_progress/comment/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/comment/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/comment/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/assign/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "bug/in_progress/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/in_progress/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/take/developer": {
+  "error": "TICKET_ALREADY_YOURS"
+ },
+ "bug/in_progress/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/start_fix/developer": {
+  "error": "TICKET_ALREADY_STARTED"
+ },
+ "bug/in_progress/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/ready_for_retest/developer": {
+  "error": "AGENT_TEXT_REQUIRED"
+ },
+ "bug/in_progress/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/pause/developer": {
+  "error": "TICKET_REACHED_REQUIRED"
+ },
+ "bug/in_progress/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/resume/developer": {
+  "error": "TICKET_NOT_PAUSED"
+ },
+ "bug/in_progress/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/close/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "bug/in_progress/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/in_progress/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/in_progress/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/set_severity/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/set_severity/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/set_severity/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/set_priority/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/in_progress/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/in_progress/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/in_progress/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/in_progress/not_fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/in_progress/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/not_fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/in_progress/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/in_progress/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/in_progress/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/in_progress/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/in_progress/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/awaiting_retest/comment/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/comment/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/comment/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "bug/awaiting_retest/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/awaiting_retest/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/close/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "awaiting_retest",
+    "closed",
+    "Fixed"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/awaiting_retest/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/awaiting_retest/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/set_severity/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/set_severity/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/set_severity/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/set_priority/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/awaiting_retest/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/fixed/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "fixed",
+    "awaiting_retest",
+    "closed",
+    null
+   ]
+  ],
+  "closed": true
+ },
+ "bug/awaiting_retest/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/fixed/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "bug/awaiting_retest/not_fixed/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "not_fixed",
+    "awaiting_retest",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/awaiting_retest/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/not_fixed/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "bug/awaiting_retest/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/awaiting_retest/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/awaiting_retest/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/awaiting_retest/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/awaiting_retest/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/closed/comment/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/comment/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/comment/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/assign/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/closed/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/close/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/reopen/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "closed",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/closed/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/closed/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/set_severity/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/set_severity/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/set_severity/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/set_priority/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/closed/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/closed/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/not_fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/not_fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/closed/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/closed/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/closed/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/closed/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/closed/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/reopened/comment/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/comment/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/comment/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "bug/reopened/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "bug/reopened/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/take/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "reopened",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/close/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "fixed",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "reopened",
+    "closed",
+    "Fixed"
+   ]
+  ],
+  "closed": true
+ },
+ "bug/reopened/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/defer/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/reopened/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/set_severity/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/set_severity/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/set_severity/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/set_priority/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "bug/reopened/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "bug/reopened/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/not_fixed/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/not_fixed/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "bug/reopened/done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/reopened/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/reopened/not_done/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "bug/reopened/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "bug/reopened/not_done/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/new/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/comment/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/comment/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "enhancement/new/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/new/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/take/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "new",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "enhancement/new/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "new",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/set_severity/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/set_severity/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/set_severity/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/set_priority/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/new/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/new/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/new/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/new/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/new/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/new/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/new/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/new/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "new",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/comment/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/comment/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "enhancement/needs_info/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/needs_info/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "enhancement/needs_info/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "needs_info",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/set_severity/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/set_severity/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/set_severity/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/set_priority/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/needs_info/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/needs_info/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/needs_info/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/needs_info/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/needs_info/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/needs_info/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/needs_info/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/comment/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/comment/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/comment/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/assign/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "enhancement/in_progress/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/in_progress/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/take/developer": {
+  "error": "TICKET_ALREADY_YOURS"
+ },
+ "enhancement/in_progress/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/start_fix/developer": {
+  "error": "TICKET_ALREADY_STARTED"
+ },
+ "enhancement/in_progress/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/ready_for_retest/developer": {
+  "error": "AGENT_TEXT_REQUIRED"
+ },
+ "enhancement/in_progress/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/pause/developer": {
+  "error": "TICKET_REACHED_REQUIRED"
+ },
+ "enhancement/in_progress/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/resume/developer": {
+  "error": "TICKET_NOT_PAUSED"
+ },
+ "enhancement/in_progress/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/close/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "enhancement/in_progress/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/defer/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "enhancement/in_progress/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/set_severity/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/set_severity/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/set_severity/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/set_priority/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/in_progress/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/in_progress/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/in_progress/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/in_progress/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/in_progress/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/in_progress/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/in_progress/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/comment/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/comment/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/comment/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "enhancement/awaiting_retest/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/awaiting_retest/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "enhancement/awaiting_retest/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/set_severity/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/set_severity/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/set_severity/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/set_priority/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/awaiting_retest/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/awaiting_retest/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/awaiting_retest/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/awaiting_retest/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/awaiting_retest/done/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "done",
+    "awaiting_retest",
+    "closed",
+    null
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/awaiting_retest/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/done/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "enhancement/awaiting_retest/not_done/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "not_done",
+    "awaiting_retest",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/awaiting_retest/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/awaiting_retest/not_done/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "enhancement/closed/comment/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/comment/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/comment/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/assign/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/closed/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/close/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/reopen/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "closed",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/closed/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/set_severity/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/set_severity/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/set_severity/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/set_priority/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": true
+ },
+ "enhancement/closed/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/closed/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/closed/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/closed/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/closed/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/closed/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/closed/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/closed/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/comment/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/comment/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/comment/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "enhancement/reopened/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/reopened/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/take/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "reopened",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "enhancement/reopened/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "reopened",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/set_severity/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/set_severity/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/set_severity/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/set_priority/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/reopened/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/reopened/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/reopened/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/reopened/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/reopened/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/reopened/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/reopened/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/reopened/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/comment/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/comment/developer": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/comment/tester": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/assign/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "enhancement/deferred/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "enhancement/deferred/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/reopen/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "deferred",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/set_severity/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/set_severity/developer": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/set_severity/tester": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/set_priority/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "enhancement/deferred/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "enhancement/deferred/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/deferred/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/deferred/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/deferred/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "enhancement/deferred/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "enhancement/deferred/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "enhancement/deferred/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/comment/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/comment/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "new",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "feature/new/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/new/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/take/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "new",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "feature/new/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "new",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/set_severity/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/set_severity/developer": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/set_severity/tester": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/set_priority/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/new/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/new/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/new/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/new/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/new/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/new/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/new/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/new/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/comment/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "new",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/comment/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/comment/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "feature/needs_info/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/needs_info/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "feature/needs_info/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "needs_info",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/set_severity/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/set_severity/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/set_severity/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/set_priority/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/needs_info/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/needs_info/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/needs_info/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/needs_info/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/needs_info/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/needs_info/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/needs_info/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/needs_info/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/in_progress/comment/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/comment/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/comment/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "in_progress",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/assign/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "feature/in_progress/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/in_progress/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/take/developer": {
+  "error": "TICKET_ALREADY_YOURS"
+ },
+ "feature/in_progress/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/start_fix/developer": {
+  "error": "TICKET_ALREADY_STARTED"
+ },
+ "feature/in_progress/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/ready_for_retest/developer": {
+  "error": "AGENT_TEXT_REQUIRED"
+ },
+ "feature/in_progress/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/pause/developer": {
+  "error": "TICKET_REACHED_REQUIRED"
+ },
+ "feature/in_progress/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/resume/developer": {
+  "error": "TICKET_NOT_PAUSED"
+ },
+ "feature/in_progress/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/close/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "feature/in_progress/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/in_progress/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/defer/owner": {
+  "error": "AGENT_AT_WORK"
+ },
+ "feature/in_progress/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/set_severity/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/set_severity/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/set_severity/tester": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/set_priority/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/in_progress/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/in_progress/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/in_progress/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/in_progress/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/in_progress/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/in_progress/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/in_progress/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/in_progress/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/in_progress/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/in_progress/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/comment/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/comment/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/comment/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "feature/awaiting_retest/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/awaiting_retest/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "feature/awaiting_retest/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/set_severity/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/set_severity/developer": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/set_severity/tester": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/set_priority/owner": {
+  "status": "awaiting_retest",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/awaiting_retest/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/awaiting_retest/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/awaiting_retest/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/awaiting_retest/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/awaiting_retest/done/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "done",
+    "awaiting_retest",
+    "closed",
+    null
+   ]
+  ],
+  "closed": true
+ },
+ "feature/awaiting_retest/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/done/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "feature/awaiting_retest/not_done/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": "a1b2c3d",
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "not_done",
+    "awaiting_retest",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/awaiting_retest/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/awaiting_retest/not_done/tester": {
+  "error": "HELD_BY_ANOTHER"
+ },
+ "feature/closed/comment/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/comment/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/comment/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/assign/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/closed/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/close/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/reopen/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "closed",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/closed/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/set_severity/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/set_severity/developer": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/set_severity/tester": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/set_priority/owner": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "done",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": true
+ },
+ "feature/closed/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/closed/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/closed/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/closed/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/closed/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/closed/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/closed/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/closed/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/comment/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/comment/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/comment/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/request_info/owner": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/request_info/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/request_info/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "request_info",
+    "reopened",
+    "needs_info",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/assign/owner": {
+  "error": "ASSIGNEE_IS_AN_AGENT"
+ },
+ "feature/reopened/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/reopened/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/take/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "taken",
+    null,
+    null,
+    null
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/start_fix/developer": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "reopened",
+    "in_progress",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "feature/reopened/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/reopen/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/defer/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "defer",
+    "reopened",
+    "deferred",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/set_severity/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/set_severity/developer": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/set_severity/tester": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/set_priority/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/reopened/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/reopened/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/reopened/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/reopened/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/reopened/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/reopened/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/reopened/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/reopened/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/comment/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/comment/developer": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/comment/tester": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/request_info/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/request_info/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/request_info/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/assign/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/assign/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/assign/tester": {
+  "error": "PERMISSION_DENIED_RELATION"
+ },
+ "feature/deferred/take/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/take/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/take/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/start_fix/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/start_fix/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/start_fix/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/ready_for_retest/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/ready_for_retest/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/ready_for_retest/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/pause/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/pause/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/pause/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/resume/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/resume/developer": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/resume/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/give_back/owner": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/give_back/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/give_back/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/close/owner": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "feature/deferred/close/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/close/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/reopen/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "deferred",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/reopen/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/reopen/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/defer/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/defer/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/defer/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/set_severity/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/set_severity/developer": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/set_severity/tester": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "severity_changed",
+    null,
+    null,
+    "major → major"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/set_priority/owner": {
+  "status": "deferred",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "urgent",
+  "duplicate_of": null,
+  "events": [
+   [
+    "priority_changed",
+    null,
+    null,
+    "soon → urgent"
+   ]
+  ],
+  "closed": false
+ },
+ "feature/deferred/set_priority/developer": {
+  "error": "AGENT_NOT_ALLOWED"
+ },
+ "feature/deferred/set_priority/tester": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/deferred/fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/deferred/not_fixed/owner": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/deferred/not_fixed/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/not_fixed/tester": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "feature/deferred/done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/not_done/owner": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "feature/deferred/not_done/developer": {
+  "error": "PERMISSION_DENIED"
+ },
+ "feature/deferred/not_done/tester": {
+  "error": "TICKET_ACTION_NOT_ALLOWED"
+ },
+ "gap/comment_empty": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/comment_blank": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/request_info_no_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/reopen_no_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/defer_no_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/ready_for_retest_no_commit": {
+  "error": "TICKET_COMMIT_REQUIRED"
+ },
+ "gap/start_fix_with_body": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "start_fix",
+    "new",
+    "in_progress",
+    "قيد العمل"
+   ]
+  ],
+  "closed": false
+ },
+ "gap/set_severity_none": {
+  "error": "TICKET_SEVERITY_REQUIRED"
+ },
+ "gap/set_severity_unknown": {
+  "error": "SEVERITY_UNKNOWN"
+ },
+ "gap/set_priority_none": {
+  "error": "PRIORITY_UNKNOWN"
+ },
+ "gap/set_priority_unknown": {
+  "error": "PRIORITY_UNKNOWN"
+ },
+ "gap/close_no_reason": {
+  "error": "CLOSE_REASON_REQUIRED"
+ },
+ "gap/close_unknown_reason": {
+  "error": "CLOSE_REASON_UNKNOWN"
+ },
+ "gap/close_reason_not_for_an_enhancement": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "gap/close_reason_not_for_a_bug": {
+  "error": "CLOSE_REASON_KIND"
+ },
+ "gap/close_duplicate_no_origin": {
+  "error": "DUPLICATE_OF_REQUIRED"
+ },
+ "gap/close_duplicate_of_nothing": {
+  "error": "TICKET_NOT_FOUND"
+ },
+ "gap/close_duplicate_of_another": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "duplicate",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": "BUG-001",
+  "events": [
+   [
+    "close",
+    "new",
+    "closed",
+    "Duplicate · BUG-001"
+   ]
+  ],
+  "closed": true
+ },
+ "gap/close_with_a_note_and_a_body": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "by_design",
+  "resolution": "سلوك مقصود",
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "new",
+    "closed",
+    "By design\nسلوك مقصود\nشرح"
+   ]
+  ],
+  "closed": true
+ },
+ "gap/close_from_deferred": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "wont_do",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "deferred",
+    "closed",
+    "Won't do"
+   ]
+  ],
+  "closed": true
+ },
+ "gap/reopen_a_deferred_enhancement": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reopen",
+    "deferred",
+    "reopened",
+    "x"
+   ]
+  ],
+  "closed": false
+ },
+ "gap/fixed_no_build": {
+  "error": "TICKET_BUILD_REQUIRED"
+ },
+ "gap/fixed_blank_build": {
+  "error": "TICKET_BUILD_REQUIRED"
+ },
+ "gap/not_fixed_no_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "gap/done_on_a_bug": {
+  "error": "TICKET_ACTION_KIND"
+ },
+ "gap/close_duplicate_of_itself": {
+  "error": "DUPLICATE_OF_SELF"
+ },
+ "gap/not_found": {
+  "error": "TICKET_NOT_FOUND"
+ },
+ "gap/close_in_arabic": {
+  "status": "closed",
+  "ball": {
+   "people": [],
+   "owners": false
+  },
+  "close_reason": "by_design",
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "close",
+    "new",
+    "closed",
+    "سلوك مقصود"
+   ]
+  ],
+  "closed": true
+ },
+ "reply/from_new/owner": {
+  "status": "new",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "new",
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_new/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_new/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_new/owner_without_a_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "reply/from_in_progress/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "in_progress",
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_in_progress/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_in_progress/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_in_progress/owner_without_a_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "reply/from_reopened/owner": {
+  "status": "reopened",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "reopened",
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_reopened/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_reopened/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/from_reopened/owner_without_a_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "reply/asked_twice/owner": {
+  "status": "in_progress",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "reply",
+    "needs_info",
+    "in_progress",
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/asked_twice/developer": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/asked_twice/tester": {
+  "status": "needs_info",
+  "ball": {
+   "people": [
+    "owner"
+   ],
+   "owners": false
+  },
+  "close_reason": null,
+  "resolution": null,
+  "severity": "major",
+  "commit_ref": null,
+  "priority": "soon",
+  "duplicate_of": null,
+  "events": [
+   [
+    "comment",
+    null,
+    null,
+    "كروم"
+   ]
+  ],
+  "closed": false
+ },
+ "reply/asked_twice/owner_without_a_body": {
+  "error": "TICKET_BODY_REQUIRED"
+ },
+ "retest/field_pass": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field pass: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/field_pass_no_note": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field pass_no_note: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/field_fail": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field fail: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/field_note": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field note: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/field_na": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field na: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/field_unclear": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "field unclear: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/pass_while_in_progress": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "in_progress",
+   "ball": {
+    "people": [
+     "dev"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "not waiting: سقط",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سقط",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_all_pass": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario all_pass — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_step_na": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario step_na — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_step_fail": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario step_fail — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_step_note": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario step_note — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_step_unclear": {
+  "ticket_changes": [],
+  "ticket": {
+   "status": "awaiting_retest",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario step_unclear — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ],
+    [
+     "ready_for_retest",
+     "in_progress",
+     "awaiting_retest",
+     "a1b2c3d\n\nجاهز",
+     null
+    ]
+   ]
+  }
+ },
+ "retest/scenario_opened_ticket": {
+  "ticket": {
+   "status": "in_progress",
+   "ball": {
+    "people": [
+     "dev"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "scenario opened — step 2: هنا",
+   "severity": "major",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "هنا",
+     1
+    ],
+    [
+     "start_fix",
+     "new",
+     "in_progress",
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "retest/fail_opens_a_bug": {
+  "ticket_changes": [
+   {
+    "code": "BUG",
+    "change": "opened"
+   }
+  ],
+  "ticket": {
+   "status": "new",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "bug",
+   "title": "fresh fail: سطر أول",
+   "severity": "blocker",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "سطر أول\nسطر ثان",
+     1
+    ]
+   ]
+  }
+ },
+ "retest/note_opens_a_enhancement": {
+  "ticket_changes": [
+   {
+    "code": "ENH",
+    "change": "opened"
+   }
+  ],
+  "ticket": {
+   "status": "new",
+   "ball": {
+    "people": [
+     "owner"
+    ],
+    "owners": false
+   },
+   "close_reason": null,
+   "kind": "enhancement",
+   "title": "fresh note enhancement: ملاحظة",
+   "severity": "minor",
+   "opened_round_number": 1,
+   "events": [
+    [
+     "opened",
+     null,
+     "new",
+     "ملاحظة",
+     1
+    ]
+   ]
+  }
+ },
+ "retest/fail_on_a_covered_check": {
+  "first": [
+   {
+    "code": "BUG",
+    "change": "opened"
+   }
+  ],
+  "second": []
+ },
+ "retest/pass_with_no_tickets": {
+  "ticket_changes": []
+ }
+}

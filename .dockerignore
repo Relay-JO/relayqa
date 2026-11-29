@@ -1,0 +1,12 @@
+.git
+.env
+**/node_modules
+**/__pycache__
+**/*.pyc
+api/.venv
+api/tests
+web/dist
+data
+.scratch
+design
+docs

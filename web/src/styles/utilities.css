@@ -1,0 +1,28 @@
+/* utilities.css (layer utilities): spacing, direction and alignment for the pages, so no page writes a style of its
+   own. The layer sits above the components, so a class a page adds always wins over a component's own rule — wherever
+   either is written. */
+.m0 { margin: 0; }
+.mt-xs { margin-top: 4px; } .mt-sm { margin-top: 8px; } .mt { margin-top: 14px; } .mt-lg { margin-top: 22px; }
+.mb-sm { margin-bottom: 8px; } .mb { margin-bottom: 14px; }
+.ms { margin-inline-start: 8px; } .ms-lg { margin-inline-start: 18px; } .ms-auto { margin-inline-start: auto; }
+.row { display: flex; align-items: center; gap: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.nowrap { white-space: nowrap; }
+.block { display: block; }
+.contents { display: contents; }
+.self-center { align-self: center; }
+.self-start { align-self: start; }
+.dim { opacity: .5; }
+/* words for a screen reader alone: out of the flow, so they move nothing. A bar tab's name is one at the project row's
+   narrowest step (bar.css): it leaves the eye and stays the link's name, its icon being silent */
+.sr-only, [data-s3] .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.accent { color: var(--accent); }
+.sec { color: var(--text-secondary); }
+.prose { margin: 0; line-height: var(--lh-long); }
+.link-box { display: block; margin-bottom: 8px; }
+.link-box:hover { border-color: var(--border-light); }
+.below { display: inline-block; margin-top: 6px; }
+.desc { max-width: 720px; }
+.layer { font-weight: 700; }

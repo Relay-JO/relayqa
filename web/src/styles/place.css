@@ -1,0 +1,127 @@
+/* place.css (layer components): a section's or branch's page (NodePage.tsx and the components it draws; docs/design-system.md § 9.2). The path, the description, the prerequisites band, the forms that open in place, the "⋯" menu, the result chips'
+   row, the branches' table with each branch's checks as cells, and a kind's tickets. The head and the ribbon are the
+   round's page's (tiles.css). */
+.place-page { display: grid; gap: 0; }
+.place-trail { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; color: var(--text-muted); font-size: var(--fs-ui); }
+.place-trail a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.place-trail a:hover { color: var(--accent); }
+.place-trail b { color: var(--text-primary); }
+.place-desc { margin: 10px 0 0; padding: 8px 12px; max-width: 70ch; border-radius: var(--radius); background: var(--bg-inset); color: var(--text-secondary); font-size: var(--fs-ui); }
+.place-meta { margin: -14px 0 20px; color: var(--text-muted); font-size: var(--fs-sm); }
+.place-meta b { color: var(--danger); }
+.place-show { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.place-show .chips, .place-show .scope-buttons { margin: 0; }
+
+/* the prerequisites band: one folded line once every active one is ticked, otherwise the groups by where each was written */
+.place-pre {
+  margin: 0 0 22px; padding: 14px 16px; border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border)); background: color-mix(in srgb, var(--warning) 6%, var(--bg-surface));
+}
+.place-pre.done, .place-pre.none { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 9px 14px; color: var(--text-secondary); font-size: var(--fs-ui); }
+.place-pre.done { border-color: color-mix(in srgb, var(--success) 35%, var(--border)); background: color-mix(in srgb, var(--success) 6%, var(--bg-surface)); }
+.place-pre.done > i { color: var(--success); }
+.place-pre.none { border-color: var(--border); background: var(--bg-inset); }
+.place-pre-h { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.place-pre-h > i { color: var(--warning); }
+.place-pre-h .muted { font-size: var(--fs-sm); }
+.place-pre-from { display: flex; align-items: center; gap: 4px; padding: 8px 0 2px; color: var(--text-muted); font-size: var(--fs-xs); }
+.place-pre-from a { color: var(--accent); }
+.place-pre-item { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--border); }
+.place-pre-item b { font-weight: 600; font-size: var(--fs-ui); }
+.place-pre-item small { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
+.place-pre-item.on b { color: var(--text-secondary); }
+.place-pre-item.dim { opacity: .55; }
+.place-pre-item.live { cursor: pointer; }
+.place-tick {
+  width: 22px; height: 22px; margin-top: 1px; display: grid; place-items: center; padding: 0; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-light); background: var(--bg-primary); color: var(--on-accent); font-weight: 700; font-size: var(--fs-sm); cursor: pointer;
+}
+.place-tick:disabled { cursor: default; }
+.place-tick.on { background: var(--success); border-color: var(--success); }
+.place-pre-add { margin-top: 10px; }
+.place-pre-note { margin: 8px 0 0; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* assigning and giving back, in place: a framed block under the head or under the picked bar (PartForms.tsx) */
+.place-act { margin: 0 0 16px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: var(--radius); background: var(--bg-surface); }
+.place-act h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: var(--fs-ui); }
+.place-act p { margin: 0 0 8px; }
+.place-act .hint-line { margin: 0 0 8px; }
+.place-act .opts { margin: 0 0 10px; gap: 4px; max-height: 268px; overflow-y: auto; }
+.place-act input.field[type=search] { width: 100%; margin: 0 0 8px; }
+/* a tester on one line: the name, then its state; six rows show, then the list scrolls */
+.place-act .opt { align-items: center; flex-wrap: wrap; column-gap: 11px; padding: 6px 12px; }
+.place-act .opt input { margin: 0; }
+.place-act .opt > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.place-act .opt .d { display: inline; }
+.place-act .note-box { margin: 0 0 8px; }
+.place-act textarea { min-height: 56px; width: 100%; }
+.place-act-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+
+/* the "⋯" menu of the head */
+.place-more { position: relative; display: inline-flex; }
+.place-menu {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 40; width: 260px; padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); box-shadow: var(--shadow-pop);
+}
+.place-menu > button, .place-menu > .hint-anchor > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--text-primary); font: inherit; font-size: var(--fs-ui); text-align: start; cursor: pointer;
+}
+.place-menu > button:hover, .place-menu > .hint-anchor > button:hover { background: var(--bg-hover); }
+.place-menu hr { margin: 6px 0; border: 0; border-top: 1px solid var(--border); }
+.place-menu .foot-note { padding: 6px 10px 2px; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* the branches' table: a head row, then each place's row with its checks as cells under it */
+.place-branches { display: grid; }
+.place-brow {
+  display: grid; grid-template-columns: 170px 1fr 70px 56px 56px 60px 90px; gap: 12px; align-items: center; padding: 10px 4px;
+  border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--text-secondary);
+}
+.place-brow.compact { grid-template-columns: 170px 1fr 70px; }
+/* a place's row opens and folds its checks */
+.place-brow[role="button"] { cursor: pointer; }
+.place-brow.head { border-top: 0; color: var(--text-muted); font-size: var(--fs-xs); }
+.place-brow .bar { height: 6px; }
+.place-bname { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; font-size: var(--fs-ui); text-decoration: none; }
+.place-bname .badge { margin-inline-start: 0; }
+.place-out { color: var(--text-muted); font-size: var(--fs-xs); font-weight: 400; }
+.own-l { color: var(--text-muted); font-size: var(--fs-ui); font-weight: 600; }
+.place-bsec { margin-bottom: 18px; }
+.place-bsec > .place-cells { margin-top: 8px; }
+.place-bsec.sub { margin-inline-start: 22px; }
+.place-bsec.dis, .place-bsec.out { opacity: .55; }
+.place-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+
+/* a check as a cell: its edge and its tint are its result's tone, a dashed frame says it has none */
+.place-cell {
+  position: relative; display: grid; gap: 6px; align-content: start; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--text-primary);
+  background: color-mix(in srgb, var(--tone, var(--text-muted)) 9%, var(--bg-primary)); border: 1px solid color-mix(in srgb, var(--tone, var(--text-muted)) 38%, transparent);
+  border-inline-start: 4px solid var(--tone, var(--text-muted));
+}
+.place-cell.none { background: var(--bg-inset); border: 1px dashed var(--border-light); border-inline-start: 4px solid var(--border-light); }
+.place-cell.out { opacity: .5; }
+.place-cell.next { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent); }
+.place-cell.was { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-primary); }
+.place-cell:hover { border-color: var(--tone, var(--border-light)); }
+.place-cell .c { display: flex; align-items: center; gap: 6px; font: 600 var(--fs-sm) var(--font-mono); color: var(--tone, var(--text-muted)); }
+.place-cell.none .c { color: var(--text-muted); }
+.place-cell .c .r { margin-inline-start: auto; font: 600 var(--fs-xs) var(--font-sans); }
+.place-cell .t { font-size: var(--fs-ui); line-height: 1.45; overflow-wrap: anywhere; }
+.place-cell .marks { display: flex; flex-wrap: wrap; gap: 4px; }
+.place-cell .f, .place-cell .w { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: var(--fs-xs); color: var(--text-muted); }
+/* the note is one line, cut with an ellipsis. Its tooltip wrapper is the cell's grid item and does the cutting: left to the
+   inline-flex it is elsewhere, the cell's one column takes the whole note's width and the note stands outside the cell */
+.place-cell > .hint-anchor { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place-cell .n { font-size: var(--fs-xs); color: var(--text-secondary); }
+.place-cell .w .btn { height: 24px; padding: 0 8px; font-size: var(--fs-xs); }
+.place-cell .mine-star { position: static; font-size: var(--fs-ui); text-shadow: none; }
+.place-pick { position: absolute; top: 10px; inset-inline-end: 10px; width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* a kind's tickets: one line each */
+.place-tlist .row {
+  display: grid; grid-template-columns: 76px 96px 1fr auto 150px; gap: 12px; align-items: center; padding: 11px 4px;
+  border-top: 1px solid var(--border); font-size: var(--fs-ui); text-decoration: none; color: inherit;
+}
+.place-tlist .row small { display: block; color: var(--text-muted); font-size: var(--fs-xs); }
+.place-tfoot { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: var(--fs-sm); }
+.place-tfoot .more { margin-inline-start: auto; color: var(--accent); text-decoration: none; }

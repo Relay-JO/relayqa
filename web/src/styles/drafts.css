@@ -1,0 +1,57 @@
+/* The review of a batch of drafts (docs/design-system.md § 9.5): the page's own pieces; its lines and cards are the library's. */
+.dr-tag { font-size: var(--fs-xs); border: 1px dashed var(--accent); color: var(--accent); border-radius: 999px; padding: 0 8px; white-space: nowrap; line-height: 1.6; }
+.dr-page { max-width: 1200px; margin: 0 auto; }
+.dr-back { display: inline-flex; gap: 4px; align-items: center; margin-bottom: 6px; }
+.dr-impact { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 16px; }
+.dr-impact i { margin-top: 3px; }
+.dr-round { display: block; }
+.dr-next { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; color: var(--text-muted); font-size: var(--fs-sm); }
+
+.dr-split { display: grid; grid-template-columns: minmax(360px, 440px) 1fr; gap: 16px; align-items: start; }
+.dr-split .library-card, .dr-split .library-pane, .dr-split .library-pane-body { min-height: 0; height: auto; max-height: none; }
+.dr-split .library-list { flex: none; overflow: visible; }
+.dr-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.dr-side { position: sticky; top: 12px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+
+.dr-card { min-height: 0; height: auto; max-height: none; display: block; overflow: hidden; }
+.dr-card .library-ph { display: flex; align-items: center; gap: 8px; }
+.dr-card .chk { margin: 0; }
+.dr-card .ty-strip { padding-inline: 14px; }
+.dr-card .lc-line.chk.dr { gap: 8px; cursor: pointer; }
+.dr-card button.lc-line { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: none; font: inherit; text-align: start; cursor: pointer; }
+.dr-card .lc-line.chk.fresh .code { color: var(--success); }
+
+/* a line chosen by a click on it: the words are its button, drawn as words */
+.dr-choose { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+
+/* 10 lines of the library's, then the list scrolls inside */
+.dr-split .library-list.dr-scroll10 { max-height: 480px; overflow-y: auto; position: relative; scrollbar-width: thin; scrollbar-color: var(--border-light) transparent; }
+.dr-scroll10.more-below { mask-image: linear-gradient(to bottom, var(--text-primary) 82%, transparent); }
+.dr-more { display: flex; width: 100%; justify-content: center; align-items: center; gap: 6px; padding: 8px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.dr-keys { padding: 6px 14px 8px; color: var(--text-muted); font-size: var(--fs-xs); text-align: center; }
+.dr-tools { padding: 8px 14px 0; }
+.dr-tools .library-search { width: 100%; }
+.dr-new { font-size: var(--fs-xs); color: var(--success); white-space: nowrap; }
+.dr-empty { padding: 14px; color: var(--text-muted); margin: 0; }
+.dr-sub { display: flex; align-items: center; gap: 8px; padding: 10px 14px 6px; color: var(--text-muted); font-size: var(--fs-sm); border-top: 1px solid var(--border); }
+
+.dr-report { padding: 0; min-height: 0; height: auto; display: block; }
+.dr-report .library-ph { display: flex; align-items: center; gap: 8px; }
+.dr-tally { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.dr-tally span { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-sm); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); }
+.dr-tally .a { color: var(--success); }
+.dr-tally .e { color: var(--info); }
+.dr-tally .r { color: var(--danger); }
+.dr-tally .j { color: var(--text-muted); }
+.dr-log { max-height: 260px; overflow-y: auto; scrollbar-width: thin; }
+.dr-log .lc-line { cursor: default; }
+.dr-log button.lc-line { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: none; font: inherit; text-align: start; cursor: pointer; }
+.dr-log .gone { text-decoration: line-through; color: var(--text-muted); }
+.dr-log .what { font-size: var(--fs-xs); white-space: nowrap; }
+.dr-log .what.a { color: var(--success); }
+.dr-log .what.e { color: var(--info); }
+.dr-log .what.r { color: var(--danger); }
+
+.dr-done { text-align: center; padding: 40px 20px; }
+.dr-done h2 { justify-content: center; }
+.dr-done i { font-size: var(--fs-title); color: var(--success); }

@@ -1,0 +1,8 @@
+{
+  "name": "relayqa-mcp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "RelayQA's MCP connection and two skills, /qa-checks and /qa-fix, which carry the method; the tool carries the rules",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json"
+}

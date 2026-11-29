@@ -1,0 +1,134 @@
+/* check.css (layer components): the open check's own parts (CheckPage.tsx, RoundStrip.tsx, LanguageButton.tsx,
+   PrerequisitesBand.tsx's line; docs/design-system.md § 9.3) — the strip's line, its switch and its search, the head with its path and
+   facts, the language button and its list, the folded prerequisites, the cards under the result and the save foot.
+   Every class starts with `.check-`. The shell's places are open.css's. */
+
+/* ── the strip: one line of the round's checks, each section's name stuck at its start, each run under its branch (design-system.md § 9.3) ── */
+.check-strip-line { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: flex-end; gap: 14px; overflow-x: auto;
+  padding: 10px 2px 11px; scrollbar-width: none; }
+.check-strip-section { display: flex; align-items: flex-end; gap: 10px; flex: none; }
+.check-strip-section > b { position: sticky; inset-inline-start: 0; z-index: 1; align-self: stretch; display: grid; place-content: center;
+  padding: 0 8px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-muted); font-size: var(--fs-xs);
+  font-weight: 600; white-space: nowrap; box-shadow: calc(8px * var(--flip, 1)) 0 8px var(--bg-primary); }
+.check-strip-section.on > b { color: var(--text-primary); }
+.check-strip-group { display: grid; gap: 4px; flex: none; }
+.check-strip-group > small { color: var(--text-muted); font-size: var(--fs-group); white-space: nowrap; }
+.check-strip-row { display: flex; gap: 3px; }
+.check-strip-row .tile .tk { width: 8px; height: 8px; top: -3px; inset-inline-end: -3px; box-shadow: 0 0 0 2px var(--bg-primary); }
+.check-strip-row .tile.here { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--text-primary); }
+.check-strip-row .tile.next { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent); }
+/* a check not yet checked: its dashed frame alone, no fill (design-system.md § 9.3) */
+.check-strip-row .tile.none { background: none; }
+/* none of the scope's in the branch: the sentence in the tiles' row, as high as a tile, so nothing under the strip moves */
+.check-strip-none { color: var(--text-muted); white-space: nowrap; }
+.check-strip-row .check-strip-none { height: 30px; display: flex; align-items: center; }
+/* the strip's search: the checks the server finds, listed under the field as the bar's search lists them; a row's path
+   shrinks before its title, and the list never scrolls sideways */
+.strip-hits { position: absolute; top: calc(100% + 4px); inset-inline-end: 0; z-index: 20; display: grid; gap: 2px; width: 420px;
+  max-height: 60vh; overflow: auto; overflow-x: hidden; padding: 6px; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--bg-elevated);
+  box-shadow: var(--shadow-pop); }
+.strip-hits a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); color: var(--text-primary);
+  text-decoration: none; font-size: var(--fs-sm); }
+.strip-hits a:hover, .strip-hits a:focus-visible { background: var(--bg-hover); }
+.strip-hits .grow { flex: 1 1 40%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip-hits small { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: var(--fs-xs); white-space: nowrap; }
+.strip-hits-none { margin: 6px 8px; color: var(--text-muted); font-size: var(--fs-sm); }
+
+/* the strip's map: a section's line, its branches each with its bar and its count, the
+   open place lit; past 70% of the window the list scrolls; a long name ends in "…" before the bar */
+.places-menu.ctx-menu { width: 340px; max-height: 70vh; overflow-y: auto; }
+.places-menu button { min-height: 30px; padding-block: 4px; }
+.places-menu button.sec { font-weight: 600; }
+.places-menu button:not(.sec) { color: var(--text-secondary); font-size: var(--fs-xs); }
+.places-menu button.here { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text-primary); }
+.places-menu .ctx-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.places-menu .result-bar { flex: none; width: 44px; min-width: 44px; height: 4px; }
+.places-menu .ctx-count { min-width: 42px; margin-inline-start: 0; text-align: end; color: var(--text-muted); font-weight: 400; }
+/* past 12 places a field stands over the list, staying in view as the list scrolls under it */
+.places-find { position: sticky; top: -6px; z-index: 1; display: grid; gap: 6px; margin: -6px -6px 4px; padding: 6px; background: var(--bg-elevated); }
+.places-find > .project-search { max-width: none; height: 30px; margin: 0; }
+.places-find > small { padding: 4px 8px; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* ── the pinned bar's content ── */
+.check-pin-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-ui); }
+.check-pin-one { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: var(--fs-sm); }
+
+/* ── the head: the line of facts above the title, the title, the moves at the line's end; the facts under it ── */
+.check-head { display: flex; align-items: center; gap: 8px; }
+.check-head > .grow { flex: 1; min-width: 0; }
+.check-head h2 { margin: 0; font-size: var(--fs-title); line-height: 1.35; overflow-wrap: anywhere; }
+.check-head h2 .code { font-size: inherit; }
+.check-path { margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-sm); }
+.check-facts { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 0 16px; color: var(--text-secondary); font-size: var(--fs-sm); }
+.check-facts > span, .check-facts > a { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.check-facts > a:hover .code { text-decoration: underline; }
+.check-facts > .check-acts { gap: 8px; }
+
+/* ── the body: one column of cards, 14px apart ── */
+.check-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.check-body > * { margin: 0; }
+.check-body .step-card.open { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.check-body .seg .btn[disabled] { opacity: .45; }
+/* the review's colours (design-system.md § 9.3): the cards frames with no fill, each card's title on a 44px group line, the text
+   boxes a faint fill with no frame, a field clear, a button that is not primary nor chosen a frame with no fill */
+.check-body .card { background: none; box-shadow: none; }
+.check-body .card > h2:first-child, .check-body .card > div:first-child > h2:first-child {
+  min-height: 44px; margin: -20px -20px 16px; padding: 0 20px; background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0; font-size: var(--fs-sm);
+}
+.check-body .step-head-row:has(> .step-head[aria-expanded='true']) { background: var(--bg-secondary); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.check-body .note-box:not(.link-box) { background: color-mix(in srgb, var(--text-primary) 2.5%, transparent); border-color: transparent; }
+.check-body .link-box, .check-body textarea, .check-body .drop, .check-body th { background: transparent; }
+.check-body .btn:not(.primary):not(.on) { background: none; }
+.check-key { padding: 0 4px; margin-inline: 2px; font-size: var(--fs-group); }
+
+/* ── the language: one button, its list under it ── */
+.check-lang-row .field-label { margin-top: 0; }
+.check-lang { position: relative; display: inline-flex; }
+.check-lang-btn { gap: 8px; height: 38px; }
+.check-lang-btn b { font-weight: 700; }
+.check-lang-btn .badge { font-size: var(--fs-group); }
+.check-lang.pin .check-lang-btn { height: var(--btn-h); }
+.check-lang-menu { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 40; width: 300px; padding: 10px; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--bg-elevated); box-shadow: var(--shadow-pop); }
+.check-lang-menu h3 { margin: 6px 10px; color: var(--text-faint); font-size: var(--fs-group); font-weight: 600; }
+.check-lang-menu > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 6px 10px; border: 0; border-radius: var(--radius); background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-ui); text-align: start; cursor: pointer; }
+.check-lang-menu > button:hover { background: var(--bg-hover); }
+.check-lang-menu > button.on { background: color-mix(in srgb, var(--accent) 11%, var(--bg-surface)); }
+.check-lang-menu .grow { flex: 1; }
+.check-lang-menu .ck { width: 18px; }
+.check-lang-menu .foot-note { padding: 6px 10px 2px; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* ── the prerequisites folded into one line: it opens by itself while one is not ready ── */
+.check-pre { padding: 0; }
+.check-pre-h { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; }
+.check-pre-h > i:first-child { color: var(--warning); }
+.check-pre.open .check-pre-h { border-bottom: 1px solid var(--border); }
+.check-pre.ready { border-color: color-mix(in srgb, var(--info) 35%, var(--border)); background: color-mix(in srgb, var(--info) 5%, transparent); }
+.check-pre.ready .check-pre-h > i:first-child { color: var(--success); }
+.check-pre .place-pre-g { padding: 0 14px 6px; }
+.check-pre .place-pre-item { padding: 6px 0; align-items: center; }
+.check-pre .place-pre-item > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.check-pre .place-pre-item small { display: inline; font-size: var(--fs-xs); }
+
+/* ── under the result: tickets and history side by side, the versions across (rounds 5 and 41) ── */
+.check-refs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.check-refs > .card { margin: 0; min-width: 0; }
+.check-refs > .wide { grid-column: 1 / -1; }
+.check-elem { margin-bottom: 6px; }
+
+/* ── the save foot: its buttons, then the line under them ── */
+.check-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.check-foot .btn { height: var(--btn-h); }
+.check-foot-hint { flex: 1; min-width: 0; color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.5; }
+.check-foot-away { color: var(--warning); }
+
+/* ── joined steps (design-system § 9.3): the pill in a step's head, the joined step's box, and its quote ── */
+.join-link {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 2px 9px; border: 1px solid var(--border);
+  border-radius: 999px; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.join-link.on { border-color: var(--accent); color: var(--accent); cursor: default; }
+.join-box { display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius); }
+.join-box .ti-link { color: var(--accent); margin-inline-end: 6px; }
+.join-quote { padding: 6px 10px; border-inline-start: 3px solid var(--border); background: var(--bg-inset); color: var(--text-muted); font-size: var(--fs-sm); }
+.join-split { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

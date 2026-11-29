@@ -1,0 +1,19 @@
+/* toasts.css (no layer): the toasts (Sonner, AppToaster.tsx). Sonner injects its own styles outside any layer, and a
+   rule in a layer always loses to those, so these stay outside the layers too and win by their selectors. */
+/* ── toasts (Sonner, AppToaster.tsx): the library's layout and motion, the tool's colours and type ── */
+html [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--bg-elevated); --normal-bg-hover: var(--bg-secondary);
+  --normal-border: var(--border-light); --normal-border-hover: var(--border-light);
+  --normal-text: var(--text-primary); --border-radius: var(--radius-lg); --width: 380px;
+  font-family: var(--font-sans);
+}
+html [data-sonner-toast][data-styled='true'] {
+  align-items: flex-start; gap: 11px; padding: 13px 14px; font-size: var(--fs-ui); line-height: var(--lh); box-shadow: var(--shadow-pop);
+}
+html [data-sonner-toast][data-styled='true'] [data-title] { font-weight: 600; }
+html [data-sonner-toast][data-styled='true'] [data-description] { color: var(--text-secondary); font-size: var(--fs-sm); margin-top: 2px; }
+html [data-sonner-toast] [data-icon] { font-size: var(--icon); margin-top: 2px; }
+html [data-sonner-toast][data-type='success'] [data-icon] { color: var(--success); }
+html [data-sonner-toast][data-type='error'] [data-icon] { color: var(--danger); }
+html [data-sonner-toast][data-type='warning'] [data-icon] { color: var(--warning); }
+html [data-sonner-toast][data-type='info'] [data-icon] { color: var(--info); }

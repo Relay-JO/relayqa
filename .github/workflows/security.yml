@@ -1,0 +1,65 @@
+# Security: the known holes in what the tool ships or builds with, every Monday, by hand, and on a pull request that
+# changes a package file, the lock, the Dockerfile or this file. Three scans: pip-audit of the server's lock and of
+# requirements-dev.txt, inside the image's own Python (the Dockerfile's `python` stage, its digest written there alone);
+# npm audit of the UI's and the docs site's whole graphs, since contributors and CI run their development tools;
+# Trivy on the built image, its high and critical holes that have a fix. A red scan names the package and the version that fixes it
+# (CONTRIBUTING.md § Before a merge).
+name: Security
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - api/requirements.txt
+      - api/requirements.lock
+      - api/requirements-dev.txt
+      - web/package.json
+      - web/package-lock.json
+      - docs/package.json
+      - docs/package-lock.json
+      - Dockerfile
+      - .github/workflows/security.yml
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: The image's own Python
+        run: docker build --target python -t relayqa-python .
+      - name: pip-audit of the lock and of requirements-dev.txt
+        run: >-
+          docker run --rm -v "$PWD/api:/api:ro" -w /api relayqa-python sh -c
+          "pip install --quiet --root-user-action=ignore pip-audit==2.10.1
+          && pip-audit --strict --disable-pip -r requirements.lock
+          && pip-audit --strict -r requirements-dev.txt"
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+      - working-directory: web
+        run: npm audit
+      - working-directory: docs
+        run: npm audit
+
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: The image, under a local tag
+        run: docker build -t relayqa:scan .
+      - name: Trivy, the high and critical holes that have a fix
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+          image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 relayqa:scan

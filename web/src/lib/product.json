@@ -1,0 +1,10 @@
+{
+  "first": "Relay",
+  "second": "QA",
+  "description": "A self-hosted test-management tool, with a coding agent as a teammate.",
+  "tokenStart": "rqa_",
+  "version": "1.0.0",
+  "sourceCode": "https://github.com/Relay-JO/relayqa",
+  "docs": "https://relay-jo.github.io/relayqa/",
+  "upstream": { "name": "RelayQA", "url": "https://github.com/Relay-JO/relayqa" }
+}

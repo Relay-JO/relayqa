@@ -1,0 +1,153 @@
+/* tokens.css: every value the interface is drawn with — colours for the three themes, the font sizes, radii and the frame's
+   widths (docs/design-system.md §§ 2, 4.2). This is the only file where a colour value is written; the other style files and the pages
+   read these names. A token defined in one theme must be defined in the others (tokens.test.ts). */
+
+/* ── shared by both themes ── */
+:root {
+  --font-sans: Inter, "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* the base size; every other size is derived from it, so changing it here resizes the whole tool */
+  --fs: 15px;
+  --fs-title: calc(var(--fs) + 9px);     /* page title */
+  --fs-stat: calc(var(--fs) + 11px);     /* a counter's number */
+  --fs-lg: calc(var(--fs) + 3px);        /* a big number in a table, a dialog title */
+  --fs-card: calc(var(--fs) + 1px);      /* card title */
+  --fs-ui: calc(var(--fs) - 1px);        /* buttons, labels, crumbs */
+  --fs-sm: calc(var(--fs) - 1.5px);      /* secondary text and metadata */
+  --fs-xs: calc(var(--fs) - 2px);        /* badges and table heads */
+  --fs-group: calc(var(--fs) - 3px);     /* group titles in the sidebar */
+  --icon: calc(var(--fs) + 3px);         /* an icon beside a label */
+  --lh: 1.6;
+  --lh-long: 1.8;                        /* long Arabic text: notes, the timeline, a check's text */
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --page-max: 1100px;
+  --topbar-h: 48px; /* the person's row (design-system.md § 8) */
+  --projectbar-h: 50px; /* the project's row, under the person's (design-system.md § 8) */
+  --btn-h: 36px;
+  --btn-h-sm: 30px;
+  --field-h: 38px;
+
+  /* the phone width (docs/design-system.md § 4.4): under it the side menu is a drawer and a table is a list of rows. A
+     container query cannot read a token, so every phone rule writes this width, and styleGuard.test.ts holds each of
+     them to it */
+  --phone-max: 760px;
+}
+
+/* ── dark: also the default before the theme is applied ── */
+/* a card, a line, an item or a button under the pointer: lighter than a card in dark, darker in light and cream; --bg-hover-head the same on a head's colour (--bg-secondary), where
+   --bg-hover would not show in light and cream */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #111315;
+  --bg-secondary: #181B1F;
+  --bg-surface: #1D2126;
+  --bg-elevated: #23282E;
+  --bg-inset: #191C20;
+  --bg-hover: #262B31;
+  --bg-hover-head: #262B31;
+  --text-primary: #E6E8EB;
+  --text-secondary: #A6ADB7;
+  --text-muted: #737B87;
+  --text-faint: #525A65;
+  --border: #2B3138;
+  --border-light: #353C44;
+  --success: #3FB950;
+  --warning: #D29922;
+  --danger: #F85149;
+  --info: #58A6FF;
+  --purple: #D2A8FF;
+  /* the check types' four families (docs/design-system.md § 2.5): none of them a status colour */
+  --ty-screen: #3CC3CF;
+  --ty-logic: #EE8A45;
+  --ty-guard: #EE7DB6;
+  --ty-journey: #A9C653;
+  --accent: #4FB38C;
+  --accent-solid: #2E7F60;
+  --accent-solid-hover: #348C6A;
+  --on-accent: #FFFFFF;
+  --scroll: #353C44;
+  --shadow: none;
+  --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --backdrop-strong: rgba(0, 0, 0, 0.85);
+}
+
+/* ── light ── */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #F5F6F8;
+  --bg-secondary: #ECEEF1;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-inset: #F7F8FA;
+  --bg-hover: #E8EBEF;
+  --bg-hover-head: #DDE1E6;
+  --text-primary: #1F2933;
+  --text-secondary: #52606D;
+  --text-muted: #7B8794;
+  --text-faint: #9AA5B1;
+  --border: #D9DEE5;
+  --border-light: #E5E9EE;
+  --success: #238636;
+  --warning: #9A6700;
+  --danger: #CF222E;
+  --info: #0969DA;
+  --purple: #8250DF;
+  --ty-screen: #0A7680;
+  --ty-logic: #B04C08;
+  --ty-guard: #B23579;
+  --ty-journey: #567A12;
+  --accent: #1E7F5C;
+  --accent-solid: #1E7F5C;
+  --accent-solid-hover: #196B4D;
+  --on-accent: #FFFFFF;
+  --scroll: #C9D0D8;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-pop: 0 10px 28px rgba(16, 24, 40, 0.14);
+  --backdrop: rgba(16, 24, 40, 0.45);
+  --backdrop-strong: rgba(0, 0, 0, 0.85);
+}
+
+/* ── cream: the light theme on warm cream and beige; a person's choice, never the device's ── */
+:root[data-theme='cream'] {
+  color-scheme: light;
+  --bg-primary: #F0E9DA;
+  --bg-secondary: #EBE2CF;
+  --bg-surface: #F6F1E7;
+  --bg-elevated: #F7F3EA;
+  --bg-inset: #F5F0E6;
+  --bg-hover: #E8DFCB;
+  --bg-hover-head: #DFD4BD;
+  --text-primary: #2A251F;
+  --text-secondary: #5C5347;
+  --text-muted: #7F7465;
+  --text-faint: #A39885;
+  --border: #DCD2C0;
+  --border-light: #E7DFD0;
+  --success: #238636;
+  --warning: #9A6700;
+  --danger: #CF222E;
+  --info: #0969DA;
+  --purple: #8250DF;
+  --ty-screen: #0A7680;
+  --ty-logic: #B04C08;
+  --ty-guard: #B23579;
+  --ty-journey: #567A12;
+  --accent: #196F50;            /* the light #1E7F5C falls under 4.5 on cream (3.84 on the bar); this gives 4.75 */
+  --accent-solid: #1E7F5C;
+  --accent-solid-hover: #196B4D;
+  --on-accent: #FFFFFF;
+  --scroll: #CDC2AE;
+  --shadow: 0 1px 2px rgba(60, 45, 25, 0.05);
+  --shadow-pop: 0 10px 28px rgba(60, 45, 25, 0.16);
+  --backdrop: rgba(40, 30, 15, 0.45);
+  --backdrop-strong: rgba(0, 0, 0, 0.85);
+}

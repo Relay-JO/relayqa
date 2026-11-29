@@ -1,0 +1,143 @@
+/* shell.css (layer components): the frame (Layout.tsx) — the bar's logo, the content column — the language switch of the
+   sign-in pages, the icon buttons, the person's circle and its menu (PersonMenu.tsx), and the path line. The bar's own
+   parts are bar.css's. */
+/* ── the frame (Layout.tsx): the bar over the whole width, then the content — its classes start with shell- ── */
+.shell { display: flex; flex-direction: column; height: 100%; }
+.shell-frame { flex: 1; min-height: 0; display: flex; }
+/* the wordmark reads left to right in both languages, and sits at the start of the line in each */
+.shell-logo { font-weight: 700; font-size: calc(var(--fs) + 5px); letter-spacing: -.01em; white-space: nowrap; }
+.shell-logo span { color: var(--accent); }
+
+.round-choice .row { padding-block: 4px; }
+.shell-body { flex: 1; min-width: 0; min-height: 0; display: flex; }
+/* one column width on every page, centred under the bar */
+.shell-content { flex: 1; min-width: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 28px 32px 120px; container-type: inline-size; }
+.shell-page { max-width: var(--page-max); margin-inline: auto; }
+/* a page of the full width (PageRow.full, design-system.md § 4.2) drops the column's width */
+.shell-page.full { max-width: none; }
+/* an open check's or ticket's page (OpenShell, open.css) takes the whole content area: no padding, no column width, and
+   it fills the height so its foot can stand at the window's bottom */
+.shell-content:has(.open-shell) { padding: 0; display: flex; flex-direction: column; }
+/* the hot spots map takes the bottom band the shell keeps under every page (design-system.md § 9.4) */
+.shell-content:has(.report-hmap) { padding-bottom: 16px; }
+/* the round's page is wide too: the map and the side column stand side by side, 1200px in the middle (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .round-page) { max-width: 1200px; }
+/* and the tickets' board, with the page of every closed ticket: six lanes need the room */
+.shell-body .shell-page:has(> .board-page) { max-width: none; }
+/* so is a section's or branch's page: its cells fill the width, 1200px in the middle (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .place-page) { max-width: 1200px; }
+/* and the library: 1200px in the middle, a wide page (design-system.md §§ 5.2, 9.1) */
+.shell-body .shell-page:has(> .library-page) { max-width: 1200px; }
+/* and the reports: 1200px in the middle, as the library (design-system.md § 9.4) */
+.shell-body .shell-page:has(> .reports-page) { max-width: 1200px; }
+/* and "My projects": its cards take the content's whole width, 1200px in the middle (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .projects-page) { max-width: 1200px; }
+/* "Home" and My tasks stand 1200px in the middle, as the round's page */
+.shell-body .shell-page:has(> .home-page) { max-width: 1200px; }
+.shell-body .shell-page:has(> .tasks-page) { max-width: 1200px; }
+/* the project's settings stand in the middle as My tasks do (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .settings) { max-width: 850px; }
+/* and "Members and agents", on its three tabs (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .members) { max-width: 850px; }
+/* and My account, on its four tabs (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .account-page) { max-width: 850px; }
+/* and the tool's settings (design-system.md § 4.2) */
+.shell-body .shell-page:has(> .admin-settings) { max-width: 850px; }
+/* and the releases' page: 1200px in the middle, a wide page, as the library (design-system.md §§ 5.2, 9.1) */
+.shell-body .shell-page:has(> .releases-page) { max-width: 1200px; }
+.shell-body .shell-page:has(> .open-shell) { max-width: none; margin-inline: 0; flex: 1 0 auto; display: flex; flex-direction: column; }
+
+/* the language's and the theme's switches: one menu style; the language's shows the flag in use, its menu every language
+   its flag and its own name, a green check beside the one in use, in the bar's menus' frame */
+.lang-switch, .theme-switch { position: relative; }
+.lang-current {
+  display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-surface); cursor: pointer;
+}
+.lang-current:hover { border-color: var(--border-light); }
+.lang-current img, .lang-menu img { width: 22px; height: 16px; border-radius: 2px; display: block; }
+.theme-menu i.ti { font-size: var(--icon); }
+.lang-menu, .theme-menu {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 50; min-width: 160px; padding: 4px;
+  background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+}
+.lang-menu button, .theme-menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text-primary); font: inherit; cursor: pointer; text-align: start;
+}
+.lang-menu button:hover, .lang-menu button.on, .theme-menu button:hover, .theme-menu button.on { background: var(--bg-hover); }
+.lang-check { margin-inline-start: auto; color: var(--success); font-size: var(--icon); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-surface);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: var(--icon);
+}
+.icon-btn:hover { color: var(--text-primary); border-color: var(--border-light); }
+
+/* ── the person (PersonMenu.tsx): a circle alone, 36px, with the first letter; the admin's carries a gold ring ── */
+.person { position: relative; }
+.person-btn { display: flex; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.avatar {
+  width: 36px; height: 36px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  font-size: var(--fs-ui); font-weight: 700; color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border);
+}
+.person-btn:hover .avatar, .person-btn[aria-expanded='true'] .avatar { border-color: var(--accent); }
+.person-btn.is-admin .avatar, .person-btn.is-admin:hover .avatar, .person-btn.is-admin[aria-expanded='true'] .avatar { border: 2px solid var(--warning); }
+.person-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.person-menu {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 50; width: 320px; padding: 4px;
+  background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.person-head { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; margin: -4px -4px 4px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); }
+.person-head > .grow { flex: 1; min-width: 0; }
+.person-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.person-menu > a, .person-menu > button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text-primary); font: inherit; cursor: pointer; text-align: start;
+}
+.person-menu > a:hover, .person-menu > button:hover { background: var(--bg-hover); }
+.person-menu > a i, .person-menu > button i { font-size: var(--icon); color: var(--text-muted); }
+.person-menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px; }
+.person-built-with { padding: 8px 10px 4px; border-top: 1px solid var(--border); margin-top: 4px; }
+.person-built-with a { color: inherit; text-decoration: underline; }
+.person-built-with a:hover { color: var(--text-primary); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-ui); }
+.crumbs a:hover { color: var(--text-primary); }
+.crumbs > span:last-child { color: var(--text-primary); font-weight: 600; }
+.crumbs i { font-size: var(--fs-sm); }
+/* ── the phone width (docs/design-system.md § 4.4): all of the path but its last part goes; the bar's drawer is in bar.css ── */
+@container app (max-width: 760px) {
+  .crumbs > :not(:last-child) { display: none; }
+  .crumbs { flex-wrap: nowrap; }
+  .crumbs > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shell-content { padding: 18px 14px 120px; }
+}
+/* ── the person's state in a project (StateLine.tsx): a dot and the word ── */
+.state-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.state-dot[data-on='true'] { background: var(--success); }
+.state-cell { gap: 6px; align-items: center; }
+/* the state's switch (StateLine.tsx, design-system.md § 8): its word in its tone, then a track whose knob stands at the line's
+   end while the person is available */
+.state-switch {
+  display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 2px; border: 0; background: none; color: var(--success);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.state-switch.away { color: var(--warning); }
+.state-switch:disabled { opacity: .6; cursor: default; }
+.state-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.state-track {
+  position: relative; flex: none; width: 34px; height: 20px; box-sizing: border-box; border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, currentColor 60%, transparent); background: color-mix(in srgb, currentColor 35%, var(--bg-elevated));
+}
+.state-knob { position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-primary); transition: inset-inline-start .15s; }
+.state-switch[aria-checked='true'] .state-knob { inset-inline-start: 16px; }
+@media (prefers-reduced-motion: reduce) { .state-knob { transition: none; } }
+
+/* -- what is not there (NotThere.tsx): the middle of the content column -- */
+.shell-page:has(> .not-there) { height: 100%; }
+.not-there { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 16px; text-align: center; }
+.not-there h1 { font-size: var(--fs-lg); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.not-there-icon { width: 88px; height: 88px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-hover); color: var(--text-muted); font-size: calc(var(--fs) + 25px); }
+.not-there-address { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+.not-there .btn { margin-top: 12px; }

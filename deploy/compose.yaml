@@ -1,0 +1,92 @@
+# compose.yaml: the tool an admin runs: `db` (the database), `app` (the server with the UI built in, from a published
+# image), `backup` (started on demand by relayqa.sh / relayqa.ps1, never by `up`) and `caddy` (the HTTPS door for a team,
+# off unless `.env` sets COMPOSE_PROFILES=https). `.env` beside this file sets everything; the image and its version are
+# required, so no name is written here.
+name: relayqa
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      # code-point ordering on every machine, as SQLite ordered text
+      POSTGRES_INITDB_ARGS: "--locale-provider=builtin --builtin-locale=C.UTF-8"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    # no published port: only `app` and `backup` talk to the database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    image: ${RELAYQA_IMAGE:?set RELAYQA_IMAGE in .env}:${RELAYQA_VERSION:?set RELAYQA_VERSION in .env}
+    environment:
+      RELAYQA_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      RELAYQA_DATA_DIR: /data
+      # "1" only behind a proxy of yours: the security log then reads the client's address from X-Forwarded-For
+      RELAYQA_TRUSTED_PROXY: ${RELAYQA_TRUSTED_PROXY:-}
+    volumes:
+      - files:/data
+    ports:
+      # 127.0.0.1 only, always: the team reaches the tool through `caddy` (profile https), never through this port
+      - "127.0.0.1:${RELAYQA_PORT:-8765}:8765"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # One backup or restore step, run by the host script as `docker compose run --rm backup <step>`. On the database's own
+  # image, so `pg_dump` and `pg_restore` match the server. The profile keeps `up` from starting it.
+  backup:
+    image: postgres:18
+    profiles: [tools]
+    entrypoint: ["bash", "/backup.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      PGDATABASE: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      # the migration revisions the server's code knows, from the host script (`app.cli schema`)
+      RELAYQA_SCHEMA:
+    volumes:
+      - files:/data
+      - ./backups:/backups
+      - ./backup.sh:/backup.sh:ro
+      - ./backup-counts.sql:/backup-counts.sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # The HTTPS door, for a team that opens the tool from its other machines ("Run the tool" § Reach from the network).
+  # The profile keeps `up` from starting it until `.env` sets COMPOSE_PROFILES=https, RELAYQA_DOMAIN and
+  # RELAYQA_TRUSTED_PROXY=1. It keeps `Host` as the browser sent it (never --change-host-header: the tool refuses a write
+  # whose Origin is not its Host), and Caddy sets X-Forwarded-For to the address it sees and X-Forwarded-Proto to https.
+  # It is the one service that opens a port to the network. `${RELAYQA_DOMAIN:-}`, not `:?`: Compose reads this whole file for every command, profile or not. The
+  # `https://` in front of it makes an empty name serve nothing in clear: Caddy then listens on 443 with no certificate,
+  # and every connection fails, where a bare empty name would proxy plain HTTP on port 80.
+  caddy:
+    image: caddy:2
+    profiles: [https]
+    command: ["caddy", "reverse-proxy", "--from", "https://${RELAYQA_DOMAIN:-}", "--to", "app:8765"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  files:
+  caddy_data:
+  caddy_config:

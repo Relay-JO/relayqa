@@ -1,0 +1,21 @@
+# The Python lint. `N` (names), `D1` (missing docstrings) and `D2`-`D4` (docstring format) are for the editor, which shows them as you write; the
+# review holds names and comments (.claude/rules/code-style.md). `C90` (complexity) is the one rule a test runs:
+# api/tests/guards/test_lint.py selects it alone and reads the threshold from here.
+include = ["api/app/**/*.py", "api/tests/**/*.py", "tools/**/*.py"]
+extend-exclude = ["api/alembic/versions"]
+
+[lint]
+# D1 (D100-D107) shows a missing docstring as a warning in the editor; ruff skips private functions. No test runs it.
+# C90: no function above the McCabe threshold below (.claude/rules/architecture.md, Complexity).
+select = ["N", "D1", "D2", "D3", "D4", "C90"]
+# D417 would demand every parameter in `Args:`; code-style.md asks for the ones a name and a type do not carry.
+ignore = ["D417"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.per-file-ignores]
+"api/tests/**" = ["D"]
+
+[lint.mccabe]
+max-complexity = 10

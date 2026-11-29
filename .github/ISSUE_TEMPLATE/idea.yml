@@ -1,0 +1,21 @@
+name: An idea
+description: Something hard or missing today, and what you propose.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard or missing today
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Screenshot or sketch
+      description: A new screen or layout needs one (see .claude/rules/ui.md). Optional otherwise.

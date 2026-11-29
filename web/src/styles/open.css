@@ -1,0 +1,82 @@
+/* open.css (layer components): the open check's and ticket's page (OpenShell.tsx, docs/design-system.md §§ 9.3, 5.3) — the strip with the way back, the pinned bar, the one column in the middle and the foot at the window's bottom
+   — and the reply field (ReplyField.tsx). The strip's tiles and lanes belong to the check's and the ticket's own pages. The frame gives the page the
+   whole content area (shell.css, `.shell-content:has(.open-shell)`), and the page fills it to the bottom. */
+
+.open-shell { flex: 1 0 auto; display: flex; flex-direction: column; }
+[dir='rtl'] .open-shell { --flip: -1; }
+
+/* the strip and the pinned bar stay at the content's top together, so the bar needs no measure of the strip's height;
+   the strip on the page's colour (design-system.md § 9.3) */
+.open-top { position: sticky; top: 0; z-index: 5; }
+.open-strip { display: flex; align-items: stretch; padding-inline-end: 32px; background: var(--bg-primary); border-bottom: 1px solid var(--border); }
+.open-strip > .hint-anchor { display: flex; }
+/* the strip's row after the way back: its switch, its line and its search (design-system.md § 9.3), on the tiles' line: their
+   height, and the line's bottom padding under them */
+.open-strip > .scope-buttons, .open-strip > .project-search, .open-strip > .strip-find { align-self: flex-end; flex: none; margin: 0 0 11px; margin-inline-start: 14px; }
+.open-strip > .scope-buttons .scope-btn { height: 30px; }
+.open-strip > .project-search { width: 220px; height: 30px; }
+/* the line as wide as its tiles, 16px before the search, which stands at the strip's end */
+.open-strip > .check-strip-line { flex: 0 1 auto; margin-inline-end: 16px; }
+.open-strip > .strip-find { margin-inline-start: auto; }
+/* a short upright rule between the switch and the moves */
+.strip-rule { align-self: flex-end; flex: none; width: 1px; height: 20px; margin: 0 0 16px; margin-inline-start: 12px; background: var(--border-light); }
+/* the moves: pairs of a move before, the middle (a branch's name, "3 of 6") and a move after, in one frame each */
+.strip-moves { align-self: flex-end; display: flex; gap: 6px; flex: none; margin: 0 0 11px; margin-inline: 12px 6px; }
+.strip-pair { display: inline-flex; align-items: center; gap: 2px; height: 30px; box-sizing: border-box; padding: 0 2px; border: 1px solid var(--border); border-radius: var(--radius); }
+.strip-pair :is(a, button) { display: grid; place-content: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text-secondary); font-size: var(--icon); cursor: pointer; }
+.strip-pair :is(a, button):hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.strip-pair button:disabled { opacity: .35; cursor: default; }
+.strip-pair > span:not(.hint-anchor) { padding: 0 6px; color: var(--text-secondary); font-size: var(--fs-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.strip-pair > span:not(.hint-anchor) b { color: var(--text-primary); font-weight: 600; }
+/* the search, small until used: its icon alone, 220px while focused or while it holds text; its bottom on the tiles' line */
+.strip-find { position: relative; }
+.strip-find > .project-search { width: 30px; height: 30px; box-sizing: border-box; margin: 0; padding: 0 7px; overflow: hidden; transition: width .18s ease; }
+.strip-find > .project-search input { flex: 0 0 0; width: 0; opacity: 0; }
+.strip-find.on > .project-search { width: 220px; }
+.strip-find.on > .project-search input { flex: 1; opacity: 1; }
+/* a strip's line fades 40px at an end while items lie past it (useEdgeFade.ts): it says there are more, and never dims
+   the open item at the edge */
+.edge-fade { --fade-left: 0px; --fade-right: 0px;
+  mask-image: linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent); }
+.edge-fade.more-left { --fade-left: 40px; }
+.edge-fade.more-right { --fade-right: 40px; }
+
+/* the way back: a tall, narrow button at the strip's start, its full height, with where it returns under the arrow */
+.open-back { width: 76px; flex: none; display: grid; place-content: center; justify-items: center; gap: 3px; padding: 6px 4px; border: 0; border-inline-end: 1px solid var(--border); border-radius: 0; background: none; color: var(--text-secondary); font-family: inherit; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+.open-back i { font-size: var(--icon); }
+.open-back span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open-back:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* the pinned bar: it takes no room (height 0) until the head scrolls away under the strip */
+.open-pin { position: relative; height: 0; }
+.open-pin-bar { position: absolute; top: 0; inset-inline: 0; margin-inline: auto; box-sizing: border-box; width: 100%; max-width: 852px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: color-mix(in srgb, var(--bg-secondary) 94%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: var(--shadow-pop);
+  opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .15s, transform .15s; }
+.open-pin.show .open-pin-bar { opacity: 1; transform: none; pointer-events: auto; }
+
+/* one column in the middle; its body grows, so the foot stands at the bottom however short the page */
+.open-focus { flex: 1 0 auto; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: 900px; margin-inline: auto; padding: 24px 40px 0; }
+.open-focus.enter { animation: open-in .22s ease-out; }
+.open-sentinel { display: block; height: 0; }
+.open-body { flex: 1 0 auto; }
+.open-body.move-next { --from: 12px; animation: open-move .16s ease-out; }
+.open-body.move-previous { --from: -12px; animation: open-move .16s ease-out; }
+.open-foot { position: sticky; bottom: 0; z-index: 3; margin: 14px -16px 0; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; }
+
+@keyframes open-in { from { opacity: 0; transform: scale(.985); } }
+@keyframes open-move { from { opacity: .35; transform: translateX(calc(var(--from) * var(--flip, 1))); } }
+@media (prefers-reduced-motion: reduce) {
+  .open-focus.enter, .open-body.move-next, .open-body.move-previous { animation: none; }
+  .open-pin-bar { transition: none; transform: none; }
+}
+
+/* a field and its button on one line: the field is the button's height and grows to 160px, the button at its foot */
+.reply-field { display: flex; align-items: flex-end; gap: 10px; }
+.reply-field textarea { flex: 1; min-width: 0; display: block; box-sizing: border-box; min-height: var(--btn-h); height: var(--btn-h); max-height: 160px; padding: 7px 12px; line-height: 20px; resize: none; overflow-y: hidden; }
+
+/* the head's moves at the line's end, in a box of fixed width, so the title's length never moves them (owner, round 2) */
+.open-acts { display: flex; gap: 8px; flex: none; margin-inline-start: auto; align-self: flex-start; }
+.open-pin-bar > .code { font-size: var(--fs-ui); font-weight: 700; }
+.open-pin-bar .open-acts { align-self: center; }
+/* the head's moves: frames with no fill, as the review's buttons (design-system.md § 9.3) */
+.open-acts .icon-btn { background: none; }

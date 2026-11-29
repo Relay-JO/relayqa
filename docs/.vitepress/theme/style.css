@@ -1,0 +1,73 @@
+/* The docs site drawn with the tool's tokens (web/src/styles/tokens.css, the one place a colour is written): this file
+   only names which token each of VitePress's variables takes, so the site follows the tool's dark and light themes. */
+@import "../../../web/src/styles/tokens.css";
+
+:root {
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
+
+  --vp-c-bg: var(--bg-primary);
+  --vp-c-bg-alt: var(--bg-secondary);
+  --vp-c-bg-elv: var(--bg-elevated);
+  --vp-c-bg-soft: var(--bg-surface);
+  --vp-c-text-1: var(--text-primary);
+  --vp-c-text-2: var(--text-secondary);
+  --vp-c-text-3: var(--text-muted);
+  --vp-c-border: var(--border);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--bg-primary);
+  --vp-c-default-soft: var(--bg-hover);
+
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-solid-hover);
+  --vp-c-brand-3: var(--accent-solid);
+  --vp-c-brand-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --vp-button-brand-bg: var(--accent-solid);
+  --vp-button-brand-hover-bg: var(--accent-solid-hover);
+  --vp-button-brand-active-bg: var(--accent-solid-hover);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-hover-text: var(--on-accent);
+  --vp-button-brand-active-text: var(--on-accent);
+
+  --vp-code-block-bg: var(--bg-inset);
+  --vp-code-bg: var(--bg-hover);
+  --vp-nav-bg-color: var(--bg-secondary);
+  --vp-sidebar-bg-color: var(--bg-secondary);
+  --vp-local-search-bg: var(--bg-primary);
+  --vp-local-search-result-bg: var(--bg-surface);
+}
+
+/* on a right-to-left page, a command, a path or a code reads left to right; a prompt takes the direction of its first
+   letter */
+/*rtl:begin:ignore*/
+[dir="rtl"] .vp-doc :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="rtl"] .vp-doc div[class*="language-"] {
+  direction: ltr;
+  text-align: left;
+}
+[dir="rtl"] .vp-doc div[class*="language-text"] .line {
+  unicode-bidi: plaintext;
+}
+/*rtl:end:ignore*/
+
+/* the wordmark: as the tool's bar draws it (shell.css, .shell-logo) */
+.wordmark {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.wordmark span {
+  color: var(--accent);
+}
+.VPNavBarTitle .wordmark {
+  font-size: var(--fs-lg);
+}
+.hero-wordmark {
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}

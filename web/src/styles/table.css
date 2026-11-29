@@ -1,0 +1,60 @@
+/* table.css (layer components): the one table (DataTable.tsx) and the kinds of its columns. */
+/* ── tables: a head on --bg-inset, the clickable row lit on hover ── */
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: start; font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); white-space: nowrap;
+  padding: 11px 10px; background: var(--bg-inset); border-bottom: 1px solid var(--border);
+}
+td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.link { cursor: pointer; }
+tr.link:hover td { background: var(--bg-hover); }
+tr.inactive td { opacity: .5; }
+/* DataTable.tsx: each column's kind decides its behaviour, so a long text never squeezes its neighbours or stretches
+   its row. Short values never wrap and take the width of their content; text keeps a readable width and is cut at two
+   lines (the whole of it on hover); a reference text is read whole */
+.table-scroll { overflow-x: auto; scrollbar-width: thin; container-type: inline-size; }
+/* the bar over a table that says how many rows are picked, and what to do with them */
+.picked-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); }
+.col-code, .col-badge, .col-num, .col-date, .col-fit { white-space: nowrap; width: 1%; }
+.col-num { font-variant-numeric: tabular-nums; }
+.col-auto { white-space: nowrap; }
+th.col-text, td.col-text { min-width: 120px; }
+th.col-long, td.col-long { min-width: 180px; max-width: 360px; }
+th.col-wrap, td.col-wrap { min-width: 240px; }
+th.col-progress, td.col-progress { min-width: 140px; width: 22%; }
+.col-badge .ticket-cell + .ticket-cell { margin-top: 4px; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+tr.group-row td { padding-top: 14px; background: none; }
+tr.group-row:hover td { background: none; }
+/* a form opened in place under a row (DataTable's `after`) */
+tr.after-row td { padding: 0 8px 12px; background: none; }
+tr.after-row:hover td { background: none; }
+
+/* ── the phone width (docs/design-system.md § 4.4): a table is a list of rows. Each row is a block, and each cell a line
+   that starts with its column's name (DataTable.tsx writes it in data-column); the first cell and a cell whose column
+   has no name (a row's buttons) stand alone, as the row's title and its actions ── */
+@container app (max-width: 760px) {
+  .data-table, .data-table tbody { display: block; }
+  .data-table thead { display: none; }
+  .data-table tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .data-table tr:last-child { border-bottom: 0; }
+  .data-table td {
+    display: flow-root; width: auto; min-width: 0; max-width: none; padding: 5px 0; border: 0;
+    white-space: normal; text-align: end; overflow-wrap: anywhere;
+  }
+  .data-table td::before {
+    content: attr(data-column); float: inline-start; margin-inline-end: 12px;
+    color: var(--text-muted); font-size: var(--fs-xs); line-height: calc(var(--fs) * var(--lh));
+  }
+  .data-table td:first-child, .data-table td:not([data-column]) { text-align: start; }
+  .data-table td:first-child::before, .data-table td:not([data-column])::before { display: none; }
+  .data-table td:empty { display: none; }
+  /* a row's buttons wrap; what a named cell holds in a line of its own stands at the line's end, as its text does */
+  .data-table td .row { flex-wrap: wrap; }
+  .data-table td[data-column]:not(:first-child) .row, .data-table td[data-column]:not(:first-child) .ticket-cell { justify-content: flex-end; }
+}
+
+/* ── how far a section is beside "7 of 17 left" (LeftLine.tsx) ── */
+.left-line { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.left-line .bar { flex: 1; min-width: 60px; }

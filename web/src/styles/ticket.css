@@ -1,0 +1,124 @@
+/* ticket.css (layer components): the open ticket's own parts (TicketPage.tsx, LaneStrip.tsx, TicketHead.tsx,
+   TicketDetails.tsx, TicketActForm.tsx, RetestForm.tsx, TicketTimeline.tsx, TicketReply.tsx; docs/design-system.md § 9.3) — the strip of the open ticket's status, the head with its path, lineage and facts, the stepper's second line, the card "Details"
+   with its one line and its forms, the steps to reproduce, the timeline's files and the reply. Every class starts with `.ticket-`.
+   The shell's places are open.css's. */
+
+/* ── the strip (design-system.md § 9.3): one line of the switch, the rule, the open ticket's status, its pair, its chips and
+   the search; every control 30px; the chips scroll inside the line, its scrollbar hidden; its ends fade as open.css's
+   `.edge-fade` ── */
+.ticket-strip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 11px 0; padding-inline-start: 14px; }
+.ticket-strip > .scope-buttons { flex: none; flex-wrap: nowrap; margin: 0; }
+.ticket-strip .scope-btn { height: 30px; }
+/* the rule and the pair stand in the row's middle, with no bottom margin; the search at the strip's end */
+.ticket-strip > .strip-rule, .ticket-strip > .strip-moves { align-self: center; margin-block: 0; }
+/* the row's own 12px gap stands on each side of the rule and the pair, as between its other controls */
+.ticket-strip > .strip-rule, .ticket-strip > .strip-moves { margin-inline: 0; }
+.ticket-strip > .strip-find { flex: none; margin-inline-start: auto; }
+.ticket-status { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--border)); background: color-mix(in srgb, var(--tone) 16%, var(--bg-primary));
+  color: var(--text-primary); font: inherit; font-size: var(--fs-xs); white-space: nowrap; cursor: pointer; }
+.ticket-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.ticket-status.none { --tone: var(--border-light); }
+.ticket-status b { font-variant-numeric: tabular-nums; }
+.ticket-status i { color: var(--text-muted); font-size: var(--fs-ui); }
+.ticket-strip-chips { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 1px;
+}
+.ticket-strip-chips::-webkit-scrollbar { display: none; }
+.ticket-chip { flex: none; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: 6px;
+  border-inline-start: 2px solid var(--tone, var(--border)); background: color-mix(in srgb, var(--tone, var(--bg-inset)) 14%, var(--bg-inset));
+  color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--fs-group); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ticket-chip:hover { color: var(--text-primary); }
+.ticket-chip.here { color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
+
+/* ── the pinned bar's content ── */
+.ticket-pin-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-ui); }
+.ticket-pin-title + .badge { flex: none; }
+/* the ticket's bell: yellow while the person follows the ticket */
+.ticket-bell-on, .ticket-bell-on:hover { color: var(--warning); }  /* :hover outranks .icon-btn:hover */
+
+/* ── the head: the path, the lineage, the title with the moves at the line's end; the facts under it ── */
+.ticket-head { display: flex; align-items: center; gap: 8px; }
+.ticket-head > .grow { flex: 1; min-width: 0; }
+.ticket-head h2 { display: block; margin: 0; font-size: var(--fs-title); line-height: 1.35; }
+.ticket-head h2 .code { font-size: inherit; }
+.ticket-path { margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-sm); }
+.ticket-lineage { margin: 6px 0 8px; }
+.ticket-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px 0 16px; color: var(--text-secondary); font-size: var(--fs-sm); }
+
+/* ── the holder's pause (docs/design-system.md § 9.3): a warning-toned box under the facts, three lines ── */
+.pause-line { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 12px; padding: 10px 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--warning) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent); }
+.pause-line > .ti { color: var(--warning); font-size: var(--fs-lg); margin-top: 2px; }
+.pause-line .grow { display: grid; gap: 2px; min-width: 0; }
+.pause-line .muted { font-size: var(--fs-sm); }
+
+/* ── the body: one column of cards, 14px apart; the stepper's "or deferred" under the last step ── */
+.ticket-body { display: grid; gap: 14px; }
+.ticket-body > * { margin: 0; }
+.ticket-st-or { display: block; color: var(--text-muted); font-size: var(--fs-group); font-weight: 400; }
+
+/* ── the card "Details": one line (the fold, then the actions at its end; the actions wrap below it when the line has no
+   room, the summary staying whole), the rows, and the forms under it ── */
+.ticket-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ticket-fold { display: block; flex: 0 1 auto; min-width: 0; margin: 0; }
+.ticket-fold-btn { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-card); font-weight: 600; text-align: start; cursor: pointer; }
+.ticket-fold-btn > i { flex: none; color: var(--text-muted); }
+.ticket-sum { min-width: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 400; }
+.ticket-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.ticket-line + .kv, .ticket-line + .hint-line { margin-top: 14px; }
+.ticket-details .kv { align-items: start; }
+.ticket-details .kv .k { padding-top: 8px; }
+.ticket-details .kv .select { max-width: 240px; }
+.ticket-details > .hint-line { margin-top: 12px; }
+.ticket-rows { display: grid; gap: 2px; margin-top: 4px; }
+.ticket-rows a { display: flex; align-items: center; gap: 8px; margin: 0 -6px; padding: 7px 6px; border-radius: var(--radius-sm); color: inherit; font-size: var(--fs-sm); text-decoration: none; }
+.ticket-rows a:hover { background: var(--bg-hover); }
+.ticket-rows .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket-form { margin: 12px 0 0; }
+.ticket-verdict { margin-top: 14px; }
+.ticket-verdict .field, .ticket-verdict textarea, .ticket-form .field { width: 100%; }
+
+/* ── the steps to reproduce: a folded card, its count in the summary ── */
+.ticket-repro summary { list-style: none; cursor: pointer; }
+.ticket-repro summary::-webkit-details-marker { display: none; }
+.ticket-repro summary h2 { margin: 0; }
+.ticket-repro[open] summary h2 { margin-bottom: 12px; }
+
+/* ── the timeline's attachments, as links ── */
+.ticket-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ticket-file { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-secondary); font-size: var(--fs-sm); text-decoration: none; }
+.ticket-file:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── the reply at the window's bottom: its label over the field and its button ── */
+.ticket-reply .field-label { margin: 0 0 4px; font-size: var(--fs-xs); }
+
+/* ── the "@" list: above the reply at the window's foot, under the form's field ── */
+.ticket-reply .reply-field { position: relative; }
+.mention-list { width: 240px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow-pop); z-index: 20; }
+.ticket-reply .mention-list { position: absolute; bottom: calc(100% + 4px); inset-inline-start: 0; }
+.ticket-form .mention-list { margin-top: 4px; }
+.mention-list [role='option'] { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: var(--radius); cursor: pointer; }
+.mention-list [role='option'].on, .mention-list [role='option']:hover { background: var(--bg-hover); }
+.mention-list [role='option'] .muted { margin-inline-start: auto; }
+.mention-letter { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-secondary); color: var(--accent); font-size: var(--fs-xs); font-weight: 700; }
+.mention { color: var(--accent); font-weight: 600; }
+
+/* the review's colours (design-system.md § 9.3), as the open check's: the cards frames with no fill, each card's title on a 44px
+   group line (the details' line with its acts, the steps' summary, every other card's first title), the text boxes and
+   the timeline's bodies a faint fill with no frame, a field and a dropdown clear, the buttons frames with no fill */
+.ticket-body .card { background: none; box-shadow: none; }
+.ticket-body .ticket-details, .ticket-body .ticket-repro { padding: 0; overflow: hidden; }
+.ticket-body .ticket-details > .ticket-line { min-height: 44px; padding: 6px 20px; background: var(--bg-secondary); }
+.ticket-body .ticket-details > .ticket-line:not(:last-child) { border-bottom: 1px solid var(--border); }
+.ticket-body .ticket-details > :not(.ticket-line) { margin: 16px 20px 20px; }
+.ticket-body .ticket-fold-btn { font-size: var(--fs-sm); }
+.ticket-body .ticket-repro summary h2 { min-height: 44px; margin: 0; padding: 0 20px; background: var(--bg-secondary); font-size: var(--fs-sm); }
+.ticket-body .ticket-repro[open] summary h2 { margin: 0; border-bottom: 1px solid var(--border); }
+.ticket-body .ticket-repro > :not(summary) { margin: 16px 20px 20px; }
+.ticket-body > .card:not(.ticket-details):not(.ticket-repro) > h2:first-child {
+  min-height: 44px; margin: -20px -20px 16px; padding: 0 20px; background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0; font-size: var(--fs-sm);
+}
+.ticket-body .note-box, .ticket-body .ev .body { background: color-mix(in srgb, var(--text-primary) 2.5%, transparent); border-color: transparent; }
+.ticket-body .ev .dot { box-shadow: 0 0 0 3px var(--bg-primary); }
+.ticket-body .select-trigger, .ticket-reply textarea { background: transparent; }
+.ticket-body .btn:not(.primary):not(.on) { background: none; }

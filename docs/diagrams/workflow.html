@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How work moves: the three diagrams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- The one source of the three diagrams of how work moves. `npm run screenshots` in docs/ opens this page and cuts
+     each figure, in the light and the dark theme (`data-theme`), into docs/public/diagrams/ under the figure's id.
+     The words are the glossary's (CONTEXT.md). -->
+<link rel="stylesheet" href="workflow.css">
+</head>
+<body>
+
+<figure id="from-check-to-release">
+  <div class="legend"><span><span class="sw box"></span>A box across lanes: any of those roles does it</span><span><span class="sw "></span>Next step</span><span><span class="sw dash"></span>A step that is not waited for</span><span><span class="sw back"></span>Goes back</span></div>
+  <div class="scroll">
+<svg viewBox="0 28 1064 312" role="img" aria-label="Swimlanes: the owner creates the release; any role writes checks; a tester or owner starts a round, which starts in its pool, and assigns its parts or a tester takes one; the tester records results; a fail or a note opens a ticket; unclear goes back to whoever rewrites the check; the round&#x27;s starter or an owner closes the round; the owner gives the readiness verdict and marks the release released.">
+<defs><marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hAb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<rect class="lane-own" x="0" y="36" width="1064" height="100"/>
+<rect class="lane-tst" x="0" y="136" width="1064" height="100"/>
+<rect class="lane-dev" x="0" y="236" width="1064" height="100"/>
+<line class="lane-line" x1="108" y1="36" x2="108" y2="336"/>
+<text class="role r-owner" x="54" y="91" text-anchor="middle">Owner</text>
+<text class="role r-tester" x="54" y="191" text-anchor="middle">Tester</text>
+<text class="role r-dev" x="54" y="291" text-anchor="middle">Developer</text>
+<rect class="bx own" x="124" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="182" y="81" text-anchor="middle">Creates the release</text>
+<text class="t" x="182" y="98" text-anchor="middle">and environments</text>
+<rect class="bx multi" x="258" y="46" width="116" height="280" rx="7"/>
+<text class="t" x="316" y="174" text-anchor="middle">Writes checks</text>
+<text class="t" x="316" y="191" text-anchor="middle">into the tree</text>
+<text class="tag agent" x="316" y="207" text-anchor="middle">any role · agent too</text>
+<rect class="bx multi" x="392" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="450" y="124" text-anchor="middle">Starts a round</text>
+<text class="t" x="450" y="141" text-anchor="middle">on one build</text>
+<text class="tag" x="450" y="157" text-anchor="middle">starts in its pool</text>
+<rect class="bx multi" x="526" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="584" y="124" text-anchor="middle">Assigns parts,</text>
+<text class="t" x="584" y="141" text-anchor="middle">or a tester takes</text>
+<text class="tag agent" x="584" y="157" text-anchor="middle">agent: for its owner</text>
+<rect class="bx tst" x="660" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="718" y="174" text-anchor="middle">Records results</text>
+<text class="t" x="718" y="191" text-anchor="middle">ticks prerequisites</text>
+<text class="tag agent" x="718" y="207" text-anchor="middle">agent too</text>
+<rect class="bx multi" x="794" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="852" y="124" text-anchor="middle">Closes the round</text>
+<text class="t" x="852" y="141" text-anchor="middle">reads the report</text>
+<text class="tag" x="852" y="157" text-anchor="middle">starter or owner</text>
+<rect class="bx own" x="928" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="986" y="81" text-anchor="middle">Readiness verdict</text>
+<text class="t" x="986" y="98" text-anchor="middle">then released</text>
+<rect class="bx exit" x="794" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="852" y="281" text-anchor="middle">A ticket opens</text>
+<text class="t" x="852" y="298" text-anchor="middle">→ diagram B</text>
+<path class="ar" d="M240 86 L256 86" marker-end="url(#hA)"/>
+<path class="ar" d="M374 136 L390 136" marker-end="url(#hA)"/>
+<path class="ar" d="M508 136 L524 136" marker-end="url(#hA)"/>
+<path class="ar" d="M642 186 L658 186" marker-end="url(#hA)"/>
+<path class="ar" d="M776 186 L792 186" marker-end="url(#hA)"/>
+<path class="ar" d="M910 86 L926 86" marker-end="url(#hA)"/>
+<path class="ar" d="M730 216 L730 286 L792 286" marker-end="url(#hA)"/>
+<path class="back" d="M690 216 L690 312 L376 312" marker-end="url(#hAb)"/>
+<text class="lbl" x="736" y="262" text-anchor="start">fail · note</text>
+<text class="lbl" x="533" y="304" text-anchor="middle">“Unclear” → back to whoever rewrites the check</text>
+</svg>
+  </div>
+</figure>
+
+<figure id="from-ticket-to-close">
+  <div class="scroll">
+<svg viewBox="0 28 1064 344" role="img" aria-label="Swimlanes: a tester opens a ticket from a result, or anyone writes one directly; it waits in its opener&#x27;s pool and developers see it in triage; the owner may change the priority; the pool&#x27;s owner or an owner assigns it, or a developer takes it; the developer starts the fix, may ask the opener a question, and marks it ready with the commit; a tester retests it with the build; fixed or done closes it, not fixed or not done sends it back; the owner may give a product verdict at any time.">
+<defs><marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hBb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<rect class="lane-own" x="0" y="36" width="1064" height="100"/>
+<rect class="lane-tst" x="0" y="136" width="1064" height="100"/>
+<rect class="lane-dev" x="0" y="236" width="1064" height="100"/>
+<line class="lane-line" x1="108" y1="36" x2="108" y2="336"/>
+<text class="role r-owner" x="54" y="91" text-anchor="middle">Owner</text>
+<text class="role r-tester" x="54" y="191" text-anchor="middle">Tester</text>
+<text class="role r-dev" x="54" y="291" text-anchor="middle">Developer</text>
+<rect class="bx tst" x="124" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="182" y="174" text-anchor="middle">Opens a ticket</text>
+<text class="t" x="182" y="191" text-anchor="middle">kind · severity</text>
+<text class="tag" x="182" y="207" text-anchor="middle">or anyone, directly</text>
+<rect class="bx own" x="258" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="316" y="74" text-anchor="middle">Changes</text>
+<text class="t" x="316" y="91" text-anchor="middle">the priority</text>
+<text class="tag" x="316" y="107" text-anchor="middle">optional</text>
+<rect class="bx multi" x="258" y="146" width="116" height="180" rx="7"/>
+<text class="t" x="316" y="224" text-anchor="middle">Waits in its</text>
+<text class="t" x="316" y="241" text-anchor="middle">opener&#x27;s pool</text>
+<text class="tag" x="316" y="257" text-anchor="middle">seen in triage</text>
+<rect class="bx multi" x="392" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="450" y="124" text-anchor="middle">Assigns it</text>
+<text class="t" x="450" y="141" text-anchor="middle">to a developer</text>
+<text class="tag" x="450" y="157" text-anchor="middle">pool owner or owner</text>
+<rect class="bx dev" x="392" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="450" y="274" text-anchor="middle">or a developer</text>
+<text class="t" x="450" y="291" text-anchor="middle">takes it</text>
+<text class="tag agent" x="450" y="307" text-anchor="middle">agent: for its owner</text>
+<rect class="bx tst" x="526" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="584" y="174" text-anchor="middle">The opener</text>
+<text class="t" x="584" y="191" text-anchor="middle">answers</text>
+<text class="tag" x="584" y="207" text-anchor="middle">needs info</text>
+<rect class="bx dev" x="526" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="584" y="274" text-anchor="middle">Starts</text>
+<text class="t" x="584" y="291" text-anchor="middle">the fix</text>
+<text class="tag" x="584" y="307" text-anchor="middle">in progress</text>
+<rect class="bx own" x="660" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="718" y="74" text-anchor="middle">Assigns the retest</text>
+<text class="t" x="718" y="91" text-anchor="middle">to a tester</text>
+<text class="tag" x="718" y="107" text-anchor="middle">optional</text>
+<rect class="bx dev" x="660" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="718" y="274" text-anchor="middle">Ready for retest</text>
+<text class="t" x="718" y="291" text-anchor="middle">with the commit</text>
+<text class="tag agent" x="718" y="307" text-anchor="middle">agent too</text>
+<rect class="bx own" x="794" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="852" y="74" text-anchor="middle">Product verdict</text>
+<text class="t" x="852" y="91" text-anchor="middle">any time</text>
+<text class="tag" x="852" y="107" text-anchor="middle">no fix needed</text>
+<rect class="bx tst" x="794" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="852" y="174" text-anchor="middle">Retests, with</text>
+<text class="t" x="852" y="191" text-anchor="middle">the build</text>
+<text class="tag agent" x="852" y="207" text-anchor="middle">agent too</text>
+<rect class="bx done" x="928" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="986" y="132" text-anchor="middle">Closed</text>
+<text class="tag" x="986" y="148" text-anchor="middle">fixed · done</text>
+<path class="ar" d="M240 186 L256 186" marker-end="url(#hB)"/>
+<path class="ar dash" d="M316 116 L316 144" marker-end="url(#hB)"/>
+<path class="ar" d="M374 180 L390 180" marker-end="url(#hB)"/>
+<path class="ar" d="M374 286 L390 286" marker-end="url(#hB)"/>
+<path class="ar" d="M450 226 L450 248 L584 248 L584 254" marker-end="url(#hB)"/>
+<path class="ar" d="M508 286 L524 286" marker-end="url(#hB)"/>
+<path class="ar" d="M566 256 L566 218" marker-end="url(#hB)"/>
+<path class="ar" d="M606 216 L606 254" marker-end="url(#hB)"/>
+<path class="ar" d="M642 286 L658 286" marker-end="url(#hB)"/>
+<path class="ar" d="M776 286 L852 286 L852 218" marker-end="url(#hB)"/>
+<path class="ar dash" d="M700 256 L700 118" marker-end="url(#hB)"/>
+<path class="ar dash" d="M760 116 L760 136 L822 136 L822 154" marker-end="url(#hB)"/>
+<path class="ar" d="M910 186 L926 186" marker-end="url(#hB)"/>
+<path class="ar" d="M910 86 L926 86" marker-end="url(#hB)"/>
+<path class="back" d="M836 216 L836 346 L584 346 L584 318" marker-end="url(#hBb)"/>
+<text class="lbl" x="560" y="234" text-anchor="end">question</text>
+<text class="lbl" x="612" y="234" text-anchor="start">answer</text>
+<text class="lbl" x="710" y="362" text-anchor="middle">“Not fixed” · “not done” → back to the developer who fixed it</text>
+</svg>
+  </div>
+</figure>
+
+<figure id="ticket-statuses">
+  <div class="scroll">
+<svg viewBox="0 20 1064 360" role="img" aria-label="A ticket opens new; starting it makes it in progress; marking it ready with the commit makes it awaiting retest; the retest verdict fixed or done closes it, not fixed or not done reopens it; a question from new, in progress or reopened makes it need info, and the answer returns it where it was; the owner closes any open ticket with a product verdict, defers an enhancement or a feature, and reopens a closed or deferred ticket.">
+<defs><marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hCb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<circle class="start" cx="20" cy="168" r="6"/>
+<rect class="st st-grey" x="50" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="125" y="165" text-anchor="middle">New</text>
+<text class="tag" x="125" y="182" text-anchor="middle">ball: pool owner or assignee</text>
+<rect class="st st-blue" x="300" y="24" width="150" height="56" rx="28"/>
+<text class="t" x="375" y="49" text-anchor="middle">Needs info</text>
+<text class="tag" x="375" y="66" text-anchor="middle">ball: the opener</text>
+<rect class="st st-amber" x="300" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="375" y="165" text-anchor="middle">In progress</text>
+<text class="tag" x="375" y="182" text-anchor="middle">ball: the assignee</text>
+<rect class="st st-olive" x="560" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="635" y="165" text-anchor="middle">Awaiting retest</text>
+<text class="tag" x="635" y="182" text-anchor="middle">ball: the retester</text>
+<rect class="st st-green" x="860" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="935" y="165" text-anchor="middle">Closed</text>
+<text class="tag" x="935" y="182" text-anchor="middle">ball: no one</text>
+<rect class="st st-red" x="430" y="270" width="150" height="56" rx="28"/>
+<text class="t" x="505" y="295" text-anchor="middle">Reopened</text>
+<text class="tag" x="505" y="312" text-anchor="middle">ball: who fixed it</text>
+<rect class="st st-grey" x="860" y="270" width="150" height="56" rx="28"/>
+<text class="t" x="935" y="295" text-anchor="middle">Deferred</text>
+<text class="tag" x="935" y="312" text-anchor="middle">ball: no one</text>
+<path class="ar" d="M30 168 L48 168" marker-end="url(#hC)"/>
+<path class="ar" d="M200 168 L298 168" marker-end="url(#hC)"/>
+<path class="ar" d="M450 168 L558 168" marker-end="url(#hC)"/>
+<path class="ar" d="M710 168 L858 168" marker-end="url(#hC)"/>
+<path class="back" d="M620 196 L620 286 L582 286" marker-end="url(#hCb)"/>
+<path class="ar" d="M480 270 L480 230 L360 230 L360 198" marker-end="url(#hC)"/>
+<path class="ar dash" d="M160 140 L160 52 L298 52" marker-end="url(#hC)"/>
+<path class="ar dash" d="M355 140 L355 82" marker-end="url(#hC)"/>
+<path class="ar dash" d="M395 80 L395 138" marker-end="url(#hC)"/>
+<path class="back" d="M880 196 L880 244 L540 244 L540 268" marker-end="url(#hCb)"/>
+<path class="back" d="M858 312 L582 312" marker-end="url(#hCb)"/>
+<path class="ar" d="M935 270 L935 198" marker-end="url(#hC)"/>
+<path class="ar" d="M935 54 L935 138" marker-end="url(#hC)"/>
+<path class="ar" d="M935 350 L935 328" marker-end="url(#hC)"/>
+<text class="lbl" x="22" y="150" text-anchor="middle">opens</text>
+<text class="lbl" x="249" y="160" text-anchor="middle">start</text>
+<text class="lbl" x="504" y="160" text-anchor="middle">ready + commit</text>
+<text class="lbl" x="784" y="160" text-anchor="middle">fixed · done</text>
+<text class="lbl" x="784" y="186" text-anchor="middle">retest verdict</text>
+<text class="lbl" x="628" y="278" text-anchor="start">not fixed · not done</text>
+<text class="lbl" x="420" y="224" text-anchor="middle">start</text>
+<text class="lbl" x="229" y="44" text-anchor="middle">question</text>
+<text class="lbl" x="349" y="116" text-anchor="end">question</text>
+<text class="lbl" x="401" y="116" text-anchor="start">answer: back to where it was</text>
+<text class="lbl" x="720" y="238" text-anchor="middle">reopen · owner</text>
+<text class="lbl" x="720" y="326" text-anchor="middle">reopen · owner</text>
+<text class="lbl" x="941" y="238" text-anchor="start">close · owner</text>
+<text class="lbl" x="935" y="44" text-anchor="middle">product verdict · owner, from any open status</text>
+<text class="lbl" x="935" y="368" text-anchor="middle">defer · owner · enhancements and features</text>
+</svg>
+  </div>
+</figure>
+
+</body>
+</html>

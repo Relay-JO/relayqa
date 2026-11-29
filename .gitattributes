@@ -1,0 +1,5 @@
+# shell scripts run under sh on every OS: CRLF breaks them
+*.sh text eol=lf
+.githooks/* text eol=lf
+# cmd.exe reads a batch file by CRLF lines: LF alone breaks its labels and parsing
+*.cmd text eol=crlf

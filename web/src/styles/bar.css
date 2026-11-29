@@ -1,0 +1,298 @@
+/* bar.css (layer components): the bar across the top of every page (Bar.tsx, docs/design-system.md § 8) — the
+   project button, the tabs, the round tab, the search and its panel — and the bar's "where" menu (WhereMenu.tsx,
+   design-system.md § 8), and the drawer the bar folds into at 760px (Bar.tsx, design-system.md § 4.4). Every class starts with shell-. */
+
+/* ── the person's row: 48px, across the whole width; it never wraps, and each part keeps its size ── */
+.shell-bar {
+  height: var(--topbar-h); flex: none; display: flex; align-items: center; gap: 14px; padding: 0 20px;
+  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+}
+.shell-bar > :not(.grow) { flex-shrink: 0; }
+.shell-bar > .grow { flex: 1; }
+.shell-bar .hint-anchor { align-self: stretch; align-items: center; }
+
+/* ── the project's row: 50px, under the person's, on a project's pages alone (design-system.md § 8), on the heads' colour as the person's row (design-system.md § 8) ── */
+.shell-bar2 {
+  height: var(--projectbar-h); flex: none; display: flex; align-items: center; gap: 14px; padding: 0 20px;
+  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+}
+.shell-bar2 > :not(.grow) { flex-shrink: 0; }
+.shell-bar2 > .grow { flex: 1; }
+.shell-bar2 .hint-anchor { align-self: stretch; align-items: center; }
+.shell-bar2 .shell-where { height: 36px; }
+/* the project's row slides down from under the person's when a project opens: its top margin from minus its height
+   to 0, so the page under it comes down with it; the person's row is drawn over it. Its menus open over the page, so
+   the row stands above every layer of the page (the open page's strip is 5, a page's menu 40) and under a dialog (50) */
+.shell-bar { position: relative; z-index: 45; }
+.shell-bar2 { animation: shell-row-in 150ms ease-out; }
+@keyframes shell-row-in { from { margin-top: calc(-1 * var(--projectbar-h)); } }
+/* from one project to another the row and its tabs stay: the project's own values (the button's mark, name, role
+   circles and away badge, the round tab's label, the tickets' count) fade out on the move, and the next project's fade
+   in, in place, when its frame answers; the button takes its next width the same way, so the tabs after it slide.
+   The duration is the row's --fade, set by Bar.tsx's FADE_MS */
+.shell-bar2 :is(.shell-mark, .shell-where .one, .shell-where .badge, .rt-l, .shell-tabs .n) { transition: opacity var(--fade) ease-out; }
+.shell-bar2.faded :is(.shell-mark, .shell-where .one, .shell-where .badge, .rt-l, .shell-tabs .n) { opacity: 0; }
+.shell-bar2 .shell-where.sliding { transition: width var(--fade) ease-out; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .shell-bar2 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .shell-bar2 :is(.shell-mark, .shell-where .one, .shell-where .badge, .rt-l, .shell-tabs .n), .shell-bar2 .shell-where.sliding { transition: none; } }
+
+/* the theme's and the language's buttons, before the bell (design-system.md § 8); the flag is the language in use, a press opens the languages' menu */
+.shell-tools { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ── the admin's shield (AdminShield.tsx, design-system.md § 8): 36px, warning-tinted; its menu of the admin's pages under it ── */
+.admin-shield { position: relative; }
+.admin-shield-btn {
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border)); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warning) 10%, var(--bg-primary)); color: var(--warning); cursor: pointer;
+}
+.admin-shield-btn i { font-size: var(--icon); }
+.admin-shield-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.admin-shield-menu {
+  position: absolute; z-index: 50; top: calc(100% + 8px); inset-inline-end: 0; width: 230px; padding: 4px;
+  background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+/* the head: the shield and "Admin panel" on a 44px line across the menu, so the menu is told from the person's */
+.admin-shield-head {
+  display: flex; align-items: center; gap: 8px; height: 44px; margin: -4px -4px 4px; padding: 0 14px; background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border); font-size: var(--fs-ui); font-weight: 600;
+}
+.admin-shield-head i { font-size: var(--icon); color: var(--warning); }
+.admin-shield-menu > a {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm);
+  color: var(--text-primary); text-decoration: none;
+}
+.admin-shield-menu > a:hover { background: var(--bg-hover); }
+.admin-shield-menu > a i { font-size: var(--icon); color: var(--text-muted); }
+
+/* ── the project button: the mark, the name and the roles on one line; a warning border while away ── */
+.shell-where-box { position: relative; }
+.shell-where {
+  display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px 0 10px; white-space: nowrap;
+  border: 1px solid var(--border); border-radius: var(--radius); background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.shell-where:hover, .shell-where[aria-expanded='true'] { border-color: var(--border-light); background: var(--bg-hover-head); }
+.shell-where:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.shell-where.away {
+  border-color: color-mix(in srgb, var(--warning) 60%, transparent); background: color-mix(in srgb, var(--warning) 9%, transparent);
+}
+.shell-where .one { display: flex; align-items: center; gap: 6px; font-size: var(--fs-ui); }
+.shell-where > i { color: var(--text-faint); }
+.shell-where .badge { margin-inline-start: 2px; }
+/* the project's first letter on an accent tile; a red dot while something waits in another project */
+.shell-mark {
+  position: relative; width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); font-weight: 700; font-size: var(--fs-sm);
+}
+.shell-mark.dim { background: var(--bg-surface); color: var(--text-secondary); }
+.shell-mark-dot {
+  position: absolute; top: -3px; inset-inline-end: -3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--danger); box-shadow: 0 0 0 2px var(--bg-secondary);
+}
+
+/* ── the tabs: the project's, a divider, its library, a divider, the person's own; an accent line under the lit one ── */
+.shell-tabs { display: flex; align-self: stretch; gap: 4px; margin-inline-start: 8px; }
+.shell-tabs.lib, .shell-tabs.mine { margin-inline-start: 0; }
+.shell-tabs a {
+  display: flex; align-items: center; gap: 8px; height: 100%; box-sizing: border-box; padding: 0 14px; white-space: nowrap;
+  color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; font-size: var(--fs-ui); font-weight: 600;
+}
+/* a tab bold and muted; under the pointer, the text's colour: the weight never changes, so nothing moves */
+.shell-tabs a:hover { color: var(--text-primary); }
+.shell-tabs a.on { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+.shell-tabs .n {
+  font-size: var(--fs-xs); font-weight: 600; background: var(--bg-elevated); color: var(--text-secondary);
+  border-radius: var(--radius-pill); padding: 1px 7px;
+}
+.shell-sep { width: 1px; height: 26px; align-self: center; background: var(--border-light); }
+
+/* ── the round tab: the round in view is its name; its chevron opens the rounds under it ── */
+.shell-rtab { position: relative; display: flex; align-items: stretch; border-bottom: 2px solid transparent; }
+.shell-rtab.on { border-bottom-color: var(--accent); }
+.shell-rtab > .hint-anchor > a { border-bottom: 0; padding-inline-end: 4px; }
+.shell-rtab .rt-l { white-space: nowrap; }
+.shell-rtab .env { color: var(--text-muted); }
+.shell-rtab .rt-more {
+  align-self: center; width: 24px; height: 24px; margin-inline-end: 6px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); cursor: pointer;
+}
+.shell-rtab .rt-more:hover, .shell-rtab .rt-more[aria-expanded='true'] { background: var(--bg-hover); color: var(--text-primary); }
+.shell-rtab.choose { margin: 8px 0; border: 1px dashed var(--warning); border-radius: var(--radius); }
+.shell-rtab.choose .rt-l { color: var(--warning); }
+
+/* "My projects" with its chevron (design-system.md § 8): the round tab's pattern, its menu under the tab from its start */
+.shell-ptab { position: relative; display: flex; align-items: stretch; }
+.shell-ptab > .hint-anchor > a { padding-inline-end: 4px; }
+.shell-ptab .rt-more {
+  align-self: center; width: 24px; height: 24px; margin-inline-end: 6px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); cursor: pointer;
+}
+.shell-ptab .rt-more:hover, .shell-ptab .rt-more[aria-expanded='true'] { background: var(--bg-hover); color: var(--text-primary); }
+
+/* ── the search button: its icon and Ctrl K, its words in its name and tooltip; its panel under the bar ── */
+.shell-find {
+  display: flex; align-items: center; gap: 8px; height: var(--field-h); padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); color: var(--text-muted);
+  font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.shell-find span { display: none; }
+.shell-find:hover { border-color: var(--border-light); }
+/* the cream theme's bar: its controls a light tint of the text and no frame, so they do not stand out of the beige */
+/* one selector a control: a comma inside :is() would make the control's class the rule's first (styleGuard, one class one file) */
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .icon-btn,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .avatar,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .lang-current,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .shell-find,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .icon-btn:hover,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .lang-current:hover,
+:root[data-theme='cream'] :is(.shell-bar, .shell-bar2) .shell-find:hover {
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent); border-color: transparent;
+}
+:root[data-theme='cream'] .shell-tabs .n { background: color-mix(in srgb, var(--text-primary) 7%, transparent); }
+.shell-search {
+  position: fixed; z-index: 50; top: calc(var(--topbar-h) + var(--projectbar-h)); left: 0; right: 0; padding: 14px 20px 16px;
+  background: var(--bg-secondary); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-pop);
+}
+.shell-search .s-in { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.shell-search .s-field {
+  display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px;
+  border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg-inset); color: var(--text-muted);
+}
+.shell-search .s-field input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-ui); outline: none;
+}
+.shell-search .s-res { display: grid; gap: 2px; max-height: 60vh; overflow: auto; }
+.shell-search .s-res h3 { margin: 8px 6px 4px; color: var(--text-faint); font-size: var(--fs-group); font-weight: 600; }
+.shell-search .s-res a {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius);
+  color: var(--text-primary); text-decoration: none; font-size: var(--fs-sm);
+}
+.shell-search .s-res a:hover, .shell-search .s-res a:focus-visible { background: var(--bg-hover); }
+.shell-search .s-res .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-search .s-res small { color: var(--text-muted); font-size: var(--fs-xs); }
+.shell-search .s-none { margin: 8px 6px; color: var(--text-muted); font-size: var(--fs-sm); }
+
+/* ── the "where" menu (WhereMenu.tsx): 380px, under the project button or the round tab; the page's frame (design-system.md § 8) ── */
+.shell-where-pop {
+  position: absolute; z-index: 50; top: calc(100% + 8px); inset-inline-start: 0; width: 380px; box-sizing: border-box; padding: 0 10px 10px;
+  background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  font-weight: 400; overflow: hidden;
+}
+/* a group's name ("My projects", "Running", "Last closed"): a 32px group line across the menu (design-system.md § 8) */
+.shell-where-pop h3, .shell-where-pop .w-label {
+  display: flex; align-items: center; gap: 6px; height: 32px; margin: 0 -10px 4px; padding: 0 20px; background: var(--bg-secondary);
+  border-block: 1px solid var(--border); color: var(--text-muted); font-size: var(--fs-group); font-weight: 600;
+}
+.shell-where-pop > h3:first-child { border-top: 0; }
+.shell-where-pop > a, .shell-where-pop .w-projects > a, .shell-where-pop .w-round {
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; min-height: 38px; padding: 6px 10px;
+  border: 0; border-radius: var(--radius); background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-ui);
+  text-align: start; text-decoration: none; cursor: pointer;
+}
+.shell-where-pop > a:hover, .shell-where-pop .w-projects > a:hover, .shell-where-pop .w-round:hover { background: var(--bg-hover); }
+.shell-where-pop > a > i, .shell-where-pop .w-projects > a > i { color: var(--text-muted); font-size: var(--icon); }
+/* the project or the round in view: the library's chosen line (design-system.md § 9.1) */
+.shell-where-pop > a.on, .shell-where-pop .w-projects > a.on, .shell-where-pop .w-round.on {
+  background: color-mix(in srgb, var(--accent) 6%, transparent); box-shadow: inset 3px 0 0 var(--accent);
+  border-start-start-radius: 0; border-end-start-radius: 0;
+}
+[dir='rtl'] .shell-where-pop > a.on, [dir='rtl'] .shell-where-pop .w-projects > a.on, [dir='rtl'] .shell-where-pop .w-round.on { box-shadow: inset -3px 0 0 var(--accent); }
+.shell-where-pop > a.on .nm, .shell-where-pop .w-projects > a.on .nm, .shell-where-pop .w-round.on .nm { font-weight: 600; }
+.shell-where-pop .grow { flex: 1; min-width: 0; display: grid; }
+.shell-where-pop .grow .nm, .shell-where-pop .grow small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shell-where-pop small { color: var(--text-muted); font-size: var(--fs-xs); }
+.shell-where-pop hr { border: 0; border-top: 1px solid var(--border); margin: 6px 4px; }
+.shell-where-pop hr:has(+ h3) { display: none; }
+/* the head: the project's name, then the state's switch on the line's end (design-system.md § 8) */
+.shell-where-pop .w-head {
+  display: flex; align-items: center; gap: 10px; height: 48px; margin: 0 -10px 4px; padding: 0 20px; background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border); font-size: var(--fs-ui);
+}
+.shell-where-pop .w-head .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.shell-where-pop .w-since { flex: none; color: var(--warning); font-size: var(--fs-xs); }
+.shell-where-pop .w-sub { margin-inline-start: 6px; font-weight: 400; }
+.shell-where-pop .w-search {
+  display: flex; align-items: center; gap: 8px; height: 36px; margin: 2px 4px 6px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text-muted);
+}
+.shell-where-pop .w-search input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-sm); outline: none;
+}
+.shell-where-pop .w-search:focus-within { border-color: var(--accent); }
+.shell-where-pop .w-none { margin: 6px 10px; color: var(--text-muted); font-size: var(--fs-sm); }
+.shell-where-pop .w-label .w-more { margin-inline-start: auto; font-weight: 400; }
+/* past 5 running rounds the list scrolls: 5 rows of 44px and their gaps */
+.shell-where-pop .w-rounds.scroll {
+  max-height: 262px; overflow-y: auto; scrollbar-gutter: stable; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+}
+/* a search that keeps more than 5 projects scrolls them: 5 rows of 61px */
+.shell-where-pop .w-projects.scroll {
+  max-height: 305px; overflow-y: auto; scrollbar-gutter: stable; border-bottom: 1px solid var(--border); margin-bottom: 4px;
+}
+.shell-where-pop .w-round { display: grid; grid-template-columns: 30px minmax(0, 1fr) 72px 18px; }
+.shell-where-pop .w-round .rn {
+  width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-weight: 700; font-size: var(--fs-sm);
+  background: transparent; border: 1px solid var(--border);
+}
+.shell-where-pop .w-round.on .rn { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); color: var(--accent); }
+.shell-where-pop .rbar .bar { height: 5px; }
+
+/* ── the width steps (design-system.md § 8): the project's row gives room back in three steps, in
+   this order, as it narrows; the person's row keeps every name. Bar.tsx takes each step only when the row would keep
+   less than 55px free without it, measured on the row itself, so the steps hold for any project's name, roles and round,
+   and in both languages; each step's flag stays set with the steps after it ── */
+/* step 1: the search is its 38px button (Ctrl K stays); the round tab drops its icon; the row's gap is 10px */
+.shell-bar2[data-s1] { gap: 10px; }
+.shell-bar2[data-s1] .shell-find { width: var(--field-h); padding: 0; justify-content: center; }
+.shell-bar2[data-s1] .shell-find kbd { display: none; }
+.shell-bar2[data-s1] .shell-rtab > .hint-anchor > a > .ti { display: none; }
+/* step 2: the round tab drops its environment, which stays in its tooltip */
+.shell-bar2[data-s2] .shell-rtab .env { display: none; }
+/* step 3: every tab keeps its icon and count, the project button its mark; every name moves to its tooltip */
+.shell-bar2[data-s3] .shell-where .one { display: none; }
+
+/* ── the drawer (design-system.md §§ 4.4, 8): at 760px of the app's width and under, the project's row is not drawn; the person's row
+   keeps the logo, ☰, the search, the bell, the shield and the person; ☰ opens a side bar from the line's start with the
+   project button, the project's tabs, a rule and the person's tabs. Measured from the
+   app, as every phone rule is (base.css). Drawn only while open, so nothing here needs an "open" state ── */
+.shell-burger, .shell-drawer, .shell-scrim, .shell-find-narrow { display: none; }
+@container app (max-width: 760px) {
+  .shell-burger { display: inline-flex; }
+  /* the row holds eight parts at a phone's 390px (461px at the full gaps, the admin's shield included): the search is its
+     button (Ctrl K needs a keyboard), and the gap, the sides and the buttons shrink with the app's width, to 4px, 8px and
+     34px at 390px, so the row fits with no overflow (design-system.md § 8); from 580px up they are 10px, 20px and 38px */
+  .shell-bar { gap: clamp(4px, calc((100cqw - 380px) / 20), 10px); padding: 0 clamp(8px, calc((100cqw - 380px) / 10), 20px); }
+  .shell-tools { gap: clamp(4px, calc((100cqw - 380px) / 20), 8px); }
+  .shell-bar .icon-btn, .shell-bar .lang-current, .shell-find-narrow { width: clamp(34px, calc(34px + (100cqw - 390px) / 10), var(--field-h)); }
+  .shell-find-narrow { display: flex; padding: 0; justify-content: center; }
+  .shell-find-narrow kbd { display: none; }
+  .shell-bar2 { display: none; }
+  .shell-search { top: var(--topbar-h); }
+  .shell-bar > .shell-tabs, .shell-bar > .shell-sep { display: none; }
+  .shell-scrim { display: block; position: fixed; inset: 0; z-index: 55; background: var(--backdrop); }
+  .shell-drawer {
+    position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 60; width: 340px; max-width: 90%; box-sizing: border-box;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px;
+    background: var(--bg-secondary); border-inline-end: 1px solid var(--border); box-shadow: var(--shadow-pop);
+  }
+  .shell-drawer .shell-where { width: 100%; }
+  .shell-drawer .shell-sep { align-self: stretch; width: auto; height: 1px; margin: 4px 0; }
+  .shell-tabs.vertical { flex-direction: column; align-self: stretch; gap: 2px; margin: 0; }
+  .shell-tabs.vertical .hint-anchor { display: flex; }
+  .shell-tabs.vertical a {
+    flex: 1; height: auto; padding: 9px 12px; border-bottom: 0; border-radius: var(--radius-sm);
+    border-inline-start: 2px solid transparent;
+  }
+  .shell-tabs.vertical a.on { border-inline-start-color: var(--accent); background: var(--bg-inset); }
+  .shell-tabs.vertical .n { margin-inline-start: auto; }
+  /* the round tab: its name and environment always show, and the rounds open under it, inside the side bar */
+  .shell-rtab.vertical { flex-wrap: wrap; align-items: center; border-bottom: 0; }
+  .shell-rtab.vertical.choose { margin: 0; }
+  .shell-rtab.vertical > .hint-anchor { flex: 1; min-width: 0; }
+  .shell-rtab.vertical .env { display: inline; }
+  .shell-rtab.vertical .shell-where-pop { position: static; width: 100%; margin-top: 6px; box-shadow: none; }
+  /* the project's menu opens over the page, within the window: fixed keeps it out of the side bar's scroll, and an auto top
+     keeps it under the button */
+  .shell-drawer .shell-where-box .shell-where-pop { position: fixed; top: auto; inset-inline: 12px; width: auto; max-width: 760px; margin-top: 8px; }
+}

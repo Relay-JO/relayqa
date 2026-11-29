@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار العمل: المخططات الثلاثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- The one source of the three diagrams of how work moves, in Arabic; workflow.html is the English one. `npm run screenshots` in docs/ opens this page and cuts
+     each figure, in the light and the dark theme (`data-theme`), into docs/public/ar/diagrams/ under the figure's id.
+     The words are the glossary's (CONTEXT.md). -->
+<link rel="stylesheet" href="workflow.css">
+</head>
+<body>
+
+<figure id="from-check-to-release">
+  <div class="legend"><span><span class="sw box"></span>مربّع يمتد على أكثر من مسار: أيّ من هذه الأدوار يفعله</span><span><span class="sw "></span>الخطوة التالية</span><span><span class="sw dash"></span>خطوة لا يُنتظر لها</span><span><span class="sw back"></span>يعود</span></div>
+  <div class="scroll">
+<svg viewBox="0 28 1064 312" role="img" aria-label="مخطط مسارات: المالك ينشئ الإصدار؛ أي دور يكتب الفحوص؛ فاحص أو مالك يبدأ جولة تبدأ في مجمّعها ويُسند أجزاءها أو يأخذها فاحص؛ الفاحص يسجّل النتائج؛ الفشل أو الملاحظة يفتح تذكرة؛ غير الواضح يعود لمن يعيد كتابة الفحص؛ بادئ الجولة أو مالك يُغلقها؛ المالك يعطي حكم الجاهزية ويعلن صدور الإصدار.">
+<defs><marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hAb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<rect class="lane-own" x="0" y="36" width="1064" height="100"/>
+<rect class="lane-tst" x="0" y="136" width="1064" height="100"/>
+<rect class="lane-dev" x="0" y="236" width="1064" height="100"/>
+<line class="lane-line" x1="956" y1="36" x2="956" y2="336"/>
+<text class="role r-owner" x="1010" y="91" text-anchor="middle">المالك</text>
+<text class="role r-tester" x="1010" y="191" text-anchor="middle">الفاحص</text>
+<text class="role r-dev" x="1010" y="291" text-anchor="middle">المطوّر</text>
+<rect class="bx own" x="824" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="882" y="81" text-anchor="middle">ينشئ الإصدار</text>
+<text class="t" x="882" y="98" text-anchor="middle">ويضبط البيئات</text>
+<rect class="bx multi" x="690" y="46" width="116" height="280" rx="7"/>
+<text class="t" x="748" y="174" text-anchor="middle">يكتب الفحوص</text>
+<text class="t" x="748" y="191" text-anchor="middle">في الشجرة</text>
+<text class="tag agent" x="748" y="207" text-anchor="middle">أي دور · والوكيل</text>
+<rect class="bx multi" x="556" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="614" y="124" text-anchor="middle">يبدأ جولة</text>
+<text class="t" x="614" y="141" text-anchor="middle">على بناء واحد</text>
+<text class="tag" x="614" y="157" text-anchor="middle">تبدأ في مجمّعها</text>
+<rect class="bx multi" x="422" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="480" y="124" text-anchor="middle">يُسند الأجزاء</text>
+<text class="t" x="480" y="141" text-anchor="middle">أو يأخذها فاحص</text>
+<text class="tag agent" x="480" y="157" text-anchor="middle">الوكيل لصاحبه</text>
+<rect class="bx tst" x="288" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="346" y="174" text-anchor="middle">يسجّل النتائج</text>
+<text class="t" x="346" y="191" text-anchor="middle">ويؤشّر المتطلبات</text>
+<text class="tag agent" x="346" y="207" text-anchor="middle">والوكيل</text>
+<rect class="bx multi" x="154" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="212" y="124" text-anchor="middle">يُغلق الجولة</text>
+<text class="t" x="212" y="141" text-anchor="middle">ويقرأ التقرير</text>
+<text class="tag" x="212" y="157" text-anchor="middle">بادئها أو مالك</text>
+<rect class="bx own" x="20" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="78" y="81" text-anchor="middle">حكم الجاهزية</text>
+<text class="t" x="78" y="98" text-anchor="middle">ثم «صدر»</text>
+<rect class="bx exit" x="154" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="212" y="281" text-anchor="middle">تُفتح تذكرة</text>
+<text class="t" x="212" y="298" text-anchor="middle">← المخطط ب</text>
+<path class="ar" d="M824 86 L808 86" marker-end="url(#hA)"/>
+<path class="ar" d="M690 136 L674 136" marker-end="url(#hA)"/>
+<path class="ar" d="M556 136 L540 136" marker-end="url(#hA)"/>
+<path class="ar" d="M422 186 L406 186" marker-end="url(#hA)"/>
+<path class="ar" d="M288 186 L272 186" marker-end="url(#hA)"/>
+<path class="ar" d="M154 86 L138 86" marker-end="url(#hA)"/>
+<path class="ar" d="M334 216 L334 286 L272 286" marker-end="url(#hA)"/>
+<path class="back" d="M374 216 L374 312 L688 312" marker-end="url(#hAb)"/>
+<text class="lbl" x="328" y="242" text-anchor="start">فشل · ملاحظة</text>
+<text class="lbl" x="531" y="304" text-anchor="middle">«غير واضح» ← يعود لمن يعيد كتابة الفحص</text>
+</svg>
+  </div>
+</figure>
+
+<figure id="from-ticket-to-close">
+  <div class="scroll">
+<svg viewBox="0 28 1064 344" role="img" aria-label="مخطط مسارات: الفاحص يفتح تذكرة من نتيجة، أو يكتبها أي أحد مباشرة؛ تنتظر في مجمّع فاتحها ويراها المطوّرون في الفرز؛ المالك قد يغيّر الأولوية؛ صاحب المجمّع أو مالك يُسندها، أو يأخذها مطوّر؛ المطوّر يبدأ الإصلاح وقد يسأل الفاتح، ثم يعلن الجاهزية مع الـcommit؛ فاحص يعيد الفحص مع البناء؛ أُصلح أو تم يُغلقها، ولم يُصلح أو لم يتم يعيدها؛ والمالك يعطي حكم المنتج في أي وقت.">
+<defs><marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hBb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<rect class="lane-own" x="0" y="36" width="1064" height="100"/>
+<rect class="lane-tst" x="0" y="136" width="1064" height="100"/>
+<rect class="lane-dev" x="0" y="236" width="1064" height="100"/>
+<line class="lane-line" x1="956" y1="36" x2="956" y2="336"/>
+<text class="role r-owner" x="1010" y="91" text-anchor="middle">المالك</text>
+<text class="role r-tester" x="1010" y="191" text-anchor="middle">الفاحص</text>
+<text class="role r-dev" x="1010" y="291" text-anchor="middle">المطوّر</text>
+<rect class="bx tst" x="824" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="882" y="174" text-anchor="middle">يفتح تذكرة</text>
+<text class="t" x="882" y="191" text-anchor="middle">النوع · الخطورة</text>
+<text class="tag" x="882" y="207" text-anchor="middle">أو أي أحد مباشرة</text>
+<rect class="bx own" x="690" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="748" y="74" text-anchor="middle">يغيّر</text>
+<text class="t" x="748" y="91" text-anchor="middle">الأولوية</text>
+<text class="tag" x="748" y="107" text-anchor="middle">اختياري</text>
+<rect class="bx multi" x="690" y="146" width="116" height="180" rx="7"/>
+<text class="t" x="748" y="224" text-anchor="middle">تنتظر في مجمّع</text>
+<text class="t" x="748" y="241" text-anchor="middle">فاتحها</text>
+<text class="tag" x="748" y="257" text-anchor="middle">تظهر في الفرز</text>
+<rect class="bx multi" x="556" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="614" y="124" text-anchor="middle">يُسندها</text>
+<text class="t" x="614" y="141" text-anchor="middle">لمطوّر</text>
+<text class="tag" x="614" y="157" text-anchor="middle">صاحب المجمّع أو مالك</text>
+<rect class="bx dev" x="556" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="614" y="274" text-anchor="middle">أو يأخذها</text>
+<text class="t" x="614" y="291" text-anchor="middle">مطوّر</text>
+<text class="tag agent" x="614" y="307" text-anchor="middle">الوكيل لصاحبه</text>
+<rect class="bx tst" x="422" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="480" y="174" text-anchor="middle">فاتحها</text>
+<text class="t" x="480" y="191" text-anchor="middle">يجيب</text>
+<text class="tag" x="480" y="207" text-anchor="middle">بحاجة لمعلومة</text>
+<rect class="bx dev" x="422" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="480" y="274" text-anchor="middle">يبدأ</text>
+<text class="t" x="480" y="291" text-anchor="middle">الإصلاح</text>
+<text class="tag" x="480" y="307" text-anchor="middle">قيد العمل</text>
+<rect class="bx own" x="288" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="346" y="74" text-anchor="middle">يُسند إعادة الفحص</text>
+<text class="t" x="346" y="91" text-anchor="middle">لفاحص</text>
+<text class="tag" x="346" y="107" text-anchor="middle">اختياري</text>
+<rect class="bx dev" x="288" y="256" width="116" height="60" rx="7"/>
+<text class="t" x="346" y="274" text-anchor="middle">جاهز لإعادة الفحص</text>
+<text class="t" x="346" y="291" text-anchor="middle">مع الـcommit</text>
+<text class="tag agent" x="346" y="307" text-anchor="middle">والوكيل</text>
+<rect class="bx own" x="154" y="56" width="116" height="60" rx="7"/>
+<text class="t" x="212" y="74" text-anchor="middle">حكم المنتج</text>
+<text class="t" x="212" y="91" text-anchor="middle">في أي وقت</text>
+<text class="tag" x="212" y="107" text-anchor="middle">لا حاجة لإصلاح</text>
+<rect class="bx tst" x="154" y="156" width="116" height="60" rx="7"/>
+<text class="t" x="212" y="174" text-anchor="middle">يعيد الفحص</text>
+<text class="t" x="212" y="191" text-anchor="middle">مع البناء</text>
+<text class="tag agent" x="212" y="207" text-anchor="middle">والوكيل</text>
+<rect class="bx done" x="20" y="46" width="116" height="180" rx="7"/>
+<text class="t" x="78" y="132" text-anchor="middle">مغلقة</text>
+<text class="tag" x="78" y="148" text-anchor="middle">أُصلح · تم</text>
+<path class="ar" d="M824 186 L808 186" marker-end="url(#hB)"/>
+<path class="ar dash" d="M748 116 L748 144" marker-end="url(#hB)"/>
+<path class="ar" d="M690 180 L674 180" marker-end="url(#hB)"/>
+<path class="ar" d="M690 286 L674 286" marker-end="url(#hB)"/>
+<path class="ar" d="M614 226 L614 248 L480 248 L480 254" marker-end="url(#hB)"/>
+<path class="ar" d="M556 286 L540 286" marker-end="url(#hB)"/>
+<path class="ar" d="M498 256 L498 218" marker-end="url(#hB)"/>
+<path class="ar" d="M458 216 L458 254" marker-end="url(#hB)"/>
+<path class="ar" d="M422 286 L406 286" marker-end="url(#hB)"/>
+<path class="ar" d="M288 286 L212 286 L212 218" marker-end="url(#hB)"/>
+<path class="ar dash" d="M364 256 L364 118" marker-end="url(#hB)"/>
+<path class="ar dash" d="M304 116 L304 136 L242 136 L242 154" marker-end="url(#hB)"/>
+<path class="ar" d="M154 186 L138 186" marker-end="url(#hB)"/>
+<path class="ar" d="M154 86 L138 86" marker-end="url(#hB)"/>
+<path class="back" d="M228 216 L228 346 L480 346 L480 318" marker-end="url(#hBb)"/>
+<text class="lbl" x="504" y="234" text-anchor="end">سؤال</text>
+<text class="lbl" x="452" y="234" text-anchor="start">جواب</text>
+<text class="lbl" x="354" y="362" text-anchor="middle">«لم يُصلح» · «لم يتم» ← تعود للمطوّر الذي أصلحها</text>
+</svg>
+  </div>
+</figure>
+
+<figure id="ticket-statuses">
+  <div class="scroll">
+<svg viewBox="0 20 1064 360" role="img" aria-label="التذكرة تُفتح جديدة؛ البدء يجعلها قيد العمل؛ إعلانها جاهزة مع الـcommit يجعلها بانتظار إعادة الفحص؛ حكم «أُصلح» أو «تم» يُغلقها، و«لم يُصلح» أو «لم يتم» يعيد فتحها؛ سؤال من جديدة أو قيد العمل أو أُعيد فتحها يجعلها بحاجة لمعلومة، والجواب يعيدها حيث كانت؛ المالك يُغلق أي تذكرة مفتوحة بحكم المنتج، ويؤجّل التحسين أو الميزة، ويعيد فتح المغلقة أو المؤجَّلة.">
+<defs><marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker><marker id="hCb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="head-back"/></marker></defs>
+<circle class="start" cx="1044" cy="168" r="6"/>
+<rect class="st st-grey" x="864" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="939" y="165" text-anchor="middle">جديدة</text>
+<text class="tag" x="939" y="182" text-anchor="middle">الكرة: المجمّع أو حاملها</text>
+<rect class="st st-blue" x="614" y="24" width="150" height="56" rx="28"/>
+<text class="t" x="689" y="49" text-anchor="middle">بحاجة لمعلومة</text>
+<text class="tag" x="689" y="66" text-anchor="middle">الكرة: فاتحها</text>
+<rect class="st st-amber" x="614" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="689" y="165" text-anchor="middle">قيد العمل</text>
+<text class="tag" x="689" y="182" text-anchor="middle">الكرة: المُسنَد إليه</text>
+<rect class="st st-olive" x="354" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="429" y="165" text-anchor="middle">بانتظار إعادة الفحص</text>
+<text class="tag" x="429" y="182" text-anchor="middle">الكرة: من يعيد الفحص</text>
+<rect class="st st-green" x="54" y="140" width="150" height="56" rx="28"/>
+<text class="t" x="129" y="165" text-anchor="middle">مغلقة</text>
+<text class="tag" x="129" y="182" text-anchor="middle">الكرة: لا أحد</text>
+<rect class="st st-red" x="484" y="270" width="150" height="56" rx="28"/>
+<text class="t" x="559" y="295" text-anchor="middle">أُعيد فتحها</text>
+<text class="tag" x="559" y="312" text-anchor="middle">الكرة: من أصلحها</text>
+<rect class="st st-grey" x="54" y="270" width="150" height="56" rx="28"/>
+<text class="t" x="129" y="295" text-anchor="middle">مؤجَّلة</text>
+<text class="tag" x="129" y="312" text-anchor="middle">الكرة: لا أحد</text>
+<path class="ar" d="M1034 168 L1016 168" marker-end="url(#hC)"/>
+<path class="ar" d="M864 168 L766 168" marker-end="url(#hC)"/>
+<path class="ar" d="M614 168 L506 168" marker-end="url(#hC)"/>
+<path class="ar" d="M354 168 L206 168" marker-end="url(#hC)"/>
+<path class="back" d="M444 196 L444 286 L482 286" marker-end="url(#hCb)"/>
+<path class="ar" d="M584 270 L584 230 L704 230 L704 198" marker-end="url(#hC)"/>
+<path class="ar dash" d="M904 140 L904 52 L766 52" marker-end="url(#hC)"/>
+<path class="ar dash" d="M709 140 L709 82" marker-end="url(#hC)"/>
+<path class="ar dash" d="M669 80 L669 138" marker-end="url(#hC)"/>
+<path class="back" d="M184 196 L184 244 L524 244 L524 268" marker-end="url(#hCb)"/>
+<path class="back" d="M206 312 L482 312" marker-end="url(#hCb)"/>
+<path class="ar" d="M129 270 L129 198" marker-end="url(#hC)"/>
+<path class="ar" d="M129 54 L129 138" marker-end="url(#hC)"/>
+<path class="ar" d="M129 350 L129 328" marker-end="url(#hC)"/>
+<text class="lbl" x="1042" y="150" text-anchor="middle">تُفتح</text>
+<text class="lbl" x="815" y="160" text-anchor="middle">ابدأ</text>
+<text class="lbl" x="560" y="160" text-anchor="middle">جاهز + commit</text>
+<text class="lbl" x="280" y="160" text-anchor="middle">أُصلح · تم</text>
+<text class="lbl" x="280" y="186" text-anchor="middle">حكم إعادة الفحص</text>
+<text class="lbl" x="436" y="278" text-anchor="start">لم يُصلح · لم يتم</text>
+<text class="lbl" x="644" y="224" text-anchor="middle">ابدأ</text>
+<text class="lbl" x="835" y="44" text-anchor="middle">سؤال</text>
+<text class="lbl" x="715" y="116" text-anchor="end">سؤال</text>
+<text class="lbl" x="663" y="116" text-anchor="start">جواب: تعود حيث كانت</text>
+<text class="lbl" x="344" y="238" text-anchor="middle">إعادة الفتح · المالك</text>
+<text class="lbl" x="344" y="326" text-anchor="middle">إعادة الفتح · المالك</text>
+<text class="lbl" x="123" y="238" text-anchor="start">إغلاق · المالك</text>
+<text class="lbl" x="129" y="44" text-anchor="middle">حكم المنتج · المالك، من أي حالة مفتوحة</text>
+<text class="lbl" x="129" y="368" text-anchor="middle">تأجيل · المالك · التحسينات والميزات</text>
+</svg>
+  </div>
+</figure>
+
+</body>
+</html>

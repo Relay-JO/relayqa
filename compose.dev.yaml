@@ -1,0 +1,89 @@
+# compose.dev.yaml: the development database, in a compose project of its own (relayqa-dev): its own port, volume,
+# user and password. The development server (CONTRIBUTING.md § Set up for development) migrates the database it points at on every start, so it
+# must never point at `db`, which holds the real data.
+#
+#   docker compose -f compose.dev.yaml up -d dev-db
+#
+# `demo-db` holds the demo project alone (`python -m app.cli demo`, CONTRIBUTING.md § Set up for development): invented data, never real data.
+# `mailpit` catches every message the development server sends: its page is http://localhost:8025.
+# `test-db` is the tests' disposable database (docker compose -f compose.dev.yaml up -d test-db): its own port, volume,
+# user and password, so a test run cannot reach the tool's database, and the tests refuse to start when they are pointed
+# at one (api/tests/pg.py). Its volume is named `relayqa_testdata` outright, so the kept large project the budget
+# measures on survives the move of this service between files.
+name: relayqa-dev
+
+services:
+  dev-db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${RELAYQA_DEV_DB_USER:?set RELAYQA_DEV_DB_USER in .env}
+      POSTGRES_PASSWORD: ${RELAYQA_DEV_DB_PASSWORD:?set RELAYQA_DEV_DB_PASSWORD in .env}
+      POSTGRES_DB: relayqa_dev
+      # code-point ordering on every machine, as the real database
+      POSTGRES_INITDB_ARGS: "--locale-provider=builtin --builtin-locale=C.UTF-8"
+    volumes:
+      - devdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:${RELAYQA_DEV_DB_PORT:-55434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d relayqa_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  demo-db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${RELAYQA_DEMO_DB_USER:-relayqa_demo}
+      POSTGRES_PASSWORD: ${RELAYQA_DEMO_DB_PASSWORD:-relayqa_demo}
+      POSTGRES_DB: relayqa_demo
+      POSTGRES_INITDB_ARGS: "--locale-provider=builtin --builtin-locale=C.UTF-8"
+    volumes:
+      - demodata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:${RELAYQA_DEMO_DB_PORT:-55435}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d relayqa_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  test-db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${RELAYQA_TEST_DB_USER:?set RELAYQA_TEST_DB_USER in .env}
+      POSTGRES_PASSWORD: ${RELAYQA_TEST_DB_PASSWORD:?set RELAYQA_TEST_DB_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: "--locale-provider=builtin --builtin-locale=C.UTF-8"
+    # Disposable, so it gives up durability for speed: no disk sync (a database copy and a drop cost 0.3 s less each), and
+    # a connection for each of the 10 pytest workers. The tool's `db`, which holds real data, never carries these flags.
+    # `pg_stat_statements`: the budget counts the buffers each read touches. `relayqa.test_db=on` says this server is the
+    # tests': the suite drops idle databases, and runs on no server without it (api/tests/pg.py).
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off",
+              "-c", "max_connections=200", "-c", "shared_preload_libraries=pg_stat_statements",
+              "-c", "relayqa.test_db=on"]
+    volumes:
+      - testdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:${RELAYQA_TEST_DB_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.32.0
+    ports:
+      - "127.0.0.1:${RELAYQA_DEV_MAIL_PORT:-1025}:1025"
+      - "127.0.0.1:${RELAYQA_DEV_MAIL_PAGE_PORT:-8025}:8025"
+    restart: unless-stopped
+
+volumes:
+  devdata:
+  demodata:
+  testdata:
+    name: relayqa_testdata

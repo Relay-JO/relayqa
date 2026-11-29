@@ -1,0 +1,114 @@
+/* board.css (layer components): the tickets' board and the page of every closed ticket (TicketsPage.tsx,
+   TicketsClosedPage.tsx, TicketCard.tsx, Monitor.tsx, BoardFilters.tsx; docs/design-system.md § 9.1). The board is
+   1200px in the middle: a monitor, one row of filters, a tab for each status and its cards in a grid four wide; a tab takes
+   its status's tone through `--tone`. */
+.board-page { min-width: 0; max-width: 1200px; margin-inline: auto; }
+.board-page .page-head { margin-bottom: 16px; }
+.board-page .page-head .sub { margin-bottom: 0; }
+.board-back { margin-bottom: 8px; }
+.board-show { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.board-show .scope-buttons { margin: 0; }
+/* the kinds of the closed page: one frame, buttons of one height, the chosen one raised */
+.board-seg { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); }
+.board-seg button {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--btn-h-sm); padding: 0 12px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.board-seg button b { color: var(--text-secondary); }
+.board-seg button.on { background: var(--bg-elevated); color: var(--text-primary); font-weight: 600; box-shadow: 0 0 0 1px var(--border-light); }
+.board-filters { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+/* the board's row (design-system.md § 9.1): the scope, a small rule, then the kind and the four filters, all on one line */
+.board-row { align-items: center; flex-wrap: nowrap; margin: 0 0 16px; }
+.board-row .scope-buttons { margin: 0; flex-wrap: nowrap; }
+.board-row .scope-btn { height: var(--field-h); }
+.board-row .select { width: 150px; flex: none; }
+.board-row .board-kind { width: 160px; }
+.board-rule { flex: none; width: 1px; height: 22px; margin: 0 2px; background: var(--border-light); }
+.board-shown { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; white-space: nowrap; }
+/* "Clear" a soft neutral button: a 6% fill of the text's colour and the light border, so it reads as a button and asks
+   for no more than that */
+.board-shown > .btn { color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 6%, transparent); border-color: var(--border-light); }
+.board-shown > .btn:hover { background: color-mix(in srgb, var(--text-primary) 10%, transparent); border-color: var(--text-muted); }
+/* the two come in from the line's end, 6px and a fade in 200ms, so their coming is seen; still under
+   reduce motion */
+.board-shown { --from: 6px; animation: board-shown-in 200ms ease-out; }
+[dir='rtl'] .board-shown { --from: -6px; }
+@keyframes board-shown-in { from { opacity: 0; transform: translateX(var(--from)); } }
+@media (prefers-reduced-motion: reduce) { .board-shown { animation: none; } }
+
+/* the monitor (design-system.md § 9.1): one box with soft corners, its head a grey group line, its kinds 44px lines with hairlines */
+.board-monitor { margin: 0 0 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.board-monitor-head {
+  width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; background: var(--bg-secondary);
+  color: var(--text-primary); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; text-align: start;
+}
+.board-monitor-head:hover { background: var(--bg-hover-head); }
+.board-monitor-head > .ti { color: var(--text-muted); }
+.board-monitor-head .grow { flex: 1; }
+.board-monitor-sum { color: var(--text-muted); font-weight: 400; }
+.board-monitor-sum b { color: var(--text-secondary); font-weight: 600; }
+.board-kind-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; white-space: nowrap; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-light);
+}
+.board-num { padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.board-num.tone-text { color: var(--tone); }
+.board-num.zero { color: var(--text-muted); font-weight: 400; }
+.board-num:hover, .board-kind-link:hover { color: var(--accent); }
+.board-monitor-more { margin: 0; padding: 10px 12px; font-size: var(--fs-xs); }
+/* the table reads as What's New's lines: no frame or fill of its own, a rule over it, hairlines between the kinds */
+.board-monitor .data-table { border-top: 1px solid var(--border); }
+.board-monitor .data-table th { height: 34px; padding: 0 12px; background: none; font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600; }
+.board-monitor .data-table td { height: 44px; padding: 0 12px; }
+.board-monitor .data-table tbody tr:hover td { background: var(--bg-hover); }
+@container app (max-width: 760px) {
+  .board-monitor .data-table td { height: auto; padding: 5px 0; }
+}
+.board-closed-bar { display: flex; height: 6px; margin-bottom: 4px; border-radius: 3px; overflow: hidden; background: var(--bg-inset); }
+.board-closed-bar span { background: var(--tone, var(--text-muted)); }
+.board-closed-bar .unclassified { background: var(--text-faint); }
+.board-closed-bar span + span { margin-inline-start: 2px; }
+
+/* the tabs' line: the tabs, and at its end "shown n of N" and "Clear" while a filter is set; the line
+   carries the tabs' rule and their 14px */
+.board-tabs-line { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.board-tabs-line > .board-tabs { flex: 1; min-width: 0; border-bottom: 0; }
+/* the tabs (design-system.md § 9.1): each with its status's dot; Closed parted by a thin rule, as My tasks' To assign */
+.board-tabs [role='tab']::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.board-tabs .board-tab-closed { position: relative; margin-inline-start: 12px; }
+.board-tabs .board-tab-closed::after { content: ""; position: absolute; inset-inline-start: -19px; top: 12px; bottom: 12px; width: 1px; background: var(--border-light); }
+/* the cards of a tab: four to a row */
+.board-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.board-sub, .board-none { padding: 0 4px; }
+/* "last 30 days" at one end, "All closed" at the other, on one line */
+.board-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: -4px 2px 12px; }
+.board-all { display: flex; align-items: center; gap: 4px; margin: 0 4px; font-size: var(--fs-sm); color: var(--text-secondary); text-decoration: underline; }
+.board-all:hover { color: var(--accent); }
+/* the deferred under the closed: a heading with its status's dot, then their cards */
+.board-deferred { display: flex; align-items: center; gap: 8px; margin: 22px 2px 10px; font-size: var(--fs-sm); color: var(--text-secondary); }
+.board-deferred::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.board-deferred b { color: var(--text-muted); font-weight: 600; }
+.board-note { margin: 12px 0 0; }
+.board-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+
+/* a card: its head, its title cut at two lines, its place, its foot */
+.ticket-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: inherit; text-decoration: none; }
+.ticket-card:hover { border-color: var(--border-light); background: var(--bg-hover); }
+.ticket-card.shut { opacity: .6; }
+.ticket-card.shut:hover { opacity: 1; }
+.ticket-card.was { box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--text-primary); animation: was 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ticket-card.was { animation: none; } }
+.ticket-card-top, .ticket-card-foot { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ticket-card-top { flex-wrap: wrap; font-size: var(--fs-sm); }
+.ticket-card-top .grow { flex: 1 1 8px; min-width: 0; }
+.ticket-card-top .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* a long holder is cut at the card's width, and the severity drops to the next line when the two do not fit */
+.ticket-card-foot { flex-wrap: wrap; }
+.ticket-card-foot .grow { flex: 1 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket-card-foot .badge { flex: none; }
+.ticket-card-top .mine-star { position: static; font-size: var(--fs-ui); text-shadow: none; }
+.ticket-card-age { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+.ticket-card-title { font-size: var(--fs-ui); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.ticket-card-at { display: block; font-size: var(--fs-xs); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket-card-foot { font-size: var(--fs-xs); color: var(--text-secondary); }
+.ticket-card-foot .who-avatar { width: 22px; height: 22px; font-size: var(--fs-xs); }

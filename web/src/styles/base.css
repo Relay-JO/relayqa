@@ -1,0 +1,72 @@
+/* base.css (layer base): the reset the pages rely on, the page's text, the codes, and the meaning colours — under
+   every component, so any component rule wins over them. */
+/* the reset the pages rely on — written here since there is no CSS framework under it */
+*, ::before, ::after { box-sizing: border-box; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; }
+img, svg { max-width: 100%; }
+::placeholder { color: var(--text-faint); opacity: 1; }
+/* the page itself never scrolls: each area that needs it scrolls on its own (the content, the tree, the sidebar) */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+}
+/* the app's root is the container the phone rules ask (docs/design-system.md § 4.4): the app's own width, not the
+   screen's. It is named, so a table inside a card never answers for the app */
+#root { height: 100%; container: app / inline-size; }
+a { color: inherit; text-decoration: none; }
+/* left-to-right: the arrows and the child mark drawn for right-to-left point the other way */
+[dir='ltr'] .ti-chevron-left, [dir='ltr'] .ti-chevron-right, [dir='ltr'] .ti-chevrons-left, [dir='ltr'] .ti-chevrons-right,
+[dir='ltr'] .ti-arrow-left, [dir='ltr'] .ti-arrow-right,
+[dir='ltr'] .ti-arrow-bar-to-left, [dir='ltr'] .ti-arrow-bar-to-right, [dir='ltr'] .ti-corner-down-left { display: inline-block; transform: scaleX(-1); }
+/* ── page text ── */
+h1 { font-size: var(--fs-title); line-height: 1.3; font-weight: 700; margin: 0 0 4px; }
+h2 { font-size: var(--fs-card); font-weight: 600; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h2 > i { color: var(--text-muted); }
+h2 .more { margin-inline-start: auto; font-size: var(--fs-sm); font-weight: 400; color: var(--text-muted); }
+.sub { color: var(--text-muted); margin: 0 0 18px; }
+.page-head { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 22px; }
+.page-head .grow { flex: 1; min-width: 0; }
+.code { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--accent); direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.muted { color: var(--text-muted); }
+.small { font-size: var(--fs-sm); }
+.pre-line { white-space: pre-line; }
+.req::after { content: " *"; color: var(--danger); }
+.loading { color: var(--text-muted); padding: 30px; text-align: center; }
+.empty { color: var(--text-muted); text-align: center; padding: 18px; font-size: var(--fs-sm); }
+
+/* ── meaning colours: a server colour reaches them through tone.ts; --tone feeds badges, choice buttons and text ── */
+.t-success { --tone: var(--success); }
+.t-danger { --tone: var(--danger); }
+.t-warning { --tone: var(--warning); }
+.t-info { --tone: var(--info); }
+.t-purple { --tone: var(--purple); }
+.t-neutral { --tone: var(--text-muted); }
+.t-accent { --tone: var(--accent); }
+.tone-text { color: var(--tone); }
+.sub.tight { margin-bottom: 6px; }
+h1 .code { font-size: calc(var(--fs-title) - 5px); }
+.code.inherit { color: inherit; }
+/* a code that opens its page (a check, a ticket) is underlined, so it reads as a way there */
+a.code, a .code, a.row-link:not(:has(.code)) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+a.code:hover, a:hover .code, a.row-link:hover { text-decoration-color: currentColor; }
+/* a link inside a sentence: in the accent and underlined, so it reads as something to press */
+a.text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a.text-link:hover { text-decoration-thickness: 2px; }
+/* a project's name in a list (What's New, My tasks): grey at rest; the pointer on its line (home.css, tasks.css) or on the
+   name turns it white and underlined, as My projects' name, so it reads as a way to the project */
+.project-link { color: inherit; text-decoration: none; cursor: pointer; }
+.project-link:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+/* ── the phone width (docs/design-system.md § 4.4): a smaller title, and a page head whose parts stack ── */
+@container app (max-width: 760px) {
+  h1 { font-size: calc(var(--fs) + 5px); }
+  .page-head { gap: 10px; margin-bottom: 16px; }
+  .page-head > .grow { flex-basis: 100%; }
+}

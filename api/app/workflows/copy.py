@@ -1,0 +1,55 @@
+"""Workflows' wording: the names of the workflow commands, in each language. No refusal code and no text: a workflow has none.
+
+The only file of workflows that holds Arabic. The composition root hands the names to the assembled `COMMAND_NAMES`; this
+file imports nothing, so it can be read before the table is sealed.
+"""
+
+# The name of each workflow command, in each language: a verb phrase in English, and in Arabic the noun that names it.
+# They show in refusals only.
+COMMAND_NAMES: dict[str, dict[str, str]] = {
+    "create_admin": {"en": "create the admin", "ar": "إنشاء مدير الأداة"},
+    "sign_in": {"en": "sign in", "ar": "تسجيل الدخول"},
+    "create_project": {"en": "create a project", "ar": "إنشاء مشروع"},
+    "me": {"en": "read my account", "ar": "عرض حسابي"},
+    "update_profile": {"en": "change the profile", "ar": "تعديل الملف الشخصي"},
+    "set_browser_zone": {"en": "follow the browser's time zone", "ar": "اتباع منطقة المتصفح الزمنية"},
+    "change_email": {"en": "change the email", "ar": "تغيير البريد"},
+    "cancel_email_change": {"en": "cancel the change of email", "ar": "إلغاء تغيير البريد"},
+    "set_notify_every": {"en": "set how often notifications are emailed", "ar": "ضبط مدة إرسال التنبيهات بالبريد"},
+    "compose_notification_messages": {"en": "write the notifications messages", "ar": "كتابة رسائل التنبيهات"},
+    "send_messages": {"en": "send the waiting messages", "ar": "إرسال الرسائل المنتظرة"},
+    "use_reset_link": {"en": "set a password from a reset link", "ar": "تعيين كلمة مرور من رابط استعادة"},
+    "sign_up": {"en": "sign up", "ar": "إنشاء حساب"},
+    "sign_up_by_link": {"en": "sign up from a sign-up link", "ar": "إنشاء حساب من رابط تسجيل"},
+    "accept_invitation_with_account": {"en": "create an account from an invitation",
+                                       "ar": "إنشاء حساب من دعوة"},
+    "read_notifications": {"en": "mark my notifications read", "ar": "تعليم تنبيهاتي مقروءة"},
+    "change_roles": {"en": "change a member's roles", "ar": "تغيير أدوار عضو"},
+    "remove_member": {"en": "remove a member", "ar": "إزالة عضو"},
+    "leave_project": {"en": "leave the project", "ar": "مغادرة المشروع"},
+    "set_member_away": {"en": "set a member away", "ar": "جعل عضو غير متاح"},
+    "add_environment": {"en": "add an environment", "ar": "إضافة بيئة"},
+    "rename_environment": {"en": "rename an environment", "ar": "تعديل اسم البيئة"},
+    "move_environment": {"en": "reorder the environments", "ar": "ترتيب البيئات"},
+    "set_environment_active": {"en": "stop or restart an environment", "ar": "إيقاف البيئة أو إعادة تفعيلها"},
+    "add_product_language": {"en": "add a product language", "ar": "إضافة لغة للمنتج"},
+    "rename_product_language": {"en": "rename a product language", "ar": "تعديل اسم لغة المنتج"},
+    "move_product_language": {"en": "reorder the product languages", "ar": "ترتيب لغات المنتج"},
+    "set_product_language_active": {"en": "disable or enable a product language",
+                                    "ar": "تعطيل لغة المنتج أو تفعيلها"},
+    "delete_product_language": {"en": "delete a product language", "ar": "حذف لغة المنتج"},
+    "create_release": {"en": "create a release", "ar": "إنشاء إصدار"},
+    "update_release": {"en": "edit a release", "ar": "تعديل الإصدار"},
+    "give_verdict": {"en": "give a release's readiness verdict", "ar": "إعطاء حكم جاهزية الإصدار"},
+    "mark_released": {"en": "mark a release released", "ar": "إعلان صدور الإصدار"},
+    "create_check": {"en": "write a check", "ar": "كتابة فحص"},
+    "create_checks": {"en": "write checks in one batch", "ar": "كتابة فحوص دفعة واحدة"},
+    "accept_drafts": {"en": "accept drafts", "ar": "قبول مسودات"},
+    "edit_and_accept_draft": {"en": "edit and accept a draft", "ar": "تعديل مسودة وقبولها"},
+    "update_check": {"en": "edit a check", "ar": "تعديل الفحص"},
+    "rewrite_unclear_check": {"en": "rewrite an unclear check", "ar": "إعادة كتابة فحص غير واضح"},
+    "set_check_active": {"en": "stop or restart a check", "ar": "إيقاف الفحص أو إعادة تفعيله"},
+    "set_node_active": {"en": "stop or restart a section or branch", "ar": "إيقاف باب أو فرع أو إعادة تفعيله"},
+    "close_round": {"en": "close a round", "ar": "إغلاق جولة"},
+    "record_result": {"en": "record a result", "ar": "تسجيل نتيجة"},
+}

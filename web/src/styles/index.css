@@ -1,0 +1,31 @@
+/* index.css: the tokens, then the tool's styles in three layers — base under the components, the utilities over them —
+   so which rule wins never depends on where it is written. The toasts stay outside the layers (toasts.css says why).
+   A class belongs to one file (styleGuard.test.ts). */
+@layer base, components, utilities;
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./shell.css" layer(components);
+@import "./bar.css" layer(components);
+@import "./open.css" layer(components);
+@import "./cards.css" layer(components);
+@import "./table.css" layer(components);
+@import "./forms.css" layer(components);
+@import "./timeline.css" layer(components);
+@import "./tickets.css" layer(components);
+@import "./identity.css" layer(components);
+@import "./settings.css" layer(components);
+@import "./tooltip.css" layer(components);
+@import "./tiles.css" layer(components);
+@import "./tasks.css" layer(components);
+@import "./home.css" layer(components);
+@import "./board.css" layer(components);
+@import "./place.css" layer(components);
+@import "./library.css" layer(components);
+@import "./releases.css" layer(components);
+@import "./report.css" layer(components);
+@import "./check.css" layer(components);
+@import "./drafts.css" layer(components);
+@import "./reports.css" layer(components);
+@import "./ticket.css" layer(components);
+@import "./utilities.css" layer(utilities);
+@import "./toasts.css";

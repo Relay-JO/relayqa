@@ -1,0 +1,36 @@
+# Admin path: the walk an admin takes (tools/admin_path.py), by hand or on a pull request that can change it: the image,
+# the admin's folder (deploy/), the install scripts, the migrations, the walk or this file. It builds the image under a
+# local tag, installs the tool from it by install.sh fed through a pipe, refuses a second install, backs up, changes a
+# row, restores, and reads the row back, through relayqa.sh; it refuses an update of a tool that is not healthy, sees a
+# failed update go back by itself, with and without a migration, and restores a backup into a second tool installed
+# fresh. The same walk runs on Windows, through install.ps1 and relayqa.cmd, on the builder's machine.
+name: Admin path
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - deploy/**
+      - install.sh
+      - install.ps1
+      - api/alembic/**
+      - tools/admin_path.py
+      - .github/workflows/admin-path.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  path:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: The image, under a local tag
+        run: docker build -t relayqa:path .
+      - name: The walk
+        run: python tools/admin_path.py relayqa:path

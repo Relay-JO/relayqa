@@ -1,0 +1,22 @@
+/* tickets.css (layer components): messages, a ticket's lineage and origin, and the row markers. */
+/* ── messages ── */
+.error-box { border: 1px solid; border-radius: var(--radius); padding: 10px 12px; margin: 10px 0; font-size: var(--fs-sm); }
+.error-box { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.text-changed { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); margin-bottom: 10px; }
+.block-lifted { color: var(--purple); border-color: color-mix(in srgb, var(--purple) 45%, transparent); margin-bottom: 10px; }
+.diff-old { color: var(--danger); text-decoration: line-through; }
+.diff-new { color: var(--success); }
+/* ── tickets: lineage, origin, row markers, the ticket cell ── */
+.origin { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); white-space: nowrap; }
+.lineage { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.lineage .link-ticket {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; color: var(--text-secondary); font-size: var(--fs-sm);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.lineage a.link-ticket:hover { background: var(--bg-hover); }
+.lineage .link-ticket.here { border-color: var(--accent); color: var(--text-primary); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.lineage > i, .lineage .ti-chevron-left { color: var(--text-faint); }
+.kind-badge { gap: 5px; }
+.ticket-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 2px 0; }
+.stale { color: var(--warning); font-size: var(--fs-sm); white-space: nowrap; }
+.reopens { color: var(--danger); font-size: var(--fs-sm); white-space: nowrap; }

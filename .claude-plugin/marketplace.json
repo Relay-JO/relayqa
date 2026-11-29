@@ -1,0 +1,14 @@
+{
+  "name": "relayjo-plugins",
+  "owner": {
+    "name": "Relay-JO"
+  },
+  "description": "A tracker for human QA, with a door for coding agents",
+  "plugins": [
+    {
+      "name": "relayqa-mcp",
+      "source": "./plugin",
+      "description": "RelayQA's MCP connection and two skills, /qa-checks and /qa-fix, which carry the method; the tool carries the rules"
+    }
+  ]
+}

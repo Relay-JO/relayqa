@@ -1,0 +1,313 @@
+/* identity.css (layer components): the pages of identity — the frame of the pages outside the tool's frame
+   (AuthShell.tsx), the password field (PasswordField.tsx), a message that stands in a form, "My account", a person's
+   roles (Roles.tsx), "My projects" and "My agents" (MyAgents.tsx). */
+/* ── pages outside the frame: one card in the middle, the logo, and the two switches in the corner ── */
+.auth { position: relative; height: 100%; display: flex; align-items: flex-start; overflow-y: auto; padding: 72px 24px 110px; }
+.auth-tools { position: absolute; top: 16px; inset-inline-end: 16px; display: flex; gap: 8px; }
+.auth-card { width: 400px; max-width: 100%; margin: auto; padding: 28px; }
+.auth-card.wide { width: 480px; }
+.auth-logo { font-weight: 700; font-size: calc(var(--fs) + 7px); letter-spacing: -.01em; margin-bottom: 6px; }
+.auth-logo span { color: var(--accent); }
+/* the logo reads left to right, and still sits at the start of the line in Arabic */
+[dir='rtl'] .auth-logo { text-align: right; }
+.auth-card .btn.primary { width: 100%; justify-content: center; margin-top: 20px; }
+
+/* ── a message that stands in a form: a refusal, a lock, a note — in its meaning's colour through --tone ── */
+.callout {
+  margin-top: 14px; padding: 10px 12px; border-radius: var(--radius); font-size: var(--fs-sm); line-height: var(--lh-long);
+  color: color-mix(in srgb, var(--tone) 70%, var(--text-primary)); border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+
+/* ── the password field: the eye inside the field at its end, and before it the CAPS and AR tags ── */
+.password-box { position: relative; }
+.password-box input.field { padding-inline-end: 42px; }
+/* with a tag shown the text stops before it, so a long password never runs under the tags */
+.password-box.tagged input.field { padding-inline-end: 132px; }
+.password-eye {
+  position: absolute; inset-inline-end: 4px; top: 4px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: var(--icon);
+}
+.password-eye:hover, .password-eye.on { color: var(--text-primary); background: var(--bg-hover); }
+.password-eye:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.password-tags { position: absolute; inset-inline-end: 40px; top: 0; height: var(--field-h); display: flex; align-items: center; gap: 4px; }
+.password-tag {
+  padding: 2px 6px; border-radius: var(--radius-sm); font-size: var(--fs-group); font-weight: 600; line-height: 1.3; direction: ltr;
+  color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent); background: color-mix(in srgb, var(--warning) 10%, transparent);
+}
+
+/* ── "My account" (design-system.md § 9.5): a card about you at the head, then the forms two side by side ── */
+/* My account's interval of the notifications by email (design-system.md § 9.5): as wide as its longest choice. */
+.acc-you { display: flex; align-items: center; gap: 18px; padding: 20px; margin-bottom: 18px; }
+.acc-you .avatar { width: 64px; height: 64px; font-size: var(--fs-stat); }
+/* the admin's ring, as the bar's circle draws it */
+.acc-you .avatar.is-admin { border: 3px solid var(--warning); }
+.acc-you-text { display: grid; gap: 4px; min-width: 0; }
+.acc-you-text h1 { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.acc-you-text .ltr { color: var(--text-secondary); }
+.acc-you-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-muted); font-size: var(--fs-sm); }
+.acc-you-facts span { display: inline-flex; align-items: center; gap: 5px; }
+/* My account (design-system.md § 9.5): your card a frame with no fill; Profile one card in four sections, a hairline between them, each
+   read (a label and its value a line) until "Edit" opens its form; a field clear to the page's dark, green while typed in */
+.account-page .acc-you { background: transparent; box-shadow: none; }
+.account-page input.field, .account-page .select-trigger { background: transparent; border-color: var(--border); }
+.acc-section + .acc-section { border-top: 1px solid var(--border); }
+.acc-section .list-frame-head b { display: inline-flex; align-items: center; gap: 6px; }
+.acc-section .list-frame-head .ti { color: var(--text-muted); }
+.acc-read { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; margin: 0; padding: 12px 16px; font-size: var(--fs-sm); }
+.acc-read dt { color: var(--text-muted); }
+.acc-read dd { margin: 0; }
+.acc-section-body { padding: 4px 16px 16px; }
+/* "Tool settings", the Email part (design-system.md § 9.5): My account's section, under the sign-up card */
+.mail-part { margin-top: 16px; }
+.mail-part .acc-section-body { padding: 14px 16px; }
+.mail-part .setting .hint-line { margin-top: 0; }
+.mail-part .acc-read { margin: 12px 0 0; }
+/* the hover reaches the Hint around a disabled control */
+.mail-part button:disabled { pointer-events: none; }
+.mail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 14px; }
+.mail-grid .full { grid-column: 1 / -1; }
+.mail-grid .field-label { margin-top: 10px; }
+.mail-grid input.field { width: 100%; box-sizing: border-box; }
+.mail-grid input.field:disabled { opacity: .5; cursor: not-allowed; }
+.mail-port { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0 12px; }
+.mail-state { margin-top: 14px; display: grid; gap: 6px; font-size: var(--fs-sm); }
+.mail-state .ok { color: var(--success); }
+.mail-state .bad { color: var(--danger); }
+.mail-state .callout { margin: 4px 0 0; }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* the preferences card's stall days: a narrow number field, its unit on the same line */
+.stall-days { display: flex; align-items: center; gap: 8px; }
+.stall-days .field { width: 72px; text-align: center; }
+
+/* ── "My sign-ins" under the password, and the security log's heads: a title with what it is drawn from beside it ── */
+.sign-ins { margin-top: 28px; }
+.sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 10px; }
+.sec-head h2 { margin: 0; font-size: var(--fs-card); }
+/* the admin's whole log: the project filter above the table */
+.filter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; max-width: 360px; }
+.filter-row .field-label { margin: 0; white-space: nowrap; }
+
+/* ── a person's roles (Roles.tsx): a letter circle per role in the project switcher, a word badge elsewhere. The ring
+   alone carries the role's colour, and quietly; the letter is neutral ── */
+.role-owner { --tone: var(--info); }
+.role-tester { --tone: var(--danger); }
+.role-developer { --tone: var(--success); }
+.role-circles { display: flex; gap: 4px; }
+.role-circle {
+  width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 40%, transparent); color: var(--text-secondary);
+  font-size: calc(var(--fs) - 5px); font-weight: 600; line-height: 1;
+}
+.role-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── "My projects": what waits for the person in a project, on its card and in the switcher's list ── */
+.wait-count {
+  flex: none; margin-inline-start: auto; padding: 0 7px; border-radius: var(--radius-pill); font-size: var(--fs-xs);
+  font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.6;
+  background: color-mix(in srgb, var(--danger) 11%, transparent); color: color-mix(in srgb, var(--danger) 70%, var(--text-secondary));
+}
+/* a project's line on "My projects" (design-system.md § 9.1), as GitHub's list: its mark; its name, roles, description and facts;
+   at its end what waits, the round's bar and the state's switch. The line as a whole is the name's link: what sits at
+   its end (the My tasks link, the switch, an invitation's buttons) is above it */
+.project-pulse {
+  position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) 300px; gap: 4px 14px; align-items: start;
+  min-height: 44px; padding: 14px 16px; border-bottom: 1px solid var(--border);
+}
+.project-pulse:last-child { border-bottom: 0; }
+.project-pulse:hover { background: var(--bg-hover); }
+.project-pulse.away { opacity: .55; }
+.project-pulse.invitation { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.project-pulse > .project-mark { width: 30px; height: 30px; border-radius: 8px; font-size: var(--fs-ui); }
+.project-pulse-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.project-pulse-top b, .project-pulse-name { font-size: var(--fs-card); font-weight: 600; color: var(--text-primary); text-decoration: none; }
+.project-pulse-name:hover { text-decoration: underline; }
+.project-pulse-top .role-circles { position: relative; }
+.project-pulse-name::after { content: ''; position: absolute; inset: 0; }
+.project-pulse-desc { margin: 4px 0 6px; color: var(--text-secondary); font-size: var(--fs-ui); overflow-wrap: anywhere; }
+.project-pulse-facts { display: flex; flex-wrap: wrap; align-items: center; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-sm); }
+.project-pulse-facts > span + span::before { content: '·'; margin: 0 8px; color: var(--text-faint); }
+.project-pulse-end { position: relative; display: grid; justify-items: end; align-content: start; gap: 8px; min-width: 0; }
+.project-pulse-answer { display: flex; justify-content: flex-end; gap: 8px; }
+.project-pulse-round { display: flex; align-items: center; gap: 10px; font-size: var(--fs-xs); white-space: nowrap; }
+.project-pulse-bar { width: 150px; height: 6px; overflow: hidden; border-radius: var(--radius-pill); background: var(--bg-elevated); }
+.project-pulse-bar span { display: block; height: 100%; background: var(--success); }
+.project-pulse-wait { margin: 0; padding-block: 1px; text-decoration: none; }
+.project-pulse-wait:hover { text-decoration: underline; }
+.project-search {
+  display: flex; align-items: center; gap: 8px; max-width: 360px; height: 36px; margin-bottom: 14px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); color: var(--text-muted);
+}
+.project-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-sm); outline: none; }
+.project-search:focus-within { border-color: var(--accent); }
+.project-none { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 20px; color: var(--text-muted); text-align: center; }
+.project-none i { font-size: var(--fs-stat); }
+.project-none b { color: var(--text-primary); }
+
+/* ── "My agents": the mark of an agent before its name, wherever a person is named, and a secret shown once (an agent
+   token) in a mono box with its "Copy" button. The mark is isolated: its glyph reads as a Latin letter, so in Arabic it
+   joined a Latin name ("Claude") in one left-to-right run and stood after it ── */
+.agent-mark { color: var(--accent); margin-inline-end: 5px; unicode-bidi: isolate; }
+/* "Claude is working on it": an agent's mark and name in a muted line (docs/design-system.md § 9.1) */
+.taken { white-space: nowrap; }
+.agents { margin-top: 4px; }
+.agents .sec-head { align-items: center; }
+.secret {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px; padding-inline-start: 12px;
+  background: var(--bg-inset); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.secret .code { flex: 1; min-width: 0; white-space: normal; word-break: break-all; color: var(--text-primary); }
+
+/* ── Connect an agent (ConnectAgent.tsx): a step's number, and boxes of lines to copy; its switches are as wide as
+   their options ── */
+.connect-agent { margin-top: 16px; padding: 16px 18px; }
+.connect-head { display: flex; align-items: baseline; gap: 10px; }
+.connect-head h3 { margin: 0; }
+.connect-step { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--text-secondary); font-size: var(--fs-sm); }
+.connect-step b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-elevated); border: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-primary); }
+.connect-agent .segmented { display: inline-flex; margin: 12px 0 0; padding: 3px; }
+.connect-step .segmented { margin: 0; }
+.connect-agent .segmented-option { flex: none; height: 30px; padding: 0 12px; font-size: var(--fs-sm); }
+.secret.lines { align-items: flex-start; margin-top: 6px; }
+.secret.lines pre.code { margin: 0; white-space: pre-wrap; text-align: left; line-height: 1.6; }
+
+/* ── the bell (Bell.tsx): a red count over the icon, and a list of lines across the person's projects ── */
+.bell { position: relative; }
+.bell-btn { position: relative; }
+.bell-count {
+  position: absolute; top: -4px; inset-inline-end: -4px; min-width: 16px; padding: 0 4px; border-radius: var(--radius-pill);
+  font-size: var(--fs-xs); font-weight: 700; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums;
+  background: var(--danger); color: var(--bg-primary);
+}
+.bell-menu {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 50; width: 360px; max-width: 92vw; max-height: 70vh;
+  overflow-y: auto; padding: 0; background: var(--bg-primary); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+}
+.bell-head { display: flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; background: var(--bg-secondary); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.bell-head .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bell-head .grow { flex: 1; }
+.bell-empty { padding: 18px 10px; color: var(--text-muted); text-align: center; }
+.bell-line { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: var(--radius-sm); font-size: var(--fs-sm); }
+.bell-line + .bell-line { border-top: 1px solid var(--border); }
+/* an unread line has a quiet fill and a dot; a read one is dimmed */
+.bell-line.unread { background: color-mix(in srgb, var(--accent) 8%, transparent); position: relative; padding-inline-start: 20px; }
+.bell-line.unread::before {
+  content: ''; position: absolute; inset-inline-start: 8px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.bell-line.read { color: var(--text-muted); }
+.bell-foot { display: block; padding: 8px 10px; border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+
+/* ── "Members" and "My invitations": the sub-titles of the page, an invitation as a card, the roles as checkboxes ── */
+.members-sub { margin: 22px 0 8px; font-size: var(--fs-card); }
+.invitation-card { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px; margin-bottom: 10px; }
+.role-picker { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.check-line { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.auth-title { margin: 0 0 6px; font-size: var(--fs-card); }
+
+/* ── the members' pages: option cards, a person's email under the name, a banner, a
+   badge with a dashed edge, a locked row, the link of an invitation ── */
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opts-gap { margin-top: 10px; }
+.opt { display: flex; gap: 11px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); cursor: pointer; }
+.opt input { accent-color: var(--accent); width: 16px; height: 16px; margin: 5px 0 0; flex: none; }
+.opt .d { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
+.opt.off { opacity: .55; cursor: not-allowed; }
+/* a choice that belongs to the one above it */
+.opt.sub { margin-inline-start: 28px; background: transparent; border-style: dashed; }
+.who-email { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
+.banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.link-mark { color: var(--accent); margin-inline-end: 6px; }
+.carries { margin-top: 12px; }
+.lead { margin: 12px 0; line-height: var(--lh-long); }
+/* the bell's lines (design-system.md § 8): the dot, then who did what, what it carries, and its project and age; no avatar */
+.notif { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 2px 10px; align-items: start; padding: 10px 12px; border-radius: 0; margin-bottom: 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.8; }
+.notif:last-child { border-bottom: 0; }
+.notif-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+/* unread: the dot, who did it in bold, a 4% fill; read: muted (design-system.md § 5.2) */
+.notif.unread { background: color-mix(in srgb, var(--accent) 4%, transparent); color: var(--text-primary); }
+.notif.unread > .wn-dot { background: var(--accent); }
+.notif.unread .who { font-weight: 700; }
+.notif.read .who, .notif.read b { color: var(--text-secondary); font-weight: 500; }
+.notif.read .bell-latest { color: var(--text-muted); }
+.notif .who { white-space: normal; }
+/* every row opens its event (design-system.md § 8); a joined row's count in a blue box, its newest comment under it (design-system.md § 5.2) */
+.notif[role=menuitem] { cursor: pointer; }
+.notif[role=menuitem]:hover { background: var(--bg-hover); }
+.notif.unread[role=menuitem]:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.bell-meta { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-xs); }
+.line-count {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; vertical-align: middle;
+  border: 1px solid color-mix(in srgb, var(--info) 55%, var(--border)); border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--info) 14%, transparent); color: var(--info); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.line-count i { font-size: var(--fs); }
+.bell-title, .bell-latest { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); }
+.bell-title { color: var(--text-muted); }
+.bell-latest { padding-inline-start: 8px; border-inline-start: 2px solid var(--border-light); color: var(--text-secondary); }
+/* what a line waits for: "Needs reply", "Urgent", in its tone */
+.line-tag {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); font-size: var(--fs-xs);
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, var(--border)); color: var(--tone);
+}
+.lnk { color: var(--accent); font-weight: 500; }
+.lnk:hover { text-decoration: underline; }
+
+/* a person in the members' table: a circle with the first letter, a green square with the robot for an agent */
+.who.with-avatar { display: inline-flex; align-items: center; gap: 10px; }
+.who-avatar {
+  width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  font-size: var(--fs-sm); font-weight: 600; color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border);
+}
+.who-avatar.agent { border-radius: var(--radius-sm); border-color: transparent; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.who-tail { color: var(--text-muted); }
+/* a member's state on their avatar (design-system.md § 9.1): a dot on its end corner, ringed in the page's colour, green for one
+   available, amber for one away, whose since when stands under the email */
+.who-avatar.with-state { position: relative; }
+.who-avatar.with-state::after { content: ""; position: absolute; bottom: -1px; inset-inline-end: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px var(--bg-primary); }
+.who-avatar.with-state.away::after { background: var(--warning); }
+.who-away { display: block; color: var(--warning); font-size: var(--fs-xs); }
+/* "Members and agents" at 850px (design-system.md § 9.1): the person's column keeps 180px, a long email breaks, the roles wrap; an
+   agent's line takes a faint fill of the agent's colour */
+.members td.col-wrap { min-width: 180px; }
+.members .who-email { overflow-wrap: anywhere; }
+.members td .role-badges { flex-wrap: wrap; }
+/* the acts stand at the frame's end, as the settings' do, and a line with fewer acts keeps them at that end */
+.members td.col-fit:last-child { text-align: end; }
+.members td.col-fit:last-child > .row { justify-content: flex-end; }
+.agent-row td { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+
+/* in a table the roles of a person stay on one line: the column takes the width they need, however few rows there are */
+td .role-badges { flex-wrap: nowrap; }
+
+/* ── the admin's pages: a setting as a card with its switch, and a membership as one line of the
+   suspension dialogs ── */
+.setting { display: flex; align-items: flex-start; gap: 16px; }
+.setting > .grow { flex: 1; min-width: 0; }
+.switch {
+  position: relative; flex: none; width: 44px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: var(--border-light); cursor: pointer;
+}
+.switch::after {
+  content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--text-secondary);
+}
+.switch.on { background: var(--accent-solid); }
+.switch.on::after { inset-inline-start: 23px; background: var(--bg-primary); }
+.switch:disabled { opacity: .5; }
+.membership-line { padding: 4px 0; }
+
+/* ── the phone width (docs/design-system.md § 4.4): the card outside the frame takes the width, the bell's list fits
+   beside the person's circle and scrolls inside itself, and a person's roles wrap in a row of the list ── */
+@container app (max-width: 760px) {
+  .mail-grid { grid-template-columns: 1fr; }
+  .auth { padding: 64px 12px 110px; }
+  .auth-card { padding: 22px; }
+  .bell-menu { width: min(300px, calc(100cqw - 66px)); }
+  td .role-badges { flex-wrap: wrap; justify-content: flex-end; }
+  /* "My account" (design-system.md § 9.5): a smaller card about you */
+  .acc-you { padding: 14px; gap: 12px; }
+  .acc-you .avatar { width: 48px; height: 48px; font-size: var(--fs-lg); }
+  .project-pulse { grid-template-columns: 30px minmax(0, 1fr); }
+  .project-pulse-end { grid-column: 2; justify-items: start; }
+}

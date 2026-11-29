@@ -1,0 +1,287 @@
+/* library.css: the library (LibraryPage.tsx, docs/design-system.md § 9.1): the tree and the checks of the place
+   chosen in one card, the check in another; the check types' colours; the coverage lens; the right click's menu. Every value
+   is a token. A class belongs to this file alone (styleGuard.test.ts). */
+
+/* ── the page: two cards, 7 to 6, nothing cut from 1100 to 1440px ── */
+.library-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 16px; height: calc(100vh - 220px); min-height: 520px; }
+.library-card { min-width: 0; min-height: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); overflow: hidden; }
+/* the review's style (design-system.md § 9.1): the library's cards are frames with no fill, each column's head one line; Releases shares
+   these classes and keeps its look, so every rule starts with the library's own grid */
+.library-grid .library-card { background: transparent; }
+.library-cols { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1fr); }
+.library-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-inline-end: 1px solid var(--border); }
+.library-pane:last-child { border-inline-end: 0; }
+.library-pane-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.library-detail { overflow: auto; scrollbar-gutter: stable; padding: 20px 24px; }
+/* the open check's card has an accent edge, and the prerequisites' panel a blue one; the panel's card is a container, so its
+   columns follow the card's width and not the window's */
+.library-detail.open { border-inline-start: 3px solid var(--accent); }
+.library-detail.pre { border-inline-start: 3px solid var(--info); container-type: inline-size; }
+.library-lens.on { background: color-mix(in srgb, var(--accent) 16%, var(--bg-surface)); border-color: var(--accent); color: var(--text-primary); }
+
+/* the head of a column: its name and what it holds, then its buttons */
+.library-ph { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 12px; border-bottom: 1px solid var(--border); background: var(--bg-secondary); }
+.library-ph .grow { flex: 1; min-width: 0; }
+.library-ph .grow b, .library-ph .grow small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-ph small { color: var(--text-muted); font-size: var(--fs-xs); }
+.library-ph > :not(.grow) { flex: none; }
+.library-grid .library-ph { min-height: 44px; }
+.library-grid .library-ph .grow { display: flex; align-items: baseline; gap: 8px; }
+.library-grid .library-ph .grow b { flex: 0 1 auto; color: var(--text-primary); font-size: var(--fs-sm); font-weight: 600; }
+.library-grid .library-ph .grow small { flex: 1 1 0; min-width: 0; }
+.library-list { flex: 1; min-height: 0; overflow: auto; padding: 6px; display: grid; gap: 2px; align-content: start; }
+.library-list[role=tree] { gap: 0; --lt-line: color-mix(in srgb, var(--text-muted) 55%, transparent); }
+
+/* a line of the tree or of the checks */
+.lc-line { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 10px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-size: var(--fs-sm); }
+.lc-line .grow { flex: 1; min-width: 0; }
+.lc-line small { color: var(--text-muted); font-size: var(--fs-xs); }
+.lc-line.chk .grow small { display: block; }
+.lc-line:hover { background: var(--bg-hover); color: var(--text-primary); }
+.lc-line.on { background: color-mix(in srgb, var(--accent) 16%, var(--bg-surface)); color: var(--text-primary); font-weight: 600; }
+.lc-line.off { opacity: .5; }
+.lc-line.ctx-on { box-shadow: inset 0 0 0 1px var(--border-light); }
+.lc-line:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: -2px; }
+/* a line of the library: hover as every list's; the line chosen an accent edge on its start side and a faint fill */
+.library-grid .lc-line:hover { background: var(--bg-hover); }
+.library-grid .lc-line.on { background: color-mix(in srgb, var(--accent) 6%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+[dir='rtl'] .library-grid .lc-line.on { box-shadow: inset -3px 0 0 var(--accent); }
+.lc-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--text-muted); }
+.lc-dot.question { background: var(--info); }
+.lc-dot.edited { background: var(--warning); }
+
+/* the tree: its indent, "›" that folds and opens, the root's line ruled off from the sections, a guide line down each parent */
+.lt { gap: 6px; padding-inline-start: 4px; margin: 0 0 2px; cursor: pointer; }
+.lt > .ti { color: var(--text-muted); font-size: var(--icon); }
+.lt.on > .ti { color: var(--accent); }
+.lt-root { margin-bottom: 6px; box-shadow: 0 7px 0 -6px var(--border); font-weight: 600; color: var(--text-primary); }
+.lt-fold { width: 22px; height: 22px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); cursor: pointer; }
+.lt-fold:hover { background: var(--bg-hover); color: var(--text-primary); }
+.lt-fold .ti { font-size: var(--fs-ui); transition: transform .15s ease-out; }
+.lt-fold.open .ti { transform: rotate(-90deg); }
+.lt-kids { padding-inline-start: 20px; }
+.lt-kids > .lt-node { position: relative; }
+.lt-kids > .lt-node::before { content: ''; position: absolute; inset-inline-start: -5px; top: 0; bottom: 0; border-inline-start: 1px solid var(--lt-line); }
+.lt-kids > .lt-node:last-child::before { bottom: auto; height: 19px; }
+.lt-kids > .lt-node::after { content: ''; position: absolute; inset-inline-start: -5px; top: 19px; width: 9px; border-top: 1px solid var(--lt-line); }
+@media (prefers-reduced-motion: reduce) { .lt-fold .ti { transition: none; } }
+
+/* the check types: four families, none of them a status colour; the name always stands beside the colour */
+.ty-screen { --ty: var(--ty-screen); } .ty-logic { --ty: var(--ty-logic); } .ty-guard { --ty: var(--ty-guard); } .ty-journey { --ty: var(--ty-journey); }
+.hl-screen { --ty: var(--ty-screen); } .hl-logic { --ty: var(--ty-logic); } .hl-guard { --ty: var(--ty-guard); } .hl-journey { --ty: var(--ty-journey); }
+.ty-i { display: inline-flex; color: var(--ty); font-size: var(--icon); }
+.ty { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 7px; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 600; line-height: 1.6; color: var(--ty); background: color-mix(in srgb, var(--ty) 13%, transparent); }
+.ty .ti { font-size: var(--fs-ui); }
+.lc-line.hl[class*="hl-"] { box-shadow: inset 3px 0 0 var(--ty); background: color-mix(in srgb, var(--ty) 10%, transparent); }
+.lc-line.hl[class*="hl-"].on { background: color-mix(in srgb, var(--ty) 18%, var(--bg-surface)); }
+/* the checks as the list's line (design-system.md §§ 5.2, 9.1): hairlines, four columns aligned down the list (the code, the type, the
+   title, the marks); the code's column is as wide as the longest code; a title wraps, never cut. A row is as tall as its text: a
+   list that scrolls would otherwise hold each line at its least height, and a wrapped title would run into the next one */
+.library-checks { grid-template-columns: max-content 22px minmax(0, 1fr) auto; grid-auto-rows: max-content; padding: 0; gap: 0; }
+.library-checks > :not(.lc-line) { grid-column: 1 / -1; }
+.library-checks .lc-line.chk { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 0; border-bottom: 1px solid var(--border); }
+.library-checks .lc-line.chk .grow { overflow-wrap: anywhere; line-height: 1.5; }
+.lc-dots { display: flex; gap: 4px; }
+.library-checks .lc-line.hl[class*="hl-"] { box-shadow: inset 3px 0 0 var(--ty); background: color-mix(in srgb, var(--ty) 6%, transparent); }
+[dir='rtl'] .library-checks .lc-line.hl[class*="hl-"] { box-shadow: inset -3px 0 0 var(--ty); }
+
+/* the strip of the check types of the place: lit in its colour with its count, or dimmed and dashed where none is written */
+.ty-strip { display: flex; flex-wrap: wrap; gap: 3px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.library-grid .ty-strip { padding: 10px 12px; }
+.ty-s { display: inline-flex; align-items: center; justify-content: center; gap: 1px; height: 26px; min-width: 25px; padding: 0 4px; box-sizing: border-box; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--ty, var(--text-muted)) 40%, transparent); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--ty, var(--text-muted)) 12%, transparent);
+  color: var(--ty, var(--text-secondary)); font: inherit; font-size: var(--fs-xs); text-decoration: none; }
+.ty-s .ti { font-size: var(--fs-ui); }
+.ty-s b { font-weight: 700; }
+.ty-s:hover, .ty-s.on { background: color-mix(in srgb, var(--ty, var(--text-muted)) 28%, transparent); border-color: var(--ty, var(--text-muted)); }
+.ty-s.gap { border-style: dashed; border-color: var(--border-light); background: none; color: var(--text-faint); }
+.ty-s.gap:hover { color: var(--ty, var(--accent)); border-color: var(--ty, var(--accent)); background: none; }
+
+/* an empty state of a column or of the check's card */
+.lc-empty { display: grid; justify-items: center; gap: 6px; padding: 28px 16px; color: var(--text-muted); text-align: center; font-size: var(--fs-sm); }
+.lc-empty .ti { font-size: var(--fs-stat); }
+.lc-empty b { color: var(--text-primary); }
+.lc-empty.big { padding-top: 80px; }
+
+/* the check, read and edited in one shape (CheckCard.tsx): a field sits where its words sat, its text on the same line */
+.library-path { color: var(--text-secondary); font-size: var(--fs-sm); }
+.library-path a { text-decoration: underline; text-underline-offset: 3px; }
+.library-path b { color: var(--text-primary); }
+/* the path's line: the path, and the card's buttons at its end, so the code's line under it reads whole */
+.lc-top { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.lc-top .library-path { flex: 1 1 0; min-width: 0; }
+.lc-buttons { display: flex; flex: none; align-items: center; gap: 8px; }
+.lc-rh { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 32px; flex-wrap: wrap; }
+.lc-rh .grow { flex: 1; }
+.lc-rh > .hint-anchor { flex: 1 1 0; min-width: 0; }
+.lc-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-read .fx-title { display: block; box-sizing: border-box; width: calc(100% + 18px); margin: 10px -9px 12px; padding: 3px 8px; border: 1px solid transparent; border-radius: 8px;
+  font-family: inherit; font-size: calc(var(--fs) + 7px); font-weight: 700; line-height: 1.4; color: var(--text-primary); background: transparent; }
+.lc-read input.fx-title { background: transparent; border-color: var(--border); outline: none; }
+.lc-read .fx:focus { border-color: var(--accent); outline: none; }
+.lc-read .fx.bad { border-color: var(--danger); }
+.lc-facts { min-height: 32px; margin: 0 0 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; color: var(--text-secondary); font-size: var(--fs-sm); }
+.lc-facts .ty { vertical-align: 1px; }
+.fx-facts { gap: 8px; }
+.fx-type { display: inline-flex; align-items: center; gap: 4px; height: 32px; box-sizing: border-box; padding: 0; padding-inline: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-inset); }
+.fx-type .ty-i { margin: 0; font-size: var(--fs); align-self: center; }
+.fx-type:has(.select[data-open]) { border-color: var(--accent); }
+/* inside its pill the type's select is bare: the button alone */
+.fx-type .select-trigger { min-height: 30px; padding: 0 4px; border: 0; background: none; font-weight: 600; font-size: var(--fs-sm); }
+.fx-type .select[data-open] .select-trigger, .fx-type .select-trigger[data-focus-visible] { outline: 0; }
+/* the switches of the card: 3px of room, options with no border, the chosen one raised and ringed */
+.fx-facts .segmented, .lb-lang .segmented { display: inline-flex; gap: 0; margin: 0; padding: 3px; }
+.fx-facts .segmented-option, .lb-lang .segmented-option { flex: none; height: 30px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: none; font-size: var(--fs-sm); white-space: nowrap; }
+.fx-facts .segmented-option.on, .lb-lang .segmented-option.on { background: var(--bg-elevated); box-shadow: 0 0 0 1px var(--border-light); }
+.fx-facts .segmented { padding: 2px; box-sizing: border-box; height: 32px; }
+.fx-facts .segmented-option { height: 26px; font-size: var(--fs-xs); }
+.lc-marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.lb-mark { font-size: var(--fs-xs); padding: 1px 8px; border-radius: var(--radius-pill); background: var(--bg-inset); color: var(--text-secondary); white-space: nowrap; }
+.lb-mark.question { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.lb-mark.edited { color: var(--warning); background: color-mix(in srgb, var(--warning) 12%, transparent); }
+/* the steps: each a block under its name, with its two fields as flat boxes; editing turns a box into a field, clear to the page's dark
+   and framed, the field typed in alone framed in the accent (design-system.md § 5.1), on the same box so no word moves */
+.lc-steps { display: grid; margin: 16px 0 0; padding: 0; list-style: none; }
+.lc-step { padding: 14px 0 16px; border-bottom: 1px solid var(--border); }
+.lc-step:first-child { padding-top: 0; }
+.lc-step:last-child { padding-bottom: 0; border-bottom: 0; }
+.lc-step-head { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.lc-step-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-ui); text-align: start; cursor: pointer; }
+.lc-step-toggle b { flex: none; }
+.lc-step-toggle:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.lc-step-sum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.fx-label { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; color: var(--text-secondary); font-size: var(--fs-ui); font-weight: 600; }
+.fx-label .ti { color: var(--text-muted); font-size: var(--fs); }
+/* a check type's name in a tooltip, in its family's colour as its icon is */
+.ty-name { color: var(--ty); font-weight: 600; }
+.fx-box { display: block; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; padding: 7px 12px; border: 1px solid transparent; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--text-primary) 2.5%, transparent); color: var(--text-primary); font: inherit; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+textarea.fx-box { resize: none; field-sizing: content; overflow: hidden; background: transparent; border-color: var(--border); }
+.fx-del { width: 32px; height: 32px; }
+.lc-read .lb-addstep { margin: 12px 0 0; }
+.lc-sep { color: var(--text-faint); }
+/* what only editing needs, under the steps */
+.fx-more { display: grid; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.lb-f { display: grid; gap: 6px; }
+.lb-f.grow { flex: 1; min-width: 220px; }
+.lb-lang { gap: 8px; }
+.lb-lang .chips { gap: 6px; margin: 0; }
+.lb-lang .chip { height: 30px; padding: 0 11px; }
+.lb-lang .chip.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.lb-row { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; }
+.lb-f .select { min-width: 150px; }
+.lb-f .select-trigger { min-height: var(--btn-h); }
+.lb-f input.field { height: var(--btn-h); }
+.lb-notes { display: flex; gap: 8px; margin: 0; color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.6; }
+/* the ease: fields light up where the words stand, what only editing needs slides in; leaving fades them back to words */
+@keyframes fxIn { from { background-color: transparent; border-color: transparent; } }
+@keyframes fxOut { from { background-color: transparent; border-color: var(--border); } }
+@keyframes fxBoxIn { from { background-color: color-mix(in srgb, var(--text-primary) 2.5%, transparent); border-color: transparent; } }
+@keyframes fxBoxOut { from { background-color: transparent; border-color: var(--border); } }
+@keyframes fxMore { from { opacity: 0; transform: translateY(-8px); } }
+.lc-read.enter .fx, .lc-read.enter .fx-type { animation: fxIn .25s ease-out; }
+.lc-read.enter .fx-box { animation: fxBoxIn .25s ease-out; }
+.lc-read.enter .fx-more, .lc-read.enter .fx-del, .lc-read.enter .fx-facts .segmented, .lc-read.enter .lb-addstep, .lc-read.enter .lc-buttons .btn { animation: fxMore .25s ease-out both; }
+.lc-read.leave .fx-title { animation: fxOut .25s ease-out; }
+.lc-read.leave .fx-box { animation: fxBoxOut .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lc-read.enter *, .lc-read.leave * { animation: none !important; } }
+
+/* the search over the library, its results under the field */
+.library-find { position: relative; }
+.library-search { display: flex; align-items: center; gap: 8px; width: 280px; height: var(--btn-h); padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-inset); color: var(--text-muted); }
+.library-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: var(--fs-sm); outline: none; }
+.library-search:focus-within { border-color: var(--accent); }
+.library-results { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 40; width: 420px; max-height: 360px; overflow: auto; padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); box-shadow: var(--shadow-pop); }
+.library-results a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--text-primary); font-size: var(--fs-sm); text-decoration: none; flex-wrap: wrap; }
+.library-results a:hover { background: var(--bg-hover); }
+.library-results a .grow { flex: 1; min-width: 0; }
+.library-results a small { flex-basis: 100%; color: var(--text-muted); font-size: var(--fs-xs); }
+
+/* the coverage lens: every place by the check types; an empty cell is a type never written there */
+.cv-lead { display: flex; gap: 10px; align-items: flex-start; max-width: 980px; margin: 0 auto 16px; padding: 12px 14px; border-radius: var(--radius-lg); background: var(--bg-secondary); color: var(--text-secondary); font-size: var(--fs-sm); line-height: var(--lh); }
+.cv-lead .ti { color: var(--warning); font-size: var(--icon); }
+.cv-wrap { overflow-x: auto; display: flex; justify-content: center; }
+.cv { display: grid; grid-template-columns: max-content repeat(var(--n), 46px) 46px; gap: 4px; align-items: stretch; }
+.cv-row { display: contents; }
+.cv-h { height: 96px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0 6px; font-weight: 500; color: var(--text-secondary); font-size: var(--fs-xs); }
+.cv-h span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.cv-h.ty-screen, .cv-h.ty-logic, .cv-h.ty-guard, .cv-h.ty-journey { color: var(--ty); font-weight: 600; }
+.cv-h .ti { display: block; margin: 0 auto 6px; font-size: var(--fs-ui); }
+.cv-h.none { color: color-mix(in srgb, var(--ty) 45%, var(--text-faint)); }
+.cv-h.none span { text-decoration: line-through; text-decoration-color: var(--danger); }
+.cv-foot .none { color: var(--danger); }
+.cv-b { display: flex; align-items: center; gap: 4px; padding-inline: 10px 16px; font-weight: 500; white-space: nowrap; font-size: var(--fs-sm); }
+.cv-section { grid-column: 1 / -1; padding: 14px 4px 2px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary); }
+.cv-row.sub .cv-b { padding-inline-start: 24px; }
+.cv-b .ti { font-size: var(--fs-ui); }
+.cv [role=cell] { height: 38px; text-align: center; }
+.cv-n, .cv-gap { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: var(--radius-sm); font: inherit; text-decoration: none; cursor: pointer; }
+.cv-n { font-weight: 700; background: color-mix(in srgb, var(--ty) 14%, var(--bg-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ty) 40%, transparent); color: var(--ty); }
+.cv-n:hover { background: color-mix(in srgb, var(--ty) 26%, var(--bg-surface)); }
+.cv-gap { border: 1px dashed var(--border); color: transparent; }
+.cv-gap:hover, .cv-gap:focus-visible { color: var(--accent); border-color: var(--accent); }
+.cv-t { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 600; }
+.cv-foot > * { display: flex; align-items: center; justify-content: center; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: var(--fs-sm); }
+.cv-foot > .cv-b { justify-content: flex-start; }
+
+/* the blue mark on a tree line is a button that opens the panel: bare, as the mark beside it is */
+.lt button.prebadge { border: 0; font-family: inherit; cursor: pointer; }
+
+/* the prerequisites' button in a column's head: blue, pressed while the panel is open */
+.pre-btn { width: auto; height: var(--btn-h-sm); min-width: 32px; gap: 4px; padding: 0 8px; color: var(--info); }
+.pre-btn b { font-size: var(--fs-xs); font-weight: 700; }
+.pre-btn.on { background: color-mix(in srgb, var(--info) 14%, var(--bg-surface)); border-color: var(--info); }
+
+/* the prerequisites' panel (PrerequisitesPanel.tsx): blue stays in four places, the card's edge above, the title's icon, the
+   numbers' circles and the frame of the place's own box; the panel's own background is the columns' plain one */
+.place-panel-head { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.place-panel-head > .ti { color: var(--info); font-size: var(--icon); }
+.place-panel-head h2 { display: block; flex: 1; min-width: 0; margin: 0; font-size: var(--fs-lg); }
+.place-panel-name { field-sizing: content; min-width: 120px; max-width: 100%; vertical-align: middle; padding: 3px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-inset);
+  color: var(--text-primary); font: inherit; outline: none; }
+.place-panel-name:focus { border-color: var(--accent); }
+.place-panel-body { display: grid; gap: 16px; margin-top: 14px; }
+@container (min-width: 760px) { .place-panel-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+.place-panel-own { display: grid; gap: 10px; min-width: 0; padding: 14px 16px; border: 1px solid var(--info); border-radius: var(--radius-lg); }
+.place-panel-side { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.place-panel-side h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--fs-ui); color: var(--text-secondary); }
+.place-panel-desc { margin: 0; color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.6; }
+.place-panel-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--text-secondary); font-size: var(--fs-sm); }
+.place-panel-pos { display: inline-flex; align-items: center; gap: 6px; }
+.place-panel-none { margin: 0; font-size: var(--fs-sm); }
+.place-panel-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.place-panel-row .grow { flex: 1; min-width: 0; }
+.place-panel-row b, .place-panel-row small { display: block; overflow-wrap: anywhere; }
+.place-panel-row small { color: var(--text-muted); font-size: var(--fs-xs); }
+.place-panel-row.off { opacity: .55; }
+.place-panel-row.ro > .ti { flex: none; color: var(--text-muted); }
+.place-panel-n { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: var(--fs-xs); font-weight: 700;
+  color: var(--info); background: color-mix(in srgb, var(--info) 16%, transparent); }
+.place-panel-acts { display: flex; flex: none; gap: 2px; }
+.place-panel-add { justify-self: start; }
+/* the add form takes the review's style (design-system.md § 5.1): no fill, the fields clear to the page's dark and framed, the accent on the field typed in alone */
+.place-panel-form { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; }
+.place-panel-form .field { background: transparent; }
+.place-panel-form .field-label { margin: 0 0 4px; }
+.place-panel-form-acts { display: flex; gap: 8px; }
+.place-panel-from { display: grid; margin-bottom: 8px; }
+.place-panel-from-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--fs-sm); font-weight: 600; }
+.place-panel-from-head a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the right click's menu, and the buttons' menus: the tool's menu at the pointer */
+.ctx-menu { position: fixed; z-index: 80; left: var(--left); top: var(--top); width: 230px; padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); box-shadow: var(--shadow-pop); }
+.ctx-menu h3 { margin: 0; padding: 6px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: var(--fs-xs); font-weight: 600; }
+.ctx-menu button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--text-primary); font: inherit; font-size: var(--fs-ui); text-align: start; cursor: pointer; }
+.ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--bg-hover); outline: 0; }
+.ctx-menu .toned::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.ctx-menu .ctx-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.ctx-menu hr { margin: 6px 0; border: 0; border-top: 1px solid var(--border); }
+
+/* the way back, when a check of a round sent the person here to edit it: a line across the page above the two cards */
+.lb-back { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, var(--bg-secondary));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); font-size: var(--fs-sm); }
+.lb-back .grow { flex: 1; }
+.lb-back > .ti { color: var(--accent); }
