@@ -1,10 +1,11 @@
 // The docs site's frame: its menu, its search and its links. The site's and the repo's addresses, the name, the one line
 // and the tool version come from the product's one source, `web/src/lib/product.json`; no address is written here.
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import postcssRtlcss from "postcss-rtlcss";
 import { defineConfig } from "vitepress";
 import product from "../../web/src/lib/product.json";
-import { arabic, arabicSearch } from "../ar/config.mts";
+import { arabic, arabicSearch, englishOnly } from "../ar/config.mts";
 
 const name = product.first + product.second;
 const repo = product.sourceCode;
@@ -37,6 +38,17 @@ export default defineConfig({
     ["meta", { property: "og:image", content: new URL("social-preview.png", product.docs).href }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
   ],
+  // The language menu opens a page's own address under `ar/`; a page written in English alone has none there, so the
+  // build writes one that links the English page and the Arabic home.
+  buildEnd(site) {
+    for (const page of site.pages) {
+      if (page.startsWith("ar/") || site.pages.includes(`ar/${page}`)) continue;
+      const route = page.replace(/\.md$/, "");
+      const file = path.join(site.outDir, "ar", `${route}.html`);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, englishOnly(`${site.site.base}${route}`, `${site.site.base}ar/`));
+    }
+  },
   markdown: {
     config(md) {
       // A page links a file outside `docs/` relatively, as on GitHub (`../../plugin/README.md`); on the site that link
