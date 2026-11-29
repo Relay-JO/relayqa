@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/Relay-JO/relayqa/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Relay-JO/relayqa/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/Relay-JO/relayqa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Relay-JO/relayqa"></a>
-  <a href="https://github.com/Relay-JO/relayqa/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Relay-JO/relayqa"></a>
+  <a href="https://github.com/Relay-JO/relayqa"><img alt="Stars" src="https://img.shields.io/github/stars/Relay-JO/relayqa"></a>
 </p>
 
 <p align="center">
