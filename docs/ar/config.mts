@@ -59,6 +59,21 @@ export const arabic: LocaleSpecificConfig<DefaultTheme.Config> & { label: string
   },
 };
 
+/**
+ * The page the build writes under `ar/` for a page written in English alone, where the language menu leads.
+ *
+ * @param english - the English page's address.
+ * @param home - the Arabic home's address.
+ */
+export const englishOnly = (english: string, home: string) => `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${product.first}${product.second}</title><link rel="canonical" href="${english}"><meta name="robots" content="noindex"></head>
+<body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.7">
+<p>هذه الصفحة بالإنجليزية فقط.</p>
+<p><a href="${english}">افتحها بالإنجليزية</a> · <a href="${home}">الصفحة الرئيسية بالعربية</a></p>
+</body></html>
+`;
+
 /** The words of the site's search box in Arabic. */
 export const arabicSearch: DefaultTheme.LocalSearchTranslations = {
   button: { buttonText: "بحث", buttonAriaLabel: "بحث" },
