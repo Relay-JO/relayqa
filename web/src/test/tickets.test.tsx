@@ -59,6 +59,7 @@ const grid = (at = 0) => within(document.querySelectorAll<HTMLElement>('.board-g
 afterEach(() => {
   localStorage.clear()
   vi.unstubAllGlobals()
+  vi.useRealTimers()
 })
 
 describe('the tickets board', () => {
@@ -156,6 +157,8 @@ describe('the tickets board', () => {
 
 
   it('narrows by scope, kind and the four filters with no request', async () => {
+    // the bell asks every 30 s by its own clock, and a busy machine runs this test past 30 s: the clock stands still
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
     const user = userEvent.setup()
     const opened = openAt('/p/demo/tickets', PAGES, {
       'GET /api/p/{slug}/board': board([

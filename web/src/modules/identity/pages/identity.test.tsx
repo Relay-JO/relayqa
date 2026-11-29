@@ -228,15 +228,20 @@ describe('"My account"', () => {
 
   // Decides whether the zone list can be the tool's `Select` (a comment on the field once said it could not).
   it('reaches a time zone by its first letters, on the open list and on the closed button', async () => {
-    const user = userEvent.setup()
+    // the letters reach the list with no pause between them: React Aria forgets them 1 s after the last, and a busy
+    // machine once spent that second between two letters
+    const user = userEvent.setup({ delay: null })
     stubFetch({ 'GET /api/me': admin })
     renderAt('/account')
     const section = await openSection(user, 'Preferences')
     const zone = within(section).getByRole('button', { name: /Time zone/ })
     await user.click(zone)
+    // the letters go where the focus is: wait for it on the open list, then back on the button
+    await waitFor(() => expect(screen.getByRole('listbox').contains(document.activeElement)).toBe(true))
     await user.keyboard('Cai')
     expect(document.activeElement?.textContent).toMatch(/^Cairo, UTC/)
     await user.keyboard('{Escape}')
+    await waitFor(() => expect(document.activeElement).toBe(zone))
     await user.keyboard('Ath')
     expect(zone.textContent).toContain('Athens, UTC')
   })
