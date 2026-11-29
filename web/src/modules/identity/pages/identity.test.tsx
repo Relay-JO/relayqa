@@ -228,7 +228,9 @@ describe('"My account"', () => {
 
   // Decides whether the zone list can be the tool's `Select` (a comment on the field once said it could not).
   it('reaches a time zone by its first letters, on the open list and on the closed button', async () => {
-    const user = userEvent.setup()
+    // the letters reach the list with no pause between them: React Aria forgets them 1 s after the last, and a busy
+    // machine once spent that second between two letters
+    const user = userEvent.setup({ delay: null })
     stubFetch({ 'GET /api/me': admin })
     renderAt('/account')
     const section = await openSection(user, 'Preferences')
