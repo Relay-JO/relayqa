@@ -10,14 +10,7 @@ It needs a current Claude Code or Codex; the tool itself runs without them.
 From a terminal, not from the editor's chat: `/plugin` is a command of the Claude Code terminal, and the VS Code
 extension does not have it.
 
-1. Add the marketplace once, from this repo's folder or its git address, and install the plugin:
-
-   ```bash
-   claude plugin marketplace add ./
-   claude plugin install relayqa-mcp@relayjo-plugins
-   ```
-
-   `./` is run from the repo's folder; its full path or its git address works the same. A bare `.` is refused.
+1. Install it, and check the connection, by [Connect your agent](../README.md#connect-your-agent).
 
 2. After the tool changes its plugin, update both:
 
@@ -30,12 +23,7 @@ extension does not have it.
 
 ## Install in Codex
 
-1. Add the marketplace once, from this repo's folder or its git address, and install the plugin:
-
-   ```bash
-   codex plugin marketplace add <path to this repo's folder>
-   codex plugin add relayqa-mcp@relayjo-plugins
-   ```
+1. Install it by [Connect your agent](../README.md#connect-your-agent).
 
 2. After the tool changes its plugin, install it again (from a git address, `codex plugin marketplace upgrade
    relayjo-plugins` first):

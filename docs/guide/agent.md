@@ -44,8 +44,8 @@ The plugin gives the agent its MCP connection and two skills:
 The standard a check's text follows, which `/qa-checks` keeps, is
 [CHECK_WRITING.md](../../plugin/skills/qa-checks/CHECK_WRITING.md).
 
-[The plugin's README](../../plugin/README.md) gives the commands to install and
-update it in Claude Code and Codex, and to connect any other agent that speaks MCP.
+[Connect your agent](https://github.com/Relay-JO/relayqa#connect-your-agent) gives the commands to install it in
+Claude Code and Codex and to check the connection; [the plugin's README](../../plugin/README.md) tells how to update it.
 
 ## Link the project's repo
 
