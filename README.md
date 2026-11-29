@@ -22,10 +22,7 @@
   <a href="README.ar.md">العربية</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/round-hero-dark.png">
-  <img alt="A round: what is checked, what passed, each section's checks, and what needs attention" src="docs/public/screenshots/round-hero-light.png">
-</picture>
+https://github.com/user-attachments/assets/a645ee00-fe9a-4f48-9ab8-3296f61eb005
 
 ## What RelayQA is
 

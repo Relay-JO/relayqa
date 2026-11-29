@@ -22,10 +22,7 @@
   <a href="README.md">English</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/public/ar/screenshots/round-hero-dark.png">
-  <img alt="جولة: ما فُحص، وما نجح، وفحوص كل باب، وما يحتاج انتباهاً" src="docs/public/ar/screenshots/round-hero-light.png">
-</picture>
+https://github.com/user-attachments/assets/a645ee00-fe9a-4f48-9ab8-3296f61eb005
 
 <div dir="rtl">
 
